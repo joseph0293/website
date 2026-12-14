@@ -20,10 +20,10 @@
       --accent-orange: #ff9f0a;
       --accent-cyan: #32ade6;
       --ring-track: rgba(0, 0, 0, 0.08);
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-      --pill-bg: rgba(118, 118, 128, 0.12);
+      --shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+      --pill-bg: rgba(118, 118, 128, 0.14);
       --pill-active: #ffffff;
-      --pill-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
 
     html.dark {
@@ -33,18 +33,18 @@
       --text-primary: #ffffff;
       --text-secondary: #aeaeb2;
       --text-tertiary: #8e8e93;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.11);
       --accent-green: #a4ff00;
-      --accent-green-dim: rgba(164, 255, 0, 0.15);
+      --accent-green-dim: rgba(164, 255, 0, 0.16);
       --accent-pink: #fa114f;
       --accent-blue: #0a84ff;
       --accent-orange: #ff9f0a;
       --accent-cyan: #5ac8fa;
-      --ring-track: rgba(255, 255, 255, 0.12);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-      --pill-bg: rgba(118, 118, 128, 0.24);
+      --ring-track: rgba(255, 255, 255, 0.13);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+      --pill-bg: rgba(118, 118, 128, 0.26);
       --pill-active: #3a3a3c;
-      --pill-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      --pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
     }
 
     * {
@@ -58,19 +58,20 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text-primary);
-      line-height: 1.35;
+      line-height: 1.4;
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 102px;
       -webkit-text-size-adjust: 100%;
     }
 
     .container {
-      max-width: 480px;
+      width: 100%;
+      max-width: 500px;
       margin: 0 auto;
-      padding: 10px 12px 24px;
+      padding: 14px 14px 28px;
     }
 
-    /* Compact Top Bar */
+    /* Top Bar — Comfortable Touch Targets */
     .top-bar {
       display: -webkit-flex;
       display: flex;
@@ -78,14 +79,14 @@
       justify-content: space-between;
       -webkit-align-items: center;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .date-label {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--text-secondary);
     }
 
@@ -97,18 +98,18 @@
     }
 
     .top-actions > * + * {
-      margin-left: 6px;
+      margin-left: 8px;
     }
 
     .icon-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-primary);
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 15px;
-      font-size: 12px;
-      font-weight: 600;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
       display: -webkit-inline-flex;
       display: inline-flex;
       -webkit-align-items: center;
@@ -119,11 +120,11 @@
     }
 
     .icon-btn svg {
-      margin-right: 4px;
+      margin-right: 5px;
     }
 
     .icon-btn.circle {
-      width: 30px;
+      width: 40px;
       padding: 0;
     }
 
@@ -131,11 +132,11 @@
       margin-right: 0;
     }
 
-    /* Compact Hero Header with Activity Ring */
+    /* Hero Header with Activity Ring */
     .hero-card {
       background: var(--surface);
-      border-radius: 18px;
-      padding: 12px 14px;
+      border-radius: 20px;
+      padding: 15px 16px;
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: center;
@@ -144,27 +145,27 @@
       justify-content: space-between;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .hero-info {
       -webkit-flex: 1;
       flex: 1;
       min-width: 0;
-      padding-right: 10px;
+      padding-right: 12px;
     }
 
     .today-badge {
       display: inline-block;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--accent-green-dim);
       color: var(--accent-green);
-      margin-bottom: 3px;
+      margin-bottom: 5px;
     }
 
     .today-badge.other-day {
@@ -173,22 +174,22 @@
     }
 
     .day-title {
-      font-size: 24px;
+      font-size: 27px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 2px;
+      line-height: 1.12;
+      margin-bottom: 3px;
     }
 
     .day-focus {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 7px;
     }
 
     .hero-stats {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-tertiary);
     }
@@ -198,7 +199,7 @@
       display: inline-flex;
       -webkit-align-items: center;
       align-items: center;
-      margin-right: 10px;
+      margin-right: 12px;
     }
 
     .hero-stat-item svg {
@@ -207,8 +208,8 @@
 
     .ring-wrapper {
       position: relative;
-      width: 64px;
-      height: 64px;
+      width: 72px;
+      height: 72px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
       display: -webkit-flex;
@@ -222,20 +223,20 @@
     .ring-svg {
       -webkit-transform: rotate(-90deg);
       transform: rotate(-90deg);
-      width: 64px;
-      height: 64px;
+      width: 72px;
+      height: 72px;
     }
 
     .ring-bg {
       fill: none;
       stroke: var(--ring-track);
-      stroke-width: 7;
+      stroke-width: 8;
     }
 
     .ring-progress {
       fill: none;
       stroke: var(--accent-green);
-      stroke-width: 7;
+      stroke-width: 8;
       stroke-linecap: round;
       transition: stroke-dashoffset 0.35s ease, stroke 0.25s ease;
     }
@@ -246,41 +247,42 @@
     }
 
     .ring-count {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       line-height: 1;
       font-variant-numeric: tabular-nums;
     }
 
     .ring-sub {
-      font-size: 8px;
+      font-size: 9px;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--text-tertiary);
       margin-top: 2px;
     }
 
-    /* Single-Letter Day Tabs (S M T W T F S) */
+    /* Thumb-Friendly Day Tabs (S M T W T F S) */
     .day-tabs {
       display: -webkit-flex;
       display: flex;
       -webkit-justify-content: space-between;
       justify-content: space-between;
       background: var(--pill-bg);
-      padding: 3px;
-      border-radius: 12px;
-      margin-bottom: 10px;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
     }
 
     .day-tab {
       -webkit-flex: 1;
       flex: 1;
+      min-height: 42px;
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 5px 0;
-      border-radius: 9px;
-      font-size: 12px;
+      padding: 6px 0;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: -webkit-flex;
@@ -289,6 +291,8 @@
       flex-direction: column;
       -webkit-align-items: center;
       align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
     }
 
     .day-tab.active {
@@ -298,11 +302,11 @@
     }
 
     .day-tab .dot {
-      width: 4px;
-      height: 4px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: transparent;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .day-tab.is-today .dot {
@@ -321,21 +325,22 @@
       opacity: 1;
     }
 
-    /* Dismissible Shoulder Care Banner */
+    /* Dismissible Shoulder Care Banner with Generous Close Button */
     .shoulder-banner {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent-orange);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
+      border-left: 4px solid var(--accent-orange);
+      border-radius: 14px;
+      padding: 10px 10px 10px 12px;
+      margin-bottom: 14px;
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: center;
       align-items: center;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 13px;
+      line-height: 1.35;
       color: var(--text-secondary);
     }
 
@@ -344,22 +349,22 @@
       display: flex;
       -webkit-align-items: center;
       align-items: center;
-      padding-right: 6px;
+      padding-right: 8px;
     }
 
     .shoulder-banner-text svg {
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
       color: var(--accent-orange);
-      margin-right: 7px;
+      margin-right: 9px;
     }
 
     .close-banner-btn {
       background: var(--pill-bg);
       border: none;
-      color: var(--text-secondary);
-      width: 22px;
-      height: 22px;
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       display: -webkit-flex;
       display: flex;
@@ -372,13 +377,13 @@
       cursor: pointer;
     }
 
-    /* Compact Exercise Cards (Fits 2+ cards on iPod touch) */
+    /* Balanced Exercise Cards — Comfortable Breathing Room */
     .exercise-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px 12px;
-      margin-bottom: 9px;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: flex-start;
@@ -394,7 +399,7 @@
     }
 
     .exercise-card.completed {
-      opacity: 0.56;
+      opacity: 0.58;
       border-color: var(--accent-green);
     }
 
@@ -403,10 +408,10 @@
       color: var(--text-secondary);
     }
 
-    /* Half-Size Checkmark Button (22px) */
+    /* Checkmark Indicator (26px visual, entire card is tappable) */
     .check-circle {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 2px solid var(--text-tertiary);
       display: -webkit-flex;
@@ -418,7 +423,7 @@
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
       margin-top: 2px;
-      margin-right: 10px;
+      margin-right: 12px;
       color: transparent;
       background: transparent;
     }
@@ -438,11 +443,11 @@
     .ex-top-row {
       display: -webkit-flex;
       display: flex;
-      -webkit-align-items: baseline;
-      align-items: baseline;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
     }
 
     .ex-title-wrap {
@@ -451,22 +456,22 @@
       -webkit-align-items: center;
       align-items: center;
       min-width: 0;
-      padding-right: 6px;
+      padding-right: 8px;
     }
 
     .ex-title-icon {
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
-      margin-right: 5px;
+      margin-right: 6px;
       display: -webkit-inline-flex;
       display: inline-flex;
     }
 
     .ex-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.01em;
-      line-height: 1.2;
+      line-height: 1.25;
       color: var(--text-primary);
     }
 
@@ -475,11 +480,11 @@
       display: inline-flex;
       -webkit-align-items: center;
       align-items: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-primary);
       background: var(--surface-secondary);
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 999px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
@@ -487,7 +492,7 @@
     }
 
     .ex-duration-pill svg {
-      margin-right: 3px;
+      margin-right: 4px;
     }
 
     .ex-machine-line {
@@ -495,20 +500,20 @@
       display: flex;
       -webkit-align-items: center;
       align-items: center;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-primary);
       background: var(--surface-secondary);
-      padding: 5px 8px;
-      border-radius: 8px;
-      margin-bottom: 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
     }
 
     .ex-machine-line svg {
       color: var(--accent-blue);
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
-      margin-right: 6px;
+      margin-right: 7px;
     }
 
     .ex-metrics {
@@ -516,18 +521,18 @@
       display: flex;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .metric-chip {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
       background: var(--pill-bg);
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-right: 5px;
-      margin-bottom: 3px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      margin-right: 6px;
+      margin-bottom: 4px;
     }
 
     .metric-chip strong {
@@ -535,25 +540,25 @@
     }
 
     .ex-tip {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.32;
+      line-height: 1.38;
     }
 
     /* Rest Day Card */
     .rest-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 14px;
+      border-radius: 20px;
+      padding: 20px 16px;
       box-shadow: var(--shadow);
       text-align: center;
     }
 
     .rest-icon-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
       background: rgba(50, 173, 230, 0.14);
       color: var(--accent-cyan);
       display: -webkit-flex;
@@ -562,26 +567,26 @@
       align-items: center;
       -webkit-justify-content: center;
       justify-content: center;
-      margin: 0 auto 10px;
+      margin: 0 auto 12px;
     }
 
     .rest-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .rest-subtitle {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-secondary);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .rest-tip-item {
       background: var(--surface-secondary);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: flex-start;
@@ -591,26 +596,26 @@
 
     .rest-tip-icon {
       color: var(--accent-cyan);
-      margin-right: 9px;
-      margin-top: 1px;
+      margin-right: 10px;
+      margin-top: 2px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
     }
 
     .rest-tip-title {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
 
     .rest-tip-desc {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--text-secondary);
     }
 
-    /* Footer Controls & Equipment Guide */
+    /* Footer Controls & Equipment Guide — Larger Tappable Rows */
     .section-divider {
-      margin: 14px 0 8px;
+      margin: 18px 0 10px;
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: center;
@@ -620,51 +625,58 @@
     }
 
     .section-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-tertiary);
     }
 
-    .text-btn {
-      background: none;
-      border: none;
+    .reset-pill-btn {
+      background: rgba(250, 17, 79, 0.12);
+      border: 1px solid rgba(250, 17, 79, 0.25);
       color: var(--accent-pink);
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      padding: 3px 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 19px;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
     }
 
     .equipment-drawer {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .drawer-toggle {
       width: 100%;
+      min-height: 48px;
       background: none;
       border: none;
       color: var(--text-primary);
-      padding: 12px 14px;
+      padding: 12px 16px;
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: center;
       align-items: center;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .drawer-content {
       display: none;
-      padding: 0 14px 12px;
+      padding: 4px 16px 14px;
       border-top: 1px solid var(--border);
     }
 
@@ -673,13 +685,13 @@
     }
 
     .eq-row {
-      padding: 9px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
 
     .eq-row:last-child {
       border-bottom: none;
-      padding-bottom: 0;
+      padding-bottom: 2px;
     }
 
     .eq-link {
@@ -691,9 +703,10 @@
       justify-content: space-between;
       text-decoration: none;
       color: var(--accent-blue);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      margin-bottom: 2px;
+      min-height: 36px;
+      margin-bottom: 3px;
     }
 
     .eq-link-badge {
@@ -701,55 +714,56 @@
       display: inline-flex;
       -webkit-align-items: center;
       align-items: center;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--accent-pink);
-      background: rgba(250, 17, 79, 0.12);
-      padding: 2px 6px;
-      border-radius: 6px;
+      background: rgba(250, 17, 79, 0.14);
+      padding: 5px 9px;
+      border-radius: 8px;
       -webkit-flex-shrink: 0;
       flex-shrink: 0;
-      margin-left: 6px;
+      margin-left: 8px;
     }
 
     .eq-link-badge svg {
-      margin-right: 3px;
+      margin-right: 4px;
     }
 
     .eq-meta {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-secondary);
+      line-height: 1.35;
     }
 
-    /* Compact Floating Rest Timer */
+    /* Thumb-Friendly Floating Rest Timer Dock */
     .timer-dock {
       position: fixed;
-      bottom: 10px;
+      bottom: 12px;
       left: 50%;
       -webkit-transform: translateX(-50%);
       transform: translateX(-50%);
       width: calc(100% - 20px);
-      max-width: 460px;
-      background: rgba(28, 28, 30, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 7px 10px;
+      max-width: 480px;
+      background: rgba(28, 28, 30, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 9px 12px;
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: center;
       align-items: center;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
       z-index: 100;
       color: #ffffff;
     }
 
     html:not(.dark) .timer-dock {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(0, 0, 0, 0.12);
       color: #000000;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
     }
 
     .timer-left {
@@ -763,19 +777,21 @@
       display: -webkit-flex;
       display: flex;
       background: var(--pill-bg);
-      padding: 2px;
-      border-radius: 9px;
-      margin-right: 8px;
+      padding: 3px;
+      border-radius: 12px;
+      margin-right: 10px;
     }
 
     .preset-btn {
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 4px 7px;
-      border-radius: 7px;
+      min-height: 36px;
+      min-width: 40px;
+      padding: 0 8px;
+      border-radius: 9px;
       cursor: pointer;
     }
 
@@ -786,10 +802,10 @@
     }
 
     .timer-display {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      min-width: 48px;
+      min-width: 54px;
       text-align: center;
     }
 
@@ -810,10 +826,10 @@
 
     .timer-action-btn {
       border: none;
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 15px;
-      font-size: 12px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       display: -webkit-inline-flex;
@@ -825,7 +841,7 @@
     }
 
     .timer-action-btn svg {
-      margin-right: 4px;
+      margin-right: 5px;
     }
 
     .btn-start {
@@ -841,13 +857,44 @@
     .btn-reset-timer {
       background: var(--pill-bg);
       color: var(--text-primary);
-      width: 30px;
+      width: 40px;
       padding: 0;
-      margin-left: 5px;
+      margin-left: 7px;
     }
 
     .btn-reset-timer svg {
       margin-right: 0;
+    }
+
+    /* Extra small screen responsiveness (320px iPod touch) */
+    @media (max-width: 350px) {
+      .container {
+        padding: 12px 10px 26px;
+      }
+      .timer-dock {
+        width: calc(100% - 14px);
+        padding: 8px 9px;
+      }
+      .timer-presets {
+        margin-right: 6px;
+      }
+      .preset-btn {
+        min-width: 35px;
+        padding: 0 6px;
+        font-size: 12px;
+      }
+      .timer-display {
+        font-size: 18px;
+        min-width: 48px;
+      }
+      .timer-action-btn {
+        padding: 0 11px;
+        font-size: 13px;
+      }
+      .btn-reset-timer {
+        width: 38px;
+        margin-left: 5px;
+      }
     }
   </style>
 </head>
@@ -858,12 +905,12 @@
       <div class="date-label" id="currentDateText">Loading...</div>
       <div class="top-actions">
         <button class="icon-btn" id="jumpTodayBtn" style="display:none;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
           Today
         </button>
         <button class="icon-btn circle" id="themeToggleBtn" aria-label="Toggle Theme">
-          <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="themeIconMoon" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="themeIconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
       </div>
     </div>
@@ -877,9 +924,9 @@
         <div class="hero-stats" id="heroStats"></div>
       </div>
       <div class="ring-wrapper">
-        <svg class="ring-svg" viewBox="0 0 64 64">
-          <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-          <circle class="ring-progress" id="ringProgress" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+        <svg class="ring-svg" viewBox="0 0 72 72">
+          <circle class="ring-bg" cx="36" cy="36" r="29"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="36" cy="36" r="29" stroke-dasharray="182.21" stroke-dashoffset="182.21"></circle>
         </svg>
         <div class="ring-center">
           <div class="ring-count" id="ringCount">0/5</div>
@@ -894,11 +941,11 @@
     <!-- Dismissible Shoulder Care Note -->
     <div class="shoulder-banner" id="shoulderBanner" style="display:none;">
       <div class="shoulder-banner-text">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
         <span><strong>Right-Shoulder Care:</strong> Stay in a pain-free range; skip any press, fly, or rear-delt move if sore.</span>
       </div>
       <button class="close-banner-btn" id="closeShoulderBtn" aria-label="Dismiss shoulder note" title="Dismiss">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
 
@@ -908,34 +955,34 @@
     <!-- Reset & Equipment Video Guide -->
     <div class="section-divider" id="resetRow">
       <span class="section-label">Session</span>
-      <button class="text-btn" id="resetDayBtn">Reset Checkmarks</button>
+      <button class="reset-pill-btn" id="resetDayBtn">Reset Checkmarks</button>
     </div>
 
     <div class="equipment-drawer">
       <button class="drawer-toggle" id="eqDrawerBtn" aria-expanded="false">
         <span style="display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;">
-          <svg style="margin-right:7px;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"></path><path d="M6.5 17.5h11"></path><path d="M3 10v4"></path><path d="M21 10v4"></path><path d="M6.5 4v16"></path><path d="M17.5 4v16"></path></svg>
+          <svg style="margin-right:8px;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"></path><path d="M6.5 17.5h11"></path><path d="M3 10v4"></path><path d="M21 10v4"></path><path d="M6.5 4v16"></path><path d="M17.5 4v16"></path></svg>
           HOIST Equipment Video Guide
         </span>
-        <svg id="eqChevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        <svg id="eqChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
       <div class="drawer-content" id="eqDrawerContent">
         <div class="eq-row">
           <a class="eq-link" href="https://www.youtube.com/watch?v=FwHJVKmjbsc" target="_blank" rel="noopener noreferrer">
             <span>HOIST HD-1500 Multi Press</span>
             <span class="eq-link-badge">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              HD Series Demo
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Demo
             </span>
           </a>
           <div class="eq-meta">Align handles at mid-chest; keep wrists neutral and elbows slightly tucked.</div>
         </div>
         <div class="eq-row">
           <a class="eq-link" href="https://www.youtube.com/watch?v=cadprgd4Jdk" target="_blank" rel="noopener noreferrer">
-            <span>HOIST HD-3200 Lat Pulldown / Mid Row</span>
+            <span>HOIST HD-3200 Lat Pulldown / Row</span>
             <span class="eq-link-badge">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              YouTube
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Video
             </span>
           </a>
           <div class="eq-meta">Lock thighs under pad for pulldowns; brace chest against pad for mid rows.</div>
@@ -944,18 +991,18 @@
           <a class="eq-link" href="https://www.youtube.com/watch?v=_mtrUtUGIJ4" target="_blank" rel="noopener noreferrer">
             <span>HOIST HD-3900 Pec Fly / Rear Delt</span>
             <span class="eq-link-badge">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              YouTube
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Video
             </span>
           </a>
           <div class="eq-meta">Set arms back for rear-delt fly; sit tall with chest on pad and light weight.</div>
         </div>
         <div class="eq-row">
           <a class="eq-link" href="https://www.youtube.com/watch?v=FwHJVKmjbsc" target="_blank" rel="noopener noreferrer">
-            <span>HOIST HD-3400 Leg Extension / Leg Curl</span>
+            <span>HOIST HD-3400 Leg Ext / Curl</span>
             <span class="eq-link-badge">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              HD Series Demo
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Demo
             </span>
           </a>
           <div class="eq-meta">Align knees with the red pivot point; adjust ankle roller smoothly.</div>
@@ -964,8 +1011,8 @@
           <a class="eq-link" href="https://www.youtube.com/watch?v=Utd1AwuAT8s" target="_blank" rel="noopener noreferrer">
             <span>HOIST RS-1403 Leg Press</span>
             <span class="eq-link-badge">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              YouTube
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Video
             </span>
           </a>
           <div class="eq-meta">Keep lower back flat against seat; press through heels without locking knees.</div>
@@ -974,7 +1021,7 @@
     </div>
   </div>
 
-  <!-- Floating Rest Timer -->
+  <!-- Thumb-Friendly Floating Rest Timer -->
   <div class="timer-dock" role="region" aria-label="Rest Timer">
     <div class="timer-left">
       <div class="timer-presets">
@@ -986,11 +1033,11 @@
     </div>
     <div class="timer-controls">
       <button class="timer-action-btn btn-start" id="timerToggleBtn">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
         Start
       </button>
       <button class="timer-action-btn btn-reset-timer" id="timerResetBtn" aria-label="Reset Timer">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
       </button>
     </div>
   </div>
@@ -1461,7 +1508,7 @@
     ];
 
     function getIconSvg(type, size) {
-      size = size || 14;
+      size = size || 16;
       var icons = {
         flame: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>',
         dumbbell: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"></path><path d="M6.5 17.5h11"></path><path d="M3 10v4"></path><path d="M21 10v4"></path><path d="M6.5 4v16"></path><path d="M17.5 4v16"></path></svg>',
@@ -1617,7 +1664,7 @@
       var ringProgress = document.getElementById("ringProgress");
       var ringCount = document.getElementById("ringCount");
       var ringSub = document.getElementById("ringSub");
-      var circumference = 163.36; // 2 * PI * 26
+      var circumference = 182.21; // 2 * PI * 29
 
       if (day.type === "rest") {
         ringProgress.style.strokeDashoffset = 0;
@@ -1663,11 +1710,11 @@
       var heroStats = document.getElementById("heroStats");
       if (day.type === "workout") {
         heroStats.innerHTML =
-          '<span class="hero-stat-item">' + getIconSvg("clock", 12) + day.targetTotal + '</span>' +
-          '<span class="hero-stat-item">' + getIconSvg("dumbbell", 12) + 'Lift: ' + day.strengthBlock + '</span>';
+          '<span class="hero-stat-item">' + getIconSvg("clock", 13) + day.targetTotal + '</span>' +
+          '<span class="hero-stat-item">' + getIconSvg("dumbbell", 13) + 'Lift: ' + day.strengthBlock + '</span>';
       } else {
         heroStats.innerHTML =
-          '<span class="hero-stat-item">' + getIconSvg("moon", 12) + 'Off-Day</span>';
+          '<span class="hero-stat-item">' + getIconSvg("moon", 13) + 'Off-Day</span>';
       }
 
       updateRing(day);
@@ -1688,7 +1735,7 @@
           var tip = rec.tips[t];
           tipsHtml +=
             '<div class="rest-tip-item">' +
-              '<div class="rest-tip-icon">' + getIconSvg(tip.icon, 16) + '</div>' +
+              '<div class="rest-tip-icon">' + getIconSvg(tip.icon, 18) + '</div>' +
               '<div>' +
                 '<div class="rest-tip-title">' + tip.title + '</div>' +
                 '<div class="rest-tip-desc">' + tip.desc + '</div>' +
@@ -1698,7 +1745,7 @@
         var restDiv = document.createElement("div");
         restDiv.className = "rest-card";
         restDiv.innerHTML =
-          '<div class="rest-icon-wrap">' + getIconSvg("coffee", 24) + '</div>' +
+          '<div class="rest-icon-wrap">' + getIconSvg("coffee", 28) + '</div>' +
           '<h2 class="rest-title">' + rec.headline + '</h2>' +
           '<p class="rest-subtitle">' + rec.summary + '</p>' +
           '<div>' + tipsHtml + '</div>';
@@ -1724,16 +1771,16 @@
           }
 
           card.innerHTML =
-            '<div class="check-circle" aria-hidden="true">' + getIconSvg("check", 13) + '</div>' +
+            '<div class="check-circle" aria-hidden="true">' + getIconSvg("check", 15) + '</div>' +
             '<div class="ex-content">' +
               '<div class="ex-top-row">' +
                 '<div class="ex-title-wrap">' +
-                  '<span class="ex-title-icon">' + getIconSvg(ex.icon, 14) + '</span>' +
+                  '<span class="ex-title-icon">' + getIconSvg(ex.icon, 16) + '</span>' +
                   '<span class="ex-title">' + ex.name + '</span>' +
                 '</div>' +
-                '<span class="ex-duration-pill">' + getIconSvg("clock", 11) + ex.duration + '</span>' +
+                '<span class="ex-duration-pill">' + getIconSvg("clock", 12) + ex.duration + '</span>' +
               '</div>' +
-              '<div class="ex-machine-line">' + getIconSvg("machine", 13) + '<span>' + ex.machine + '</span></div>' +
+              '<div class="ex-machine-line">' + getIconSvg("machine", 15) + '<span>' + ex.machine + '</span></div>' +
               '<div class="ex-metrics">' + metricsHtml + '</div>' +
               '<div class="ex-tip">' + ex.tip + '</div>' +
             '</div>';
@@ -1821,14 +1868,14 @@
       if (remainingSeconds === 0) {
         timerDisplay.classList.add("done");
         timerToggleBtn.className = "timer-action-btn btn-start";
-        timerToggleBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Restart';
+        timerToggleBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Restart';
       } else if (isRunning) {
         timerDisplay.classList.add("running");
         timerToggleBtn.className = "timer-action-btn btn-pause";
-        timerToggleBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause';
+        timerToggleBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause';
       } else {
         timerToggleBtn.className = "timer-action-btn btn-start";
-        timerToggleBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Start';
+        timerToggleBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Start';
       }
     }
 
