@@ -60,7 +60,7 @@
       color: var(--text-primary);
       line-height: 1.4;
       min-height: 100vh;
-      padding-bottom: 102px;
+      padding-bottom: 106px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -71,7 +71,7 @@
       padding: 14px 14px 28px;
     }
 
-    /* Top Bar — Comfortable Touch Targets */
+    /* Top Bar */
     .top-bar {
       display: -webkit-flex;
       display: flex;
@@ -168,24 +168,20 @@
       margin-bottom: 5px;
     }
 
-    .today-badge.other-day {
-      background: var(--pill-bg);
-      color: var(--text-secondary);
-    }
-
     .day-title {
       font-size: 27px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.12;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .day-focus {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 7px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
     }
 
     .hero-stats {
@@ -247,21 +243,18 @@
     }
 
     .ring-count {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 800;
       line-height: 1;
       font-variant-numeric: tabular-nums;
     }
 
-    .ring-sub {
-      font-size: 9px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-      margin-top: 2px;
+    .ring-count.rest-label {
+      font-size: 13px;
+      letter-spacing: 0.04em;
     }
 
-    /* Thumb-Friendly Day Tabs (S M T W T F S) */
+    /* Prominent Day Tabs (Zero Vertical Space Indicator) */
     .day-tabs {
       display: -webkit-flex;
       display: flex;
@@ -274,25 +267,30 @@
     }
 
     .day-tab {
+      position: relative;
       -webkit-flex: 1;
       flex: 1;
-      min-height: 42px;
-      border: none;
+      height: 42px;
+      border: 2px solid transparent;
       background: transparent;
       color: var(--text-secondary);
-      padding: 6px 0;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       display: -webkit-flex;
       display: flex;
-      -webkit-flex-direction: column;
-      flex-direction: column;
       -webkit-align-items: center;
       align-items: center;
       -webkit-justify-content: center;
       justify-content: center;
+      margin: 0 1px;
+    }
+
+    .day-tab.is-today {
+      border-color: var(--accent-green);
+      background: var(--accent-green-dim);
+      color: var(--accent-green);
     }
 
     .day-tab.active {
@@ -301,31 +299,37 @@
       box-shadow: var(--pill-shadow);
     }
 
-    .day-tab .dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: transparent;
-      margin-top: 3px;
-    }
-
-    .day-tab.is-today .dot {
+    .day-tab.is-today.active {
       background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #000000;
     }
 
-    .day-tab.is-complete .dot {
+    .day-tab.is-complete::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
       background: var(--accent-blue);
+    }
+
+    .day-tab.is-today.active.is-complete::after {
+      background: #000000;
     }
 
     .day-tab.is-rest {
       opacity: 0.65;
     }
 
-    .day-tab.is-rest.active {
+    .day-tab.is-rest.active,
+    .day-tab.is-rest.is-today {
       opacity: 1;
     }
 
-    /* Dismissible Shoulder Care Banner with Generous Close Button */
+    /* Dismissible Shoulder Care Banner */
     .shoulder-banner {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -377,7 +381,7 @@
       cursor: pointer;
     }
 
-    /* Balanced Exercise Cards — Comfortable Breathing Room */
+    /* Exercise Cards */
     .exercise-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -395,11 +399,11 @@
     }
 
     .exercise-card:active {
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .exercise-card.completed {
-      opacity: 0.58;
+      opacity: 0.62;
       border-color: var(--accent-green);
     }
 
@@ -408,7 +412,6 @@
       color: var(--text-secondary);
     }
 
-    /* Checkmark Indicator (26px visual, entire card is tappable) */
     .check-circle {
       width: 26px;
       height: 26px;
@@ -521,7 +524,7 @@
       display: flex;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .metric-chip {
@@ -537,6 +540,78 @@
 
     .metric-chip strong {
       color: var(--text-primary);
+    }
+
+    /* Interactive Weight Selector Row */
+    .weight-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      background: var(--pill-bg);
+      border-radius: 12px;
+      padding: 5px 8px 5px 11px;
+      margin-bottom: 8px;
+    }
+
+    .weight-label {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .weight-label svg {
+      margin-right: 6px;
+      color: var(--accent-green);
+    }
+
+    .weight-controls {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .wt-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .wt-select {
+      height: 34px;
+      min-width: 82px;
+      margin: 0 6px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
     }
 
     .ex-tip {
@@ -613,7 +688,7 @@
       color: var(--text-secondary);
     }
 
-    /* Footer Controls & Equipment Guide — Larger Tappable Rows */
+    /* Footer Controls & Equipment Guide */
     .section-divider {
       margin: 18px 0 10px;
       display: -webkit-flex;
@@ -653,7 +728,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .drawer-toggle {
@@ -735,7 +810,15 @@
       line-height: 1.35;
     }
 
-    /* Thumb-Friendly Floating Rest Timer Dock */
+    .footer-credit {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      padding: 6px 0 10px;
+    }
+
+    /* Microwave-Style Floating Rest Timer Dock */
     .timer-dock {
       position: fixed;
       bottom: 12px;
@@ -747,7 +830,7 @@
       background: rgba(28, 28, 30, 0.96);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 22px;
-      padding: 9px 12px;
+      padding: 9px 14px;
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: center;
@@ -773,40 +856,13 @@
       align-items: center;
     }
 
-    .timer-presets {
-      display: -webkit-flex;
-      display: flex;
-      background: var(--pill-bg);
-      padding: 3px;
-      border-radius: 12px;
-      margin-right: 10px;
-    }
-
-    .preset-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 700;
-      min-height: 36px;
-      min-width: 40px;
-      padding: 0 8px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    .preset-btn.active {
-      background: var(--pill-active);
-      color: var(--text-primary);
-      box-shadow: var(--pill-shadow);
-    }
-
     .timer-display {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      min-width: 54px;
-      text-align: center;
+      min-width: 68px;
+      text-align: left;
+      letter-spacing: -0.02em;
     }
 
     .timer-display.running {
@@ -817,6 +873,23 @@
       color: var(--accent-pink);
     }
 
+    .timer-done-badge {
+      display: none;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(250, 17, 79, 0.18);
+      color: var(--accent-pink);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .timer-done-badge.show {
+      display: inline-block;
+    }
+
     .timer-controls {
       display: -webkit-flex;
       display: flex;
@@ -824,13 +897,19 @@
       align-items: center;
     }
 
-    .timer-action-btn {
-      border: none;
-      height: 40px;
+    .timer-controls > * + * {
+      margin-left: 8px;
+    }
+
+    .add-30-btn {
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      height: 44px;
       padding: 0 14px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: 700;
+      border-radius: 22px;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
       display: -webkit-inline-flex;
       display: inline-flex;
@@ -840,8 +919,26 @@
       justify-content: center;
     }
 
-    .timer-action-btn svg {
-      margin-right: 5px;
+    .add-30-btn:active {
+      opacity: 0.8;
+    }
+
+    .timer-icon-btn {
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
+      cursor: pointer;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .timer-icon-btn:active {
+      opacity: 0.85;
     }
 
     .btn-start {
@@ -857,13 +954,6 @@
     .btn-reset-timer {
       background: var(--pill-bg);
       color: var(--text-primary);
-      width: 40px;
-      padding: 0;
-      margin-left: 7px;
-    }
-
-    .btn-reset-timer svg {
-      margin-right: 0;
     }
 
     /* Extra small screen responsiveness (320px iPod touch) */
@@ -873,27 +963,23 @@
       }
       .timer-dock {
         width: calc(100% - 14px);
-        padding: 8px 9px;
-      }
-      .timer-presets {
-        margin-right: 6px;
-      }
-      .preset-btn {
-        min-width: 35px;
-        padding: 0 6px;
-        font-size: 12px;
+        padding: 8px 10px;
       }
       .timer-display {
-        font-size: 18px;
-        min-width: 48px;
+        font-size: 21px;
+        min-width: 60px;
       }
-      .timer-action-btn {
+      .add-30-btn {
+        height: 40px;
         padding: 0 11px;
-        font-size: 13px;
+        font-size: 14px;
       }
-      .btn-reset-timer {
-        width: 38px;
-        margin-left: 5px;
+      .timer-icon-btn {
+        width: 40px;
+        height: 40px;
+      }
+      .timer-controls > * + * {
+        margin-left: 6px;
       }
     }
   </style>
@@ -930,7 +1016,6 @@
         </svg>
         <div class="ring-center">
           <div class="ring-count" id="ringCount">0/5</div>
-          <div class="ring-sub" id="ringSub">DONE</div>
         </div>
       </div>
     </div>
@@ -1019,25 +1104,23 @@
         </div>
       </div>
     </div>
+
+    <div class="footer-credit">Generated with Gemini by Sunit J</div>
   </div>
 
-  <!-- Thumb-Friendly Floating Rest Timer -->
+  <!-- Microwave-Style 30s Rest Timer -->
   <div class="timer-dock" role="region" aria-label="Rest Timer">
     <div class="timer-left">
-      <div class="timer-presets">
-        <button class="preset-btn" data-sec="30">30s</button>
-        <button class="preset-btn active" data-sec="60">60s</button>
-        <button class="preset-btn" data-sec="90">90s</button>
-      </div>
-      <div class="timer-display" id="timerDisplay">01:00</div>
+      <div class="timer-display" id="timerDisplay">00:30</div>
+      <span class="timer-done-badge" id="timerDoneBadge">Time's Up!</span>
     </div>
     <div class="timer-controls">
-      <button class="timer-action-btn btn-start" id="timerToggleBtn">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-        Start
+      <button class="add-30-btn" id="timerAdd30Btn" aria-label="Add 30 seconds">+30s</button>
+      <button class="timer-icon-btn btn-start" id="timerToggleBtn" aria-label="Start Timer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
       </button>
-      <button class="timer-action-btn btn-reset-timer" id="timerResetBtn" aria-label="Reset Timer">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      <button class="timer-icon-btn btn-reset-timer" id="timerResetBtn" aria-label="Reset Timer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
       </button>
     </div>
   </div>
@@ -1050,7 +1133,7 @@
         name: "Sunday",
         type: "workout",
         focus: "Push — Chest, Shoulders, Triceps",
-        targetTotal: "45–55 min",
+        targetTotal: "40–50 min",
         strengthBlock: "20–30 min",
         shoulderCare: true,
         exercises: [
@@ -1060,6 +1143,7 @@
             name: "Warm-up walk + mobility",
             duration: "5 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
             reps: "5 min",
             rest: "",
@@ -1071,6 +1155,8 @@
             name: "Seated chest press",
             duration: "6 min",
             machine: "HOIST HD-1500 Multi Press",
+            weightKey: "hoist-hd1500-chest-press",
+            weightType: "machine",
             sets: "2",
             reps: "8–12",
             rest: "60–90s",
@@ -1082,6 +1168,8 @@
             name: "Dumbbell lateral raise",
             duration: "5 min",
             machine: "Dumbbells",
+            weightKey: "db-lateral-raise",
+            weightType: "dumbbell",
             sets: "2",
             reps: "10–15",
             rest: "60s",
@@ -1093,6 +1181,8 @@
             name: "Dumbbell triceps kickback",
             duration: "5 min",
             machine: "Dumbbells",
+            weightKey: "db-triceps-kickback",
+            weightType: "dumbbell",
             sets: "2",
             reps: "10–15",
             rest: "60s",
@@ -1102,10 +1192,11 @@
             id: "sun-5",
             icon: "heart",
             name: "Cardio",
-            duration: "20 min",
+            duration: "15 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
-            reps: "20 min",
+            reps: "15 min",
             rest: "",
             tip: "Keep posture upright, swing arms naturally, and maintain a brisk conversational pace."
           }
@@ -1117,7 +1208,7 @@
         name: "Monday",
         type: "workout",
         focus: "Pull — Back, Biceps, Rear Delts",
-        targetTotal: "45–55 min",
+        targetTotal: "40–50 min",
         strengthBlock: "20–30 min",
         shoulderCare: true,
         exercises: [
@@ -1127,6 +1218,7 @@
             name: "Warm-up walk",
             duration: "5 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
             reps: "5 min",
             rest: "",
@@ -1138,6 +1230,8 @@
             name: "Lat pulldown",
             duration: "6 min",
             machine: "HOIST HD-3200 Lat Pulldown / Mid Row",
+            weightKey: "hoist-hd3200-lat-pulldown",
+            weightType: "machine",
             sets: "2",
             reps: "8–12",
             rest: "60–90s",
@@ -1149,6 +1243,8 @@
             name: "Seated mid row",
             duration: "6 min",
             machine: "HOIST HD-3200 Lat Pulldown / Mid Row",
+            weightKey: "hoist-hd3200-mid-row",
+            weightType: "machine",
             sets: "2",
             reps: "8–12",
             rest: "60–90s",
@@ -1160,6 +1256,8 @@
             name: "Dumbbell biceps curl",
             duration: "5 min",
             machine: "Dumbbells",
+            weightKey: "db-biceps-curl",
+            weightType: "dumbbell",
             sets: "2",
             reps: "10–12",
             rest: "60s",
@@ -1171,6 +1269,8 @@
             name: "Rear-delt fly",
             duration: "5 min",
             machine: "HOIST HD-3900 Pec Fly / Rear Delt",
+            weightKey: "hoist-hd3900-rear-delt",
+            weightType: "machine",
             sets: "2",
             reps: "10–15",
             rest: "60s",
@@ -1180,10 +1280,11 @@
             id: "mon-6",
             icon: "heart",
             name: "Cardio",
-            duration: "20 min",
+            duration: "15 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
-            reps: "20 min",
+            reps: "15 min",
             rest: "",
             tip: "Steady moderate pace—avoid leaning heavily on the handrails."
           }
@@ -1195,7 +1296,7 @@
         name: "Tuesday",
         type: "workout",
         focus: "Legs — Quads, Hamstrings, Calves",
-        targetTotal: "45–55 min",
+        targetTotal: "40–50 min",
         strengthBlock: "20–30 min",
         shoulderCare: false,
         exercises: [
@@ -1205,6 +1306,7 @@
             name: "Warm-up walk",
             duration: "5 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
             reps: "5 min",
             rest: "",
@@ -1216,6 +1318,8 @@
             name: "Leg press",
             duration: "7 min",
             machine: "HOIST RS-1403 Leg Press",
+            weightKey: "hoist-rs1403-leg-press",
+            weightType: "machine",
             sets: "2",
             reps: "10–12",
             rest: "90s",
@@ -1227,6 +1331,8 @@
             name: "Leg extension",
             duration: "5 min",
             machine: "HOIST HD-3400 Leg Extension / Leg Curl",
+            weightKey: "hoist-hd3400-leg-ext",
+            weightType: "machine",
             sets: "2",
             reps: "10–15",
             rest: "60s",
@@ -1238,6 +1344,8 @@
             name: "Leg curl",
             duration: "5 min",
             machine: "HOIST HD-3400 Leg Extension / Leg Curl",
+            weightKey: "hoist-hd3400-leg-curl",
+            weightType: "machine",
             sets: "2",
             reps: "10–15",
             rest: "60s",
@@ -1249,6 +1357,8 @@
             name: "Standing calf raise",
             duration: "4 min",
             machine: "Dumbbells or bodyweight",
+            weightKey: "db-calf-raise",
+            weightType: "dumbbell",
             sets: "2",
             reps: "12–15",
             rest: "60s",
@@ -1258,10 +1368,11 @@
             id: "tue-6",
             icon: "heart",
             name: "Cardio",
-            duration: "20 min",
+            duration: "15 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
-            reps: "20 min",
+            reps: "15 min",
             rest: "",
             tip: "Comfortable cool-down pace to flush out leg fatigue."
           }
@@ -1303,7 +1414,7 @@
         name: "Thursday",
         type: "workout",
         focus: "Upper — Chest, Back, Arms",
-        targetTotal: "50–60 min",
+        targetTotal: "45–55 min",
         strengthBlock: "25–30 min",
         shoulderCare: true,
         exercises: [
@@ -1313,6 +1424,7 @@
             name: "Warm-up walk",
             duration: "5 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
             reps: "5 min",
             rest: "",
@@ -1324,6 +1436,8 @@
             name: "Seated chest press",
             duration: "6 min",
             machine: "HOIST HD-1500 Multi Press",
+            weightKey: "hoist-hd1500-chest-press",
+            weightType: "machine",
             sets: "2",
             reps: "8–12",
             rest: "60–90s",
@@ -1335,6 +1449,8 @@
             name: "Lat pulldown",
             duration: "6 min",
             machine: "HOIST HD-3200 Lat Pulldown / Mid Row",
+            weightKey: "hoist-hd3200-lat-pulldown",
+            weightType: "machine",
             sets: "2",
             reps: "8–12",
             rest: "60–90s",
@@ -1346,6 +1462,8 @@
             name: "Seated mid row",
             duration: "6 min",
             machine: "HOIST HD-3200 Lat Pulldown / Mid Row",
+            weightKey: "hoist-hd3200-mid-row",
+            weightType: "machine",
             sets: "2",
             reps: "8–12",
             rest: "60–90s",
@@ -1357,6 +1475,8 @@
             name: "Dumbbell biceps curl",
             duration: "4 min",
             machine: "Dumbbells",
+            weightKey: "db-biceps-curl",
+            weightType: "dumbbell",
             sets: "2",
             reps: "10–12",
             rest: "60s",
@@ -1368,6 +1488,8 @@
             name: "Dumbbell triceps kickback",
             duration: "4 min",
             machine: "Dumbbells",
+            weightKey: "db-triceps-kickback",
+            weightType: "dumbbell",
             sets: "2",
             reps: "10–15",
             rest: "60s",
@@ -1377,10 +1499,11 @@
             id: "thu-7",
             icon: "heart",
             name: "Cardio",
-            duration: "20 min",
+            duration: "15 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
-            reps: "20 min",
+            reps: "15 min",
             rest: "",
             tip: "Moderate steady walk or light intervals with tall posture."
           }
@@ -1392,7 +1515,7 @@
         name: "Friday",
         type: "workout",
         focus: "Lower + Abs — Glutes, Legs, Core",
-        targetTotal: "50–60 min",
+        targetTotal: "45–55 min",
         strengthBlock: "25–35 min",
         shoulderCare: false,
         exercises: [
@@ -1402,6 +1525,7 @@
             name: "Warm-up walk",
             duration: "5 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
             reps: "5 min",
             rest: "",
@@ -1413,6 +1537,8 @@
             name: "Leg press",
             duration: "7 min",
             machine: "HOIST RS-1403 Leg Press",
+            weightKey: "hoist-rs1403-leg-press",
+            weightType: "machine",
             sets: "2",
             reps: "10–12",
             rest: "90s",
@@ -1424,6 +1550,8 @@
             name: "Leg curl",
             duration: "5 min",
             machine: "HOIST HD-3400 Leg Extension / Leg Curl",
+            weightKey: "hoist-hd3400-leg-curl",
+            weightType: "machine",
             sets: "2",
             reps: "10–15",
             rest: "60s",
@@ -1435,6 +1563,8 @@
             name: "Dumbbell Romanian deadlift",
             duration: "7 min",
             machine: "Dumbbells",
+            weightKey: "db-romanian-deadlift",
+            weightType: "dumbbell",
             sets: "2",
             reps: "10–12",
             rest: "90s",
@@ -1446,6 +1576,7 @@
             name: "Reverse crunch",
             duration: "4 min",
             machine: "Mat / bodyweight",
+            weightKey: "",
             sets: "2",
             reps: "10–15",
             rest: "45–60s",
@@ -1457,6 +1588,7 @@
             name: "Plank",
             duration: "3 min",
             machine: "Mat / bodyweight",
+            weightKey: "",
             sets: "2",
             reps: "20–40s",
             rest: "45–60s",
@@ -1466,10 +1598,11 @@
             id: "fri-7",
             icon: "heart",
             name: "Cardio",
-            duration: "20 min",
+            duration: "15 min",
             machine: "Treadmill",
+            weightKey: "",
             sets: "",
-            reps: "20 min",
+            reps: "15 min",
             rest: "",
             tip: "Comfortable moderate pace to finish the week strong."
           }
@@ -1507,6 +1640,21 @@
       }
     ];
 
+    function getWeightOptions(type) {
+      var list = [];
+      if (type === "dumbbell") {
+        var dbs = [5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
+        for (var i = 0; i < dbs.length; i++) {
+          list.push(dbs[i] + " lb");
+        }
+      } else {
+        for (var w = 10; w <= 300; w += 5) {
+          list.push(w + " lb");
+        }
+      }
+      return list;
+    }
+
     function getIconSvg(type, size) {
       size = size || 16;
       var icons = {
@@ -1528,6 +1676,7 @@
     }
 
     var STORAGE_KEY = "gym_dashboard_state_v2";
+    var WEIGHTS_KEY = "gym_equipment_weights_v1";
     var THEME_KEY = "gym_dashboard_theme_v1";
     var SHOULDER_DISMISSED_KEY = "gym_shoulder_banner_dismissed_v1";
 
@@ -1564,7 +1713,18 @@
       return { week: currentWeek, completed: {} };
     }
 
+    function loadWeights() {
+      try {
+        var raw = localStorage.getItem(WEIGHTS_KEY);
+        if (raw) {
+          return JSON.parse(raw) || {};
+        }
+      } catch (e) {}
+      return {};
+    }
+
     var appState = loadState();
+    var savedWeights = loadWeights();
 
     function saveState() {
       try {
@@ -1572,7 +1732,12 @@
       } catch (e) {}
     }
 
-    // Theme Setup
+    function saveWeights() {
+      try {
+        localStorage.setItem(WEIGHTS_KEY, JSON.stringify(savedWeights));
+      } catch (e) {}
+    }
+
     function applyTheme(theme) {
       var html = document.documentElement;
       var sun = document.getElementById("themeIconSun");
@@ -1602,7 +1767,6 @@
       applyTheme(isDark ? "light" : "dark");
     });
 
-    // Dismiss Shoulder Note
     document.getElementById("closeShoulderBtn").addEventListener("click", function () {
       shoulderBannerDismissed = true;
       document.getElementById("shoulderBanner").style.display = "none";
@@ -1611,7 +1775,6 @@
       } catch (e) {}
     });
 
-    // Date Header
     function renderDateHeader() {
       var now = new Date();
       var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -1619,7 +1782,6 @@
       document.getElementById("currentDateText").textContent = days[now.getDay()] + ", " + months[now.getMonth()] + " " + now.getDate();
     }
 
-    // Render Single-Letter Day Tabs (S M T W T F S)
     function renderTabs() {
       var container = document.getElementById("dayTabs");
       container.innerHTML = "";
@@ -1647,7 +1809,7 @@
             if (allDone) btn.classList.add("is-complete");
           }
 
-          btn.innerHTML = '<span>' + day.letter + '</span><span class="dot"></span>';
+          btn.textContent = day.letter;
 
           btn.addEventListener("click", function () {
             selectedDayIndex = day.dayIndex;
@@ -1659,21 +1821,20 @@
       }
     }
 
-    // Update Activity Ring
     function updateRing(day) {
       var ringProgress = document.getElementById("ringProgress");
       var ringCount = document.getElementById("ringCount");
-      var ringSub = document.getElementById("ringSub");
-      var circumference = 182.21; // 2 * PI * 29
+      var circumference = 182.21;
 
       if (day.type === "rest") {
         ringProgress.style.strokeDashoffset = 0;
         ringProgress.style.stroke = "var(--accent-cyan)";
+        ringCount.classList.add("rest-label");
         ringCount.textContent = "REST";
-        ringSub.textContent = "OFF";
         return;
       }
 
+      ringCount.classList.remove("rest-label");
       var total = day.exercises.length;
       var done = 0;
       for (var i = 0; i < total; i++) {
@@ -1685,10 +1846,8 @@
       ringProgress.style.stroke = done === total ? "var(--accent-blue)" : "var(--accent-green)";
       ringProgress.style.strokeDashoffset = offset;
       ringCount.textContent = done + "/" + total;
-      ringSub.textContent = done === total ? "ALL DONE" : "DONE";
     }
 
-    // Render Main Dashboard
     function renderDashboard() {
       var day = WORKOUT_PLAN[selectedDayIndex];
       var isToday = selectedDayIndex === todayDeviceIndex;
@@ -1697,11 +1856,10 @@
 
       var badge = document.getElementById("dayBadge");
       if (isToday) {
+        badge.style.display = "inline-block";
         badge.textContent = day.type === "rest" ? "TODAY • REST" : "TODAY";
-        badge.classList.remove("other-day");
       } else {
-        badge.textContent = day.name.toUpperCase();
-        badge.classList.add("other-day");
+        badge.style.display = "none";
       }
 
       document.getElementById("heroDayName").textContent = day.name;
@@ -1770,6 +1928,26 @@
             metricsHtml += '<span class="metric-chip">Rest: <strong>' + ex.rest + '</strong></span>';
           }
 
+          var weightRowHtml = "";
+          if (ex.weightKey) {
+            var options = getWeightOptions(ex.weightType);
+            var currentVal = savedWeights[ex.weightKey] || "";
+            var optsHtml = '<option value="">-- lb --</option>';
+            for (var o = 0; o < options.length; o++) {
+              var sel = (options[o] === currentVal) ? " selected" : "";
+              optsHtml += '<option value="' + options[o] + '"' + sel + '>' + options[o] + '</option>';
+            }
+            weightRowHtml =
+              '<div class="weight-row">' +
+                '<span class="weight-label">' + getIconSvg("dumbbell", 14) + 'Weight</span>' +
+                '<div class="weight-controls">' +
+                  '<button type="button" class="wt-step-btn wt-minus" aria-label="Decrease weight">&minus;</button>' +
+                  '<select class="wt-select" aria-label="Select weight">' + optsHtml + '</select>' +
+                  '<button type="button" class="wt-step-btn wt-plus" aria-label="Increase weight">+</button>' +
+                '</div>' +
+              '</div>';
+          }
+
           card.innerHTML =
             '<div class="check-circle" aria-hidden="true">' + getIconSvg("check", 15) + '</div>' +
             '<div class="ex-content">' +
@@ -1782,8 +1960,51 @@
               '</div>' +
               '<div class="ex-machine-line">' + getIconSvg("machine", 15) + '<span>' + ex.machine + '</span></div>' +
               '<div class="ex-metrics">' + metricsHtml + '</div>' +
+              weightRowHtml +
               '<div class="ex-tip">' + ex.tip + '</div>' +
             '</div>';
+
+          if (ex.weightKey) {
+            var wtRow = card.querySelector(".weight-row");
+            var selectEl = card.querySelector(".wt-select");
+            var minusBtn = card.querySelector(".wt-minus");
+            var plusBtn = card.querySelector(".wt-plus");
+            var optionsList = getWeightOptions(ex.weightType);
+
+            wtRow.addEventListener("click", function (e) {
+              e.stopPropagation();
+            });
+
+            selectEl.addEventListener("change", function (e) {
+              e.stopPropagation();
+              savedWeights[ex.weightKey] = selectEl.value;
+              saveWeights();
+            });
+
+            minusBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              var idx = optionsList.indexOf(selectEl.value);
+              if (idx > 0) {
+                selectEl.value = optionsList[idx - 1];
+              } else if (idx === -1) {
+                selectEl.value = optionsList[0];
+              }
+              savedWeights[ex.weightKey] = selectEl.value;
+              saveWeights();
+            });
+
+            plusBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              var idx = optionsList.indexOf(selectEl.value);
+              if (idx >= 0 && idx < optionsList.length - 1) {
+                selectEl.value = optionsList[idx + 1];
+              } else if (idx === -1) {
+                selectEl.value = optionsList[0];
+              }
+              savedWeights[ex.weightKey] = selectEl.value;
+              saveWeights();
+            });
+          }
 
           card.addEventListener("click", function () {
             appState.completed[ex.id] = !appState.completed[ex.id];
@@ -1811,7 +2032,6 @@
       renderDashboard();
     });
 
-    // Equipment Drawer Toggle
     var eqBtn = document.getElementById("eqDrawerBtn");
     var eqContent = document.getElementById("eqDrawerContent");
     var eqChevron = document.getElementById("eqChevron");
@@ -1823,16 +2043,21 @@
       eqChevron.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
     });
 
-    // Adjustable Rest Countdown Timer (30s, 60s, 90s)
-    var presetSeconds = 60;
-    var remainingSeconds = 60;
+    var DEFAULT_SECONDS = 30;
+    var remainingSeconds = DEFAULT_SECONDS;
     var timerInterval = null;
     var isRunning = false;
+    var timerFinished = false;
+    var sharedAudioCtx = null;
 
     var timerDisplay = document.getElementById("timerDisplay");
+    var timerDoneBadge = document.getElementById("timerDoneBadge");
+    var timerAdd30Btn = document.getElementById("timerAdd30Btn");
     var timerToggleBtn = document.getElementById("timerToggleBtn");
     var timerResetBtn = document.getElementById("timerResetBtn");
-    var presetBtns = document.querySelectorAll(".preset-btn");
+
+    var PLAY_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+    var PAUSE_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
 
     function formatTime(sec) {
       var m = String(Math.floor(sec / 60));
@@ -1842,40 +2067,67 @@
       return m + ":" + s;
     }
 
-    function playChime() {
+    function unlockAudio() {
       try {
         var AudioCtx = window.AudioContext || window.webkitAudioContext;
-        var ctx = new AudioCtx();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.18);
-        gain.gain.setValueAtTime(0.25, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.45);
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === "suspended") {
+          sharedAudioCtx.resume();
+        }
       } catch (e) {}
-      if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
+    }
+
+    function playMessageTone() {
+      try {
+        unlockAudio();
+        if (!sharedAudioCtx) return;
+        var now = sharedAudioCtx.currentTime;
+
+        var notes = [1046.5, 1567.98];
+        for (var i = 0; i < notes.length; i++) {
+          var osc = sharedAudioCtx.createOscillator();
+          var gain = sharedAudioCtx.createGain();
+          osc.type = "sine";
+          var startT = now + i * 0.14;
+          osc.frequency.setValueAtTime(notes[i], startT);
+          gain.gain.setValueAtTime(0.001, startT);
+          gain.gain.linearRampToValueAtTime(0.32, startT + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, startT + 0.36);
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(startT);
+          osc.stop(startT + 0.38);
+        }
+      } catch (e) {}
+
+      if (navigator.vibrate) {
+        navigator.vibrate([220, 90, 220]);
+      }
     }
 
     function updateTimerUI() {
       timerDisplay.textContent = formatTime(remainingSeconds);
       timerDisplay.classList.remove("running", "done");
+      timerDoneBadge.classList.remove("show");
 
-      if (remainingSeconds === 0) {
+      if (timerFinished && remainingSeconds === 0) {
         timerDisplay.classList.add("done");
-        timerToggleBtn.className = "timer-action-btn btn-start";
-        timerToggleBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Restart';
+        timerDoneBadge.classList.add("show");
+        timerToggleBtn.className = "timer-icon-btn btn-start";
+        timerToggleBtn.setAttribute("aria-label", "Start Timer");
+        timerToggleBtn.innerHTML = PLAY_SVG;
       } else if (isRunning) {
         timerDisplay.classList.add("running");
-        timerToggleBtn.className = "timer-action-btn btn-pause";
-        timerToggleBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause';
+        timerToggleBtn.className = "timer-icon-btn btn-pause";
+        timerToggleBtn.setAttribute("aria-label", "Pause Timer");
+        timerToggleBtn.innerHTML = PAUSE_SVG;
       } else {
-        timerToggleBtn.className = "timer-action-btn btn-start";
-        timerToggleBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Start';
+        timerToggleBtn.className = "timer-icon-btn btn-start";
+        timerToggleBtn.setAttribute("aria-label", "Start Timer");
+        timerToggleBtn.innerHTML = PLAY_SVG;
       }
     }
 
@@ -1886,21 +2138,31 @@
     }
 
     function startTimer() {
+      unlockAudio();
       if (remainingSeconds === 0) {
-        remainingSeconds = presetSeconds;
+        remainingSeconds = DEFAULT_SECONDS;
       }
+      timerFinished = false;
       isRunning = true;
       updateTimerUI();
       timerInterval = setInterval(function () {
         remainingSeconds--;
         if (remainingSeconds <= 0) {
           remainingSeconds = 0;
+          timerFinished = true;
           stopTimer();
-          playChime();
+          playMessageTone();
         }
         updateTimerUI();
       }, 1000);
     }
+
+    timerAdd30Btn.addEventListener("click", function () {
+      unlockAudio();
+      timerFinished = false;
+      remainingSeconds += 30;
+      updateTimerUI();
+    });
 
     timerToggleBtn.addEventListener("click", function () {
       if (isRunning) {
@@ -1913,26 +2175,11 @@
 
     timerResetBtn.addEventListener("click", function () {
       stopTimer();
-      remainingSeconds = presetSeconds;
+      timerFinished = false;
+      remainingSeconds = DEFAULT_SECONDS;
       updateTimerUI();
     });
 
-    for (var p = 0; p < presetBtns.length; p++) {
-      (function (btn) {
-        btn.addEventListener("click", function () {
-          for (var k = 0; k < presetBtns.length; k++) {
-            presetBtns[k].classList.remove("active");
-          }
-          btn.classList.add("active");
-          presetSeconds = parseInt(btn.getAttribute("data-sec"), 10);
-          stopTimer();
-          remainingSeconds = presetSeconds;
-          updateTimerUI();
-        });
-      })(presetBtns[p]);
-    }
-
-    // Initialize
     renderDateHeader();
     renderDashboard();
     updateTimerUI();
