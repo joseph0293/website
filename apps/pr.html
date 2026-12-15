@@ -639,8 +639,12 @@
         : `Window: ${formatShortRange(forecast.card.min, forecast.card.max)}`;
     }
 
-    function renderForecastTimeline(forecast) {
+    function renderForecastTimeline(forecast, options = {}) {
+      const { scrollToNext = false } = options;
       const container = document.getElementById("forecast-timeline-container");
+      const existingStrip = document.getElementById("timeline-scroll-strip");
+      const previousScrollLeft = existingStrip ? existingStrip.scrollLeft : 0;
+
       document.getElementById("forecast-anchor-note").textContent = forecast.anchorLabel;
 
       const projectedDetails = {
@@ -772,7 +776,7 @@
       }).join("");
 
       container.innerHTML = `
-        <div id="timeline-scroll-strip" class="flex items-stretch overflow-x-auto pb-3 pt-1 px-0.5 scroll-smooth">
+        <div id="timeline-scroll-strip" class="relative flex items-stretch overflow-x-auto pb-3 pt-1 px-1">
           ${nodesHtml}
         </div>
       `;
@@ -784,23 +788,33 @@
           const todayYMD = getDeviceTodayYMD();
           state.data[key] = todayYMD;
           saveData();
-          renderAll();
+          renderAll({ scrollToNext: true });
           showToast(`Logged ${key.toUpperCase()} for today (${formatDisplayDate(todayYMD, false)})`);
         });
       });
 
-      // Scroll only the horizontal timeline strip to the active "Next Milestone" card
-      requestAnimationFrame(() => {
-        const strip = document.getElementById("timeline-scroll-strip");
-        const activeCard = strip ? strip.querySelector('[data-next-milestone-node="true"]') : null;
-        if (strip && activeCard) {
-          const targetScrollLeft = activeCard.offsetLeft - 16;
-          strip.scrollTo({
-            left: Math.max(0, targetScrollLeft),
-            behavior: "auto"
+      // Align the horizontal strip cleanly using bounding rects (mobile & desktop safe)
+      const strip = document.getElementById("timeline-scroll-strip");
+      if (strip) {
+        if (scrollToNext) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              const activeCard = strip.querySelector('[data-next-milestone-node="true"]');
+              if (activeCard) {
+                const stripRect = strip.getBoundingClientRect();
+                const cardRect = activeCard.getBoundingClientRect();
+                const targetLeft = strip.scrollLeft + (cardRect.left - stripRect.left) - 16;
+                strip.scrollTo({
+                  left: Math.max(0, targetLeft),
+                  behavior: "smooth"
+                });
+              }
+            });
           });
+        } else {
+          strip.scrollLeft = previousScrollLeft;
         }
-      });
+      }
     }
 
     function renderMilestoneList(forecast) {
@@ -909,7 +923,7 @@
           const key = e.target.dataset.milestoneKey;
           state.data[key] = e.target.value;
           saveData();
-          renderAll();
+          renderAll({ scrollToNext: true });
           showToast(`Saved ${key.toUpperCase()} milestone to local storage`);
         });
       });
@@ -986,10 +1000,10 @@
       }).join("");
     }
 
-    function renderAll() {
+    function renderAll(options = {}) {
       const forecast = calculateForecast();
       renderKPIs(forecast);
-      renderForecastTimeline(forecast);
+      renderForecastTimeline(forecast, options);
       renderMilestoneList(forecast);
       renderTrackerStatuses();
       renderStageDurations();
@@ -1069,15 +1083,15 @@
       document.getElementById("btn-reset-default").addEventListener("click", () => {
         state.data = { ...DEFAULT_PR_DATA };
         saveData();
-        renderAll();
+        renderAll({ scrollToNext: true });
         showToast("Cleared all saved milestone data");
       });
 
-      // Re-sync live device date if tab regains focus or crosses midnight
+      // Re-sync live device date if tab regains focus without hijacking scroll position
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) renderAll();
+        if (!document.hidden) renderAll({ scrollToNext: false });
       });
-      window.addEventListener("focus", () => renderAll());
+      window.addEventListener("focus", () => renderAll({ scrollToNext: false }));
     }
 
     // =========================================================================
@@ -1086,7 +1100,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       initTheme();
       bindEvents();
-      renderAll();
+      renderAll({ scrollToNext: true });
     });
   </script>
 </body>
