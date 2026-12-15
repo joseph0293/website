@@ -122,7 +122,7 @@
       <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Processing Time</span>
-          <span class="text-xs text-zinc-400 dark:text-zinc-500">vs. 180d std</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">vs. 152d CEC med</span>
         </div>
         <div class="mt-3">
           <div class="flex items-baseline gap-2">
@@ -192,8 +192,8 @@
 
       <!-- Benchmark Footnote -->
       <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-        <span>Benchmarks: IRCC Inland Virtual Landing (P1 → P2: 4–12d, P2 → eCOPR: 3–10d, Card Production + Canada Post: 30–45d).</span>
-        <span id="forecast-anchor-note" class="font-medium text-zinc-600 dark:text-zinc-300">Forecast anchored to device date</span>
+        <span>MapleAlerts Dec 2026 Inland CEC Medians: AOR→eCOPR 152d (P25–P75: 115–172d) · P1→P2: 7d · P2→eCOPR: 5d · Card: ~40d.</span>
+        <span id="forecast-anchor-note" class="font-medium text-zinc-600 dark:text-zinc-300">Awaiting prior milestones</span>
       </div>
     </section>
 
@@ -275,10 +275,10 @@
         <!-- Stage Duration Breakdown Card -->
         <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold tracking-tight">Stage Durations</h3>
-            <span class="text-xs text-zinc-400">Days between steps</span>
+            <h3 class="text-base font-semibold tracking-tight">Stage Durations vs. Benchmark</h3>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">MapleAlerts CEC</span>
           </div>
-          <div id="stage-durations-list" class="space-y-3">
+          <div id="stage-durations-list" class="space-y-3.5">
             <!-- Rendered dynamically -->
           </div>
           <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between">
@@ -286,6 +286,17 @@
             <button id="btn-reset-default" type="button" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">
               Clear all data
             </button>
+          </div>
+        </div>
+
+        <!-- Contextual PR Journey Tips & Portal Insights -->
+        <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold tracking-tight">Stage Insights &amp; Tips</h3>
+            <span id="tip-stage-tag" class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">General</span>
+          </div>
+          <div id="contextual-tips-list" class="space-y-2.5 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <!-- Rendered dynamically based on current stage -->
           </div>
         </div>
 
@@ -348,45 +359,54 @@
       { key: "ita",     label: "Invitation to Apply (ITA)",     short: "ITA",       desc: "Express Entry draw invitation received" },
       { key: "aor",     label: "Acknowledgement of Receipt",    short: "AOR",       desc: "e-APR submitted & official AOR issued" },
       { key: "bil",     label: "Biometrics Instruction Letter", short: "BIL",       desc: "IRCC request to submit biometrics" },
-      { key: "bio",     label: "Biometrics Completed",          short: "Bio Done",  desc: "Fingerprints & photo enrolled at VAC/Service Canada" },
-      { key: "medical", label: "Medical Exam Passed",           short: "Medical",   desc: "IME results reviewed and passed by IRCC" },
-      { key: "p1",      label: "Portal 1 Email (P1)",           short: "Portal 1",  desc: "IRCC PR confirmation details email received" },
-      { key: "p1reply", label: "Portal 1 Replied",              short: "P1 Reply",  desc: "Sent name, UCI, email, entry dates & address" },
-      { key: "p2",      label: "Portal 2 Credentials (P2)",     short: "Portal 2",  desc: "Declared in-Canada presence & uploaded PR photo" },
-      { key: "ecopr",   label: "eCOPR Document Issued",         short: "eCOPR",     desc: "Official landing document signed & available" },
-      { key: "card",    label: "Physical PR Card Mailed",       short: "PR Card",   desc: "Card printed & delivered to Canadian address" }
+      { key: "bio",     label: "Biometrics Completed",          short: "Biometrics",desc: "Fingerprints & photo linked in GCKey" },
+      { key: "medical", label: "Medical Exam Passed",           short: "Medical",   desc: "IME results approved on tracker" },
+      { key: "p1",      label: "Portal 1 Email (P1)",           short: "Portal 1",  desc: "IRCC PR confirmation email received" },
+      { key: "p1reply", label: "Replied to Portal 1",           short: "P1 Reply",  desc: "Sent declaration details & Canada address" },
+      { key: "p2",      label: "Portal 2 Credentials (P2)",     short: "Portal 2",  desc: "PR Portal login + photo & address upload" },
+      { key: "ecopr",   label: "eCOPR Document Issued",         short: "eCOPR",     desc: "Official electronic Confirmation of PR" },
+      { key: "card",    label: "PR Card Mailed & Delivered",    short: "PR Card",   desc: "Physical PR card received at address" }
     ];
 
-    // 2026 Canadian Inland PR Portal & Card Production Benchmarks (in calendar days)
+    // 2026 Canadian Inland CEC Portal & Card Production Benchmarks (MapleAlerts Dec 2026 Cohort)
     const PACE_MODELS = {
       fast: {
         name: "Fast (P25)",
         p1ReplyToP2: 4,
         p2ToEcopr: 3,
-        ecoprToCard: 28,
+        ecoprToCard: 30,
         p2Range: [3, 5],
-        ecoprRange: [6, 10],
-        cardRange: [24, 34]
+        ecoprRange: [2, 4],
+        cardRange: [25, 35]
       },
       median: {
         name: "Typical (Median)",
         p1ReplyToP2: 7,
         p2ToEcopr: 5,
-        ecoprToCard: 35,
+        ecoprToCard: 40,
         p2Range: [4, 11],
-        ecoprRange: [9, 18],
-        cardRange: [30, 45]
+        ecoprRange: [3, 7],
+        cardRange: [32, 46]
       },
       conservative: {
         name: "Conservative (P75)",
-        p1ReplyToP2: 12,
-        p2ToEcopr: 9,
-        ecoprToCard: 45,
-        p2Range: [8, 16],
-        ecoprRange: [15, 27],
-        cardRange: [38, 56]
+        p1ReplyToP2: 11,
+        p2ToEcopr: 7,
+        ecoprToCard: 50,
+        p2Range: [8, 15],
+        ecoprRange: [5, 11],
+        cardRange: [42, 60]
       }
     };
+
+    // MapleAlerts Dec 2026 Inland CEC Stage Benchmarks (n=10,502 tracked applicants)
+    const CEC_STAGE_BENCHMARKS = [
+      { id: "ita_aor", label: "ITA → AOR",           median: 28, p25: 14, p75: 45, max: 60,  color: "bg-zinc-600 dark:bg-zinc-400" },
+      { id: "aor_bil", label: "AOR → BIL",           median: 42, p25: 28, p75: 59, max: 75,  color: "bg-blue-500" },
+      { id: "aor_med", label: "AOR → Medical",       median: 60, p25: 43, p75: 75, max: 90,  color: "bg-indigo-500" },
+      { id: "aor_p1",  label: "AOR → Portal 1",      median: 134, p25: 95, p75: 158, max: 180, color: "bg-emerald-500" },
+      { id: "p1_ecopr",label: "P1 → eCOPR",          median: 13, p25: 9,  p75: 18, max: 30,  color: "bg-rose-500" }
+    ];
 
     // =========================================================================
     // 2. DATE & STORAGE UTILITIES (Strict UTC YYYY-MM-DD math to avoid TZ shift)
@@ -487,85 +507,97 @@
       }
     }
 
-    // =========================================================================
-    // 3. APPLICATION STATE
-    // =========================================================================
-    const state = {
+    // Application Runtime State
+    let state = {
       data: loadStoredData(),
       pace: "median",
       holidayBuffer: true
     };
 
     // =========================================================================
-    // 4. CORE PREDICTION ENGINE (Anchored to latest completed milestone or today)
+    // 4. CORE PREDICTION ENGINE (Strictly gated by prior milestone completion)
     // =========================================================================
     function calculateForecast() {
       const d = state.data;
       const model = PACE_MODELS[state.pace];
-      const todayYMD = getDeviceTodayYMD();
 
-      // Determine best available anchor for virtual landing steps
-      const hasP1Reply = Boolean(d.p1reply);
-      const hasP1 = Boolean(d.p1);
-      const p1AnchorYMD = d.p1reply || d.p1 || todayYMD;
-      const anchorDate = parseYMD(p1AnchorYMD);
+      // Gating conditions: predictions only unlock once their prerequisite milestone is logged
+      const p1AnchorYMD = d.p1reply || d.p1 || "";
+      const hasP2Unlocked = Boolean(p1AnchorYMD);
+      const hasEcoprUnlocked = Boolean(d.p2);
+      const hasCardUnlocked = Boolean(d.ecopr);
 
-      // Step 1: Portal 2 (P2)
-      let p2Est, p2Min, p2Max, p2Actual = Boolean(d.p2);
-      if (p2Actual) {
-        p2Est = parseYMD(d.p2);
-        p2Min = p2Est;
-        p2Max = p2Est;
-      } else {
+      // Step 1: Portal 2 (P2) — unlocks once P1 or P1 Reply is logged
+      let p2 = { unlocked: hasP2Unlocked, actual: Boolean(d.p2), est: null, min: null, max: null, ymd: "" };
+      if (d.p2) {
+        const dt = parseYMD(d.p2);
+        p2 = { unlocked: true, actual: true, est: dt, min: dt, max: dt, ymd: d.p2 };
+      } else if (hasP2Unlocked) {
+        const anchorDate = parseYMD(p1AnchorYMD);
         const rawP2 = addDays(anchorDate, model.p1ReplyToP2);
         const holP2 = computeHolidayAdjustment(anchorDate, rawP2, state.holidayBuffer);
-        p2Est = addDays(rawP2, holP2);
-        p2Min = addDays(anchorDate, model.p2Range[0]);
-        p2Max = addDays(anchorDate, model.p2Range[1] + holP2);
+        const est = addDays(rawP2, holP2);
+        p2 = {
+          unlocked: true,
+          actual: false,
+          est,
+          min: addDays(anchorDate, model.p2Range[0]),
+          max: addDays(anchorDate, model.p2Range[1] + holP2),
+          ymd: formatYMD(est)
+        };
       }
 
-      // Step 2: eCOPR Issued
-      let ecoprEst, ecoprMin, ecoprMax, ecoprActual = Boolean(d.ecopr);
-      if (ecoprActual) {
-        ecoprEst = parseYMD(d.ecopr);
-        ecoprMin = ecoprEst;
-        ecoprMax = ecoprEst;
-      } else {
-        const rawEcopr = addDays(p2Est, model.p2ToEcopr);
-        const holEcopr = computeHolidayAdjustment(p2Est, rawEcopr, state.holidayBuffer);
-        ecoprEst = addDays(rawEcopr, holEcopr);
-        ecoprMin = p2Actual ? addDays(p2Est, model.p2ToEcopr - 2) : addDays(anchorDate, model.ecoprRange[0]);
-        ecoprMax = p2Actual ? addDays(p2Est, model.p2ToEcopr + 4 + holEcopr) : addDays(anchorDate, model.ecoprRange[1] + holEcopr);
+      // Step 2: eCOPR Issued — unlocks ONLY once Portal 2 (P2) is logged
+      let ecopr = { unlocked: hasEcoprUnlocked, actual: Boolean(d.ecopr), est: null, min: null, max: null, ymd: "" };
+      if (d.ecopr) {
+        const dt = parseYMD(d.ecopr);
+        ecopr = { unlocked: true, actual: true, est: dt, min: dt, max: dt, ymd: d.ecopr };
+      } else if (hasEcoprUnlocked) {
+        const p2Date = parseYMD(d.p2);
+        const rawEcopr = addDays(p2Date, model.p2ToEcopr);
+        const holEcopr = computeHolidayAdjustment(p2Date, rawEcopr, state.holidayBuffer);
+        const est = addDays(rawEcopr, holEcopr);
+        ecopr = {
+          unlocked: true,
+          actual: false,
+          est,
+          min: addDays(p2Date, model.ecoprRange[0]),
+          max: addDays(p2Date, model.ecoprRange[1] + holEcopr),
+          ymd: formatYMD(est)
+        };
       }
 
-      // Step 3: Physical PR Card Mailed & Delivered
-      let cardEst, cardMin, cardMax, cardActual = Boolean(d.card);
-      if (cardActual) {
-        cardEst = parseYMD(d.card);
-        cardMin = cardEst;
-        cardMax = cardEst;
-      } else {
-        const rawCard = addDays(ecoprEst, model.ecoprToCard);
-        const holCard = computeHolidayAdjustment(ecoprEst, rawCard, state.holidayBuffer);
-        cardEst = addDays(rawCard, holCard);
-        cardMin = addDays(ecoprEst, model.cardRange[0]);
-        cardMax = addDays(ecoprEst, model.cardRange[1] + holCard);
+      // Step 3: Physical PR Card Mailed & Delivered — unlocks ONLY once eCOPR is logged
+      let card = { unlocked: hasCardUnlocked, actual: Boolean(d.card), est: null, min: null, max: null, ymd: "" };
+      if (d.card) {
+        const dt = parseYMD(d.card);
+        card = { unlocked: true, actual: true, est: dt, min: dt, max: dt, ymd: d.card };
+      } else if (hasCardUnlocked) {
+        const ecoprDate = parseYMD(d.ecopr);
+        const rawCard = addDays(ecoprDate, model.ecoprToCard);
+        const holCard = computeHolidayAdjustment(ecoprDate, rawCard, state.holidayBuffer);
+        const est = addDays(rawCard, holCard);
+        card = {
+          unlocked: true,
+          actual: false,
+          est,
+          min: addDays(ecoprDate, model.cardRange[0]),
+          max: addDays(ecoprDate, model.cardRange[1] + holCard),
+          ymd: formatYMD(est)
+        };
       }
 
-      const anchorLabel = hasP1Reply
-        ? `Anchored to P1 Reply (${formatDisplayDate(d.p1reply, false)})`
-        : hasP1
-          ? `Anchored to P1 Received (${formatDisplayDate(d.p1, false)})`
-          : `Estimated from today (${formatDisplayDate(todayYMD, false)})`;
+      const anchorLabel = d.ecopr
+        ? `Card forecast anchored to eCOPR (${formatDisplayDate(d.ecopr, false)})`
+        : d.p2
+          ? `eCOPR forecast anchored to P2 (${formatDisplayDate(d.p2, false)})`
+          : d.p1reply
+            ? `P2 forecast anchored to P1 Reply (${formatDisplayDate(d.p1reply, false)})`
+            : d.p1
+              ? `P2 forecast anchored to P1 (${formatDisplayDate(d.p1, false)})`
+              : "Log prior milestones to unlock downstream predictions";
 
-      return {
-        anchorYMD: p1AnchorYMD,
-        anchorLabel,
-        hasPortalAnchor: hasP1Reply || hasP1,
-        p2:    { est: p2Est,    min: p2Min,    max: p2Max,    actual: p2Actual,    ymd: formatYMD(p2Est) },
-        ecopr: { est: ecoprEst, min: ecoprMin, max: ecoprMax, actual: ecoprActual, ymd: formatYMD(ecoprEst) },
-        card:  { est: cardEst,  min: cardMin,  max: cardMax,  actual: cardActual,  ymd: formatYMD(cardEst) }
-      };
+      return { anchorLabel, p2, ecopr, card };
     }
 
     // =========================================================================
@@ -606,11 +638,11 @@
         document.getElementById("kpi-current-sub").textContent = "Log any milestone below to start tracking";
       }
 
-      // Elapsed since AOR
+      // Elapsed since AOR (compared against MapleAlerts 152d Inland CEC median)
       if (d.aor) {
         const endRef = d.ecopr || todayYMD;
         const elapsed = Math.max(0, diffDays(d.aor, endRef));
-        const pct = Math.min(100, Math.round((elapsed / 180) * 100));
+        const pct = Math.min(100, Math.round((elapsed / 152) * 100));
         document.getElementById("kpi-elapsed-days").textContent = `${elapsed} days`;
         document.getElementById("kpi-elapsed-unit").textContent = d.ecopr ? "AOR to eCOPR" : "since AOR";
         document.getElementById("kpi-processing-bar").style.width = `${pct}%`;
@@ -620,23 +652,35 @@
         document.getElementById("kpi-processing-bar").style.width = "0%";
       }
 
-      // eCOPR KPI
-      document.getElementById("kpi-ecopr-date").textContent = formatDisplayDate(forecast.ecopr.est);
-      document.getElementById("kpi-ecopr-countdown").textContent = forecast.ecopr.actual
-        ? "Completed"
-        : formatRelativeFromToday(forecast.ecopr.ymd, false);
-      document.getElementById("kpi-ecopr-window").textContent = forecast.ecopr.actual
-        ? `Issued on ${formatDisplayDate(d.ecopr)}`
-        : `Window: ${formatShortRange(forecast.ecopr.min, forecast.ecopr.max)}`;
+      // eCOPR KPI (Gated until Portal 2 is completed)
+      if (forecast.ecopr.actual) {
+        document.getElementById("kpi-ecopr-date").textContent = formatDisplayDate(forecast.ecopr.est);
+        document.getElementById("kpi-ecopr-countdown").textContent = "Completed";
+        document.getElementById("kpi-ecopr-window").textContent = `Issued on ${formatDisplayDate(d.ecopr)}`;
+      } else if (forecast.ecopr.unlocked) {
+        document.getElementById("kpi-ecopr-date").textContent = formatDisplayDate(forecast.ecopr.est);
+        document.getElementById("kpi-ecopr-countdown").textContent = formatRelativeFromToday(forecast.ecopr.ymd, false);
+        document.getElementById("kpi-ecopr-window").textContent = `Window: ${formatShortRange(forecast.ecopr.min, forecast.ecopr.max)}`;
+      } else {
+        document.getElementById("kpi-ecopr-date").textContent = "Awaiting P2";
+        document.getElementById("kpi-ecopr-countdown").textContent = "Locked";
+        document.getElementById("kpi-ecopr-window").textContent = "Unlocks once Portal 2 is logged";
+      }
 
-      // PR Card KPI
-      document.getElementById("kpi-card-date").textContent = formatDisplayDate(forecast.card.est);
-      document.getElementById("kpi-card-countdown").textContent = forecast.card.actual
-        ? "Delivered"
-        : formatRelativeFromToday(forecast.card.ymd, false);
-      document.getElementById("kpi-card-window").textContent = forecast.card.actual
-        ? `Received on ${formatDisplayDate(d.card)}`
-        : `Window: ${formatShortRange(forecast.card.min, forecast.card.max)}`;
+      // PR Card KPI (Gated until eCOPR is completed)
+      if (forecast.card.actual) {
+        document.getElementById("kpi-card-date").textContent = formatDisplayDate(forecast.card.est);
+        document.getElementById("kpi-card-countdown").textContent = "Delivered";
+        document.getElementById("kpi-card-window").textContent = `Received on ${formatDisplayDate(d.card)}`;
+      } else if (forecast.card.unlocked) {
+        document.getElementById("kpi-card-date").textContent = formatDisplayDate(forecast.card.est);
+        document.getElementById("kpi-card-countdown").textContent = formatRelativeFromToday(forecast.card.ymd, false);
+        document.getElementById("kpi-card-window").textContent = `Window: ${formatShortRange(forecast.card.min, forecast.card.max)}`;
+      } else {
+        document.getElementById("kpi-card-date").textContent = "Awaiting eCOPR";
+        document.getElementById("kpi-card-countdown").textContent = "Locked";
+        document.getElementById("kpi-card-window").textContent = "Unlocks once eCOPR is issued";
+      }
     }
 
     function renderForecastTimeline(forecast, options = {}) {
@@ -648,24 +692,24 @@
       document.getElementById("forecast-anchor-note").textContent = forecast.anchorLabel;
 
       const projectedDetails = {
-        p2: {
+        p2: forecast.p2.unlocked ? {
           ymd: forecast.p2.ymd,
           est: forecast.p2.est,
           windowText: formatShortRange(forecast.p2.min, forecast.p2.max),
-          basis: `~${PACE_MODELS[state.pace].p1ReplyToP2}d after P1 reply`
-        },
-        ecopr: {
+          basis: `~${PACE_MODELS[state.pace].p1ReplyToP2}d after P1 reply (CEC med: 7d)`
+        } : null,
+        ecopr: forecast.ecopr.unlocked ? {
           ymd: forecast.ecopr.ymd,
           est: forecast.ecopr.est,
           windowText: formatShortRange(forecast.ecopr.min, forecast.ecopr.max),
-          basis: `~${PACE_MODELS[state.pace].p2ToEcopr}d post-P2 declaration`
-        },
-        card: {
+          basis: `~${PACE_MODELS[state.pace].p2ToEcopr}d post-P2 (CEC med: 5d)`
+        } : null,
+        card: forecast.card.unlocked ? {
           ymd: forecast.card.ymd,
           est: forecast.card.est,
           windowText: formatShortRange(forecast.card.min, forecast.card.max),
           basis: `~${PACE_MODELS[state.pace].ecoprToCard}d print + Canada Post`
-        }
+        } : null
       };
 
       const firstIncompleteIdx = MILESTONES.findIndex(m => !state.data[m.key]);
@@ -710,8 +754,8 @@
 
         // 2. IMMEDIATE NEXT MILESTONE: Expanded hero node on the timeline
         if (isNextUp) {
-          const estDateLabel = proj ? formatDisplayDate(proj.est, true) : "Log date to start";
-          const relBadge = proj ? formatRelativeFromToday(proj.ymd, false) : "Step 1";
+          const estDateLabel = proj ? formatDisplayDate(proj.est, true) : "Awaiting completion";
+          const relBadge = proj ? formatRelativeFromToday(proj.ymd, false) : `Step ${idx + 1}`;
 
           return `
             <div data-next-milestone-node="true" class="shrink-0 w-64 sm:w-72 rounded-2xl border-2 border-blue-500/75 dark:border-blue-400/70 bg-gradient-to-br from-blue-50/90 via-white to-indigo-50/40 dark:from-blue-950/35 dark:via-zinc-900 dark:to-indigo-950/20 p-4 shadow-sm flex flex-col justify-between">
@@ -750,24 +794,25 @@
           `;
         }
 
-        // 3. SUBSEQUENT UPCOMING MILESTONE: Medium timeline node
+        // 3. SUBSEQUENT UPCOMING MILESTONE: Inactive/locked until prerequisite milestone is completed
+        const prevMilestone = idx > 0 ? MILESTONES[idx - 1] : null;
         return `
-          <div class="shrink-0 w-36 sm:w-40 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-white/60 dark:bg-zinc-900/30 p-3 flex flex-col justify-between">
+          <div class="shrink-0 w-36 sm:w-40 rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/20 opacity-65 p-3 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1">
-              <span class="w-5 h-5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center justify-center">
+              <span class="w-5 h-5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[10px] font-bold text-zinc-400 dark:text-zinc-500 flex items-center justify-center">
                 ${idx + 1}
               </span>
-              <span class="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 tabular-nums">
-                ${proj ? formatRelativeFromToday(proj.ymd, false) : "Upcoming"}
+              <span class="text-[10px] font-medium text-zinc-400 dark:text-zinc-500 uppercase tracking-wide">
+                Inactive
               </span>
             </div>
             <div class="mt-2.5">
-              <div class="text-xs font-semibold text-zinc-700 dark:text-zinc-300 truncate">${m.short}</div>
-              <div class="text-xs font-bold text-zinc-900 dark:text-zinc-100 tabular-nums mt-0.5">
-                ${proj ? formatDisplayDate(proj.est, false) : "Pending"}
+              <div class="text-xs font-semibold text-zinc-600 dark:text-zinc-400 truncate">${m.short}</div>
+              <div class="text-xs font-medium text-zinc-400 dark:text-zinc-500 mt-0.5">
+                Pending
               </div>
               <div class="text-[10px] text-zinc-400 dark:text-zinc-500 truncate mt-0.5">
-                ${proj ? proj.windowText : "Awaiting prior"}
+                ${prevMilestone ? `After ${prevMilestone.short}` : "Awaiting prior"}
               </div>
             </div>
           </div>
@@ -821,11 +866,11 @@
       const listEl = document.getElementById("milestone-list");
       let prevDateStr = null;
 
-      // Map projected dates for incomplete final 3 steps
+      // Only expose projected dates for milestones whose prerequisite is unlocked
       const projectedMap = {
-        p2: forecast.p2.ymd,
-        ecopr: forecast.ecopr.ymd,
-        card: forecast.card.ymd
+        p2: forecast.p2.unlocked ? forecast.p2.ymd : "",
+        ecopr: forecast.ecopr.unlocked ? forecast.ecopr.ymd : "",
+        card: forecast.card.unlocked ? forecast.card.ymd : ""
       };
 
       const firstIncompleteIdx = MILESTONES.findIndex(m => !state.data[m.key]);
@@ -976,28 +1021,113 @@
     function renderStageDurations() {
       const d = state.data;
       const phases = [
-        { label: "ITA → AOR",           days: diffDays(d.ita, d.aor),         max: 60,  color: "bg-zinc-600 dark:bg-zinc-400" },
-        { label: "AOR → BIL",           days: diffDays(d.aor, d.bil),         max: 45,  color: "bg-blue-500" },
-        { label: "BIL → Bio & Medical", days: diffDays(d.bil, d.medical || d.bio), max: 30, color: "bg-indigo-500" },
-        { label: "Medical → Portal 1",  days: diffDays(d.medical, d.p1),      max: 120, color: "bg-emerald-500" }
+        {
+          ...CEC_STAGE_BENCHMARKS[0],
+          days: diffDays(d.ita, d.aor)
+        },
+        {
+          ...CEC_STAGE_BENCHMARKS[1],
+          days: diffDays(d.aor, d.bil)
+        },
+        {
+          ...CEC_STAGE_BENCHMARKS[2],
+          days: diffDays(d.aor, d.medical)
+        },
+        {
+          ...CEC_STAGE_BENCHMARKS[3],
+          days: diffDays(d.aor, d.p1)
+        },
+        {
+          ...CEC_STAGE_BENCHMARKS[4],
+          days: diffDays(d.p1, d.ecopr)
+        }
       ];
 
       const container = document.getElementById("stage-durations-list");
       container.innerHTML = phases.map(p => {
-        const valText = p.days !== null && p.days >= 0 ? `${p.days} days` : "Pending";
-        const barPct = p.days !== null && p.days >= 0 ? Math.min(100, Math.max(8, Math.round((p.days / p.max) * 100))) : 0;
+        const hasActual = p.days !== null && p.days >= 0;
+        const valText = hasActual ? `${p.days}d` : "—";
+        const barPct = hasActual ? Math.min(100, Math.max(8, Math.round((p.days / p.max) * 100))) : 0;
+        const benchPct = Math.min(96, Math.round((p.median / p.max) * 100));
+
+        let paceBadge = `<span class="text-[10px] text-zinc-400 dark:text-zinc-500">Med: ${p.median}d (P25–75: ${p.p25}–${p.p75}d)</span>`;
+        if (hasActual) {
+          const delta = p.days - p.median;
+          if (delta <= 0) {
+            paceBadge = `<span class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">${Math.abs(delta)}d faster than ${p.median}d med</span>`;
+          } else {
+            paceBadge = `<span class="text-[10px] font-medium text-amber-600 dark:text-amber-400">+${delta}d vs ${p.median}d med</span>`;
+          }
+        }
+
         return `
           <div>
             <div class="flex items-center justify-between text-xs mb-1">
-              <span class="font-medium text-zinc-600 dark:text-zinc-300">${p.label}</span>
+              <span class="font-medium text-zinc-700 dark:text-zinc-200">${p.label}</span>
               <span class="font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">${valText}</span>
             </div>
-            <div class="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+            <div class="relative w-full h-2 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
               <div class="h-full ${p.color} rounded-full transition-all duration-500" style="width: ${barPct}%"></div>
+              <!-- Median benchmark tick marker -->
+              <div title="CEC Median: ${p.median} days" class="absolute top-0 bottom-0 w-0.5 bg-zinc-900/50 dark:bg-white/70" style="left: ${benchPct}%"></div>
+            </div>
+            <div class="flex items-center justify-between mt-1">
+              ${paceBadge}
+              <span class="text-[10px] text-zinc-400 dark:text-zinc-500">Range: ${p.p25}–${p.p75}d</span>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function renderContextualTips() {
+      const d = state.data;
+      const tagEl = document.getElementById("tip-stage-tag");
+      const listEl = document.getElementById("contextual-tips-list");
+
+      let stageName = "Pre-Submission";
+      let tips = [
+        "Once you receive your ITA, you have 60 calendar days to submit your complete e-APR. Inland CEC applicants do not need proof of settlement funds.",
+        "Upfront medicals from an IRCC panel physician are valid and speed up post-AOR medical clearance."
+      ];
+
+      if (d.ecopr && !d.card) {
+        stageName = "PR Card Production";
+        tips = [
+          "You are officially a Canadian Permanent Resident! Your signed eCOPR serves as valid proof of status inside Canada (e.g., for SIN & OHIP/MSP updates).",
+          "Link your PR Card application inside GCKey (Application type: Permanent Resident Card, search by UCI + Family Name) to see when it is approved and mailed.",
+          "Sign up for Canada Post MyMail—the card dispatch appears from 'Canadian Bank Note Company' before delivery (~32–46d median)."
+        ];
+      } else if (d.p2 && !d.ecopr) {
+        stageName = "Awaiting eCOPR";
+        tips = [
+          "In the PR Confirmation Portal, 'In review with IRCC' for your photo and address often stays unchanged even after eCOPR is issued—don't worry!",
+          "MapleAlerts Dec 2026 Inland CEC data shows a median wait of 5 days (P25–P75: 3–7 days) from P2 declaration to eCOPR.",
+          "Avoid international travel until your physical PR card arrives, as eCOPR is not valid for commercial air re-entry to Canada."
+        ];
+      } else if ((d.p1 || d.p1reply) && !d.p2) {
+        stageName = "Virtual Landing (P1 → P2)";
+        tips = [
+          "Reply promptly to Portal 1 with your UCI, full name, personal email, original & last entry dates, port of entry, and current Canadian address.",
+          "Check your spam/junk folder daily for your Portal 2 credentials email—recent Inland CEC cohorts average 7 days (P25–P75: 4–11 days) from P1 to P2.",
+          "Prepare a digital PR card photo meeting IRCC specifications (700×1000 px min, neutral background) so you can submit P2 the same day."
+        ];
+      } else if (d.aor && !d.p1) {
+        stageName = "In-Progress CEC File";
+        tips = [
+          "Inland CEC files currently track at a 152-day median from AOR to eCOPR (P25–P75: 115–172 days) on MapleAlerts.",
+          "Background verification toggling between 'In progress' and 'Not applicable' on the IRCC Tracker is normal as criminality and security checks run.",
+          "Watch for a 'Final Decision' date appearing in GCKey—Portal 1 typically arrives within 2–6 days after Final Decision."
+        ];
+      }
+
+      tagEl.textContent = stageName;
+      listEl.innerHTML = tips.map(tip => `
+        <div class="flex items-start gap-2 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/60 dark:border-zinc-800/80">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+          <span>${tip}</span>
+        </div>
+      `).join("");
     }
 
     function renderAll(options = {}) {
@@ -1007,6 +1137,7 @@
       renderMilestoneList(forecast);
       renderTrackerStatuses();
       renderStageDurations();
+      renderContextualTips();
     }
 
     // =========================================================================
