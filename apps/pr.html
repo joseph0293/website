@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PR Journey Tracker — Express Entry & Portal Timeline</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              light: '#FFFFFF',
+              dark: '#121215',
+            },
+            canvas: {
+              light: '#F8FAFC',
+              dark: '#09090B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Clean custom scrollbar & subtle transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.35);
+      border-radius: 9999px;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.65;
+    }
+    .dark input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+  </style>
+</head>
+<body class="bg-canvas-light text-zinc-900 dark:bg-canvas-dark dark:text-zinc-100 min-h-screen transition-colors duration-200 selection:bg-rose-500/20 selection:text-rose-600 dark:selection:text-rose-400">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-canvas-light/85 dark:bg-canvas-dark/85 border-b border-zinc-200/80 dark:border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center text-white shadow-sm shadow-rose-600/20">
+          <!-- Authentic 11-Point Canadian Maple Leaf SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5l-1.9 3.6-2.4-.7.9 4.2-2.2-1.1-.6 1.7-3.3-.6 1.2 3.1-1.5 1.1 3.7 2.8-.6 1.8h5.9v4.1h1.6v-4.1h5.9l-.6-1.8 3.7-2.8-1.5-1.1 1.2-3.1-3.3.6-.6-1.7-2.2 1.1.9-4.2-2.4.7L12 1.5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-semibold text-base sm:text-lg tracking-tight">PR Journey Tracker</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+              Inland Express Entry
+            </span>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 hidden sm:block">Canadian Permanent Residence &amp; Portal Timeline</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Live Device Date & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <span id="header-today-badge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-800 tabular-nums">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Today: —
+        </span>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark Mode" class="p-2.5 rounded-xl bg-surface-light dark:bg-surface-dark border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition shadow-xs">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Top Status Banner + KPI Summary Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1: Current Stage -->
+      <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Current Stage</span>
+          <span id="stage-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+            Not Started
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="kpi-current-stage" class="text-xl font-bold tracking-tight">Ready to Begin</div>
+          <p id="kpi-current-sub" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Enter your first milestone date below</p>
+        </div>
+      </div>
+
+      <!-- KPI 2: Elapsed Since AOR -->
+      <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Processing Time</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">vs. 180d std</span>
+        </div>
+        <div class="mt-3">
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-elapsed-days" class="text-2xl font-bold tabular-nums tracking-tight">—</span>
+            <span id="kpi-elapsed-unit" class="text-xs font-medium text-zinc-500 dark:text-zinc-400"></span>
+          </div>
+          <div class="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full mt-2.5 overflow-hidden">
+            <div id="kpi-processing-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI 3: Estimated eCOPR -->
+      <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Est. eCOPR Date</span>
+          <span id="kpi-ecopr-countdown" class="text-xs font-medium text-blue-600 dark:text-blue-400 tabular-nums">—</span>
+        </div>
+        <div class="mt-3">
+          <div id="kpi-ecopr-date" class="text-xl font-bold tabular-nums tracking-tight">—</div>
+          <p id="kpi-ecopr-window" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Window: —</p>
+        </div>
+      </div>
+
+      <!-- KPI 4: Estimated PR Card Mailed -->
+      <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Est. Card Arrival</span>
+          <span id="kpi-card-countdown" class="text-xs font-medium text-rose-600 dark:text-rose-400 tabular-nums">—</span>
+        </div>
+        <div class="mt-3">
+          <div id="kpi-card-date" class="text-xl font-bold tabular-nums tracking-tight">—</div>
+          <p id="kpi-card-window" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Window: —</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Connected Timeline Forecast -->
+    <section class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-zinc-200/70 dark:border-zinc-800/70">
+        <div>
+          <h2 class="text-base font-semibold tracking-tight">Journey &amp; Landing Forecast Timeline</h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            Completed milestones stay compact along the rail while your immediate next step expands with live projections.
+          </p>
+        </div>
+
+        <!-- Projection Pace & Holiday Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 text-xs font-medium" role="group" aria-label="Projection Speed">
+            <button type="button" data-pace="fast" class="pace-btn px-2.5 py-1 rounded-lg transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Fast (P25)</button>
+            <button type="button" data-pace="median" class="pace-btn px-2.5 py-1 rounded-lg transition bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs">Typical</button>
+            <button type="button" data-pace="conservative" class="pace-btn px-2.5 py-1 rounded-lg transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Conservative</button>
+          </div>
+
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 text-xs font-medium cursor-pointer select-none">
+            <input id="holiday-buffer-toggle" type="checkbox" checked class="rounded border-zinc-300 text-rose-600 focus:ring-rose-500" />
+            <span>Holiday Buffer</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Connected Progressive Timeline Track -->
+      <div id="forecast-timeline-container" class="mt-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Benchmark Footnote -->
+      <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+        <span>Benchmarks: IRCC Inland Virtual Landing (P1 → P2: 4–12d, P2 → eCOPR: 3–10d, Card Production + Canada Post: 30–45d).</span>
+        <span id="forecast-anchor-note" class="font-medium text-zinc-600 dark:text-zinc-300">Forecast anchored to device date</span>
+      </div>
+    </section>
+
+    <!-- Bottom Two-Column Layout: Complete Milestone Timeline & Application Tracker Statuses -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left 8 Cols: Complete Milestone Ledger (Inline Editable) -->
+      <div class="lg:col-span-8 bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-semibold tracking-tight">Milestone History &amp; Log</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Click any date to log or update a milestone (auto-saved in browser)</p>
+          </div>
+          <span id="completion-fraction" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 tabular-nums">
+            0 / 10 steps
+          </span>
+        </div>
+
+        <div id="milestone-list" class="divide-y divide-zinc-100 dark:divide-zinc-800/70">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Right 4 Cols: IRCC Tracker Statuses & Stage Breakdown -->
+      <div class="lg:col-span-4 space-y-6">
+
+        <!-- IRCC Application Status Tracker Card -->
+        <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold tracking-tight">IRCC Tracker Status</h3>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">GCKey / Tracker</span>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Eligibility -->
+            <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="status-elig" class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Eligibility</label>
+                <span id="elig-pill" class="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Not started
+                </span>
+              </div>
+              <select id="status-elig" class="w-full text-sm font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <option value="Not started">Not started</option>
+                <option value="In review">In review</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+
+            <!-- Background Check -->
+            <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="status-bg" class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Background Check</label>
+                <span id="bg-pill" class="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Not started
+                </span>
+              </div>
+              <select id="status-bg" class="w-full text-sm font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <option value="Not started">Not started</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+
+            <!-- Biometrics & Medical Auto Summary -->
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800">
+                <span class="text-[11px] text-zinc-500 dark:text-zinc-400 block">Biometrics</span>
+                <span id="summary-bio-status" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5 block">Pending</span>
+              </div>
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800">
+                <span class="text-[11px] text-zinc-500 dark:text-zinc-400 block">Medical Exam</span>
+                <span id="summary-med-status" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5 block">Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Duration Breakdown Card -->
+        <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold tracking-tight">Stage Durations</h3>
+            <span class="text-xs text-zinc-400">Days between steps</span>
+          </div>
+          <div id="stage-durations-list" class="space-y-3">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between">
+            <span class="text-xs text-zinc-500 dark:text-zinc-400">Stored locally in this browser</span>
+            <button id="btn-reset-default" type="button" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">
+              Clear all data
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Note -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 pt-2 text-center">
+    <p class="text-xs text-zinc-500 dark:text-zinc-400">
+      Generated with Gemini by Sunit J · Timeline estimates are informational only and stored locally in your browser.
+    </p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg flex items-center gap-2">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-msg">Updated</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT EMPTY STATE & BENCHMARK CONSTANTS
+    // =========================================================================
+    function getDeviceTodayUTC() {
+      const now = new Date();
+      return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    }
+
+    function getDeviceTodayYMD() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    const DEFAULT_PR_DATA = {
+      ita: "",
+      aor: "",
+      bil: "",
+      bio: "",
+      medical: "",
+      p1: "",
+      p1reply: "",
+      p2: "",
+      ecopr: "",
+      card: "",
+      elig: "Not started",
+      bg: "Not started"
+    };
+
+    const STORAGE_KEY = "pr_journey_tracker_fresh_v2";
+
+    const MILESTONES = [
+      { key: "ita",     label: "Invitation to Apply (ITA)",     short: "ITA",       desc: "Express Entry draw invitation received" },
+      { key: "aor",     label: "Acknowledgement of Receipt",    short: "AOR",       desc: "e-APR submitted & official AOR issued" },
+      { key: "bil",     label: "Biometrics Instruction Letter", short: "BIL",       desc: "IRCC request to submit biometrics" },
+      { key: "bio",     label: "Biometrics Completed",          short: "Bio Done",  desc: "Fingerprints & photo enrolled at VAC/Service Canada" },
+      { key: "medical", label: "Medical Exam Passed",           short: "Medical",   desc: "IME results reviewed and passed by IRCC" },
+      { key: "p1",      label: "Portal 1 Email (P1)",           short: "Portal 1",  desc: "IRCC PR confirmation details email received" },
+      { key: "p1reply", label: "Portal 1 Replied",              short: "P1 Reply",  desc: "Sent name, UCI, email, entry dates & address" },
+      { key: "p2",      label: "Portal 2 Credentials (P2)",     short: "Portal 2",  desc: "Declared in-Canada presence & uploaded PR photo" },
+      { key: "ecopr",   label: "eCOPR Document Issued",         short: "eCOPR",     desc: "Official landing document signed & available" },
+      { key: "card",    label: "Physical PR Card Mailed",       short: "PR Card",   desc: "Card printed & delivered to Canadian address" }
+    ];
+
+    // 2026 Canadian Inland PR Portal & Card Production Benchmarks (in calendar days)
+    const PACE_MODELS = {
+      fast: {
+        name: "Fast (P25)",
+        p1ReplyToP2: 4,
+        p2ToEcopr: 3,
+        ecoprToCard: 28,
+        p2Range: [3, 5],
+        ecoprRange: [6, 10],
+        cardRange: [24, 34]
+      },
+      median: {
+        name: "Typical (Median)",
+        p1ReplyToP2: 7,
+        p2ToEcopr: 5,
+        ecoprToCard: 35,
+        p2Range: [4, 11],
+        ecoprRange: [9, 18],
+        cardRange: [30, 45]
+      },
+      conservative: {
+        name: "Conservative (P75)",
+        p1ReplyToP2: 12,
+        p2ToEcopr: 9,
+        ecoprToCard: 45,
+        p2Range: [8, 16],
+        ecoprRange: [15, 27],
+        cardRange: [38, 56]
+      }
+    };
+
+    // =========================================================================
+    // 2. DATE & STORAGE UTILITIES (Strict UTC YYYY-MM-DD math to avoid TZ shift)
+    // =========================================================================
+    function parseYMD(ymd) {
+      if (!ymd || typeof ymd !== "string") return null;
+      const parts = ymd.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    }
+
+    function formatYMD(dateObj) {
+      if (!dateObj || isNaN(dateObj.getTime())) return "";
+      const y = dateObj.getUTCFullYear();
+      const m = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getUTCDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(dateInput, days) {
+      const base = typeof dateInput === "string" ? parseYMD(dateInput) : new Date(dateInput.getTime());
+      if (!base) return null;
+      base.setUTCDate(base.getUTCDate() + days);
+      return base;
+    }
+
+    function diffDays(startYMD, endYMD) {
+      const a = parseYMD(startYMD);
+      const b = parseYMD(endYMD);
+      if (!a || !b) return null;
+      return Math.round((b - a) / 86400000);
+    }
+
+    function formatDisplayDate(dateInput, includeYear = true) {
+      const d = typeof dateInput === "string" ? parseYMD(dateInput) : dateInput;
+      if (!d || isNaN(d.getTime())) return "Pending";
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const mon = months[d.getUTCMonth()];
+      const day = d.getUTCDate();
+      const yr = d.getUTCFullYear();
+      return includeYear ? `${mon} ${day}, ${yr}` : `${mon} ${day}`;
+    }
+
+    function formatShortRange(minDate, maxDate) {
+      if (!minDate || !maxDate) return "";
+      const sameYear = minDate.getUTCFullYear() === maxDate.getUTCFullYear();
+      return `${formatDisplayDate(minDate, !sameYear)} – ${formatDisplayDate(maxDate, true)}`;
+    }
+
+    function formatRelativeFromToday(targetYMD, isCompleted = false) {
+      const todayYMD = getDeviceTodayYMD();
+      const delta = diffDays(todayYMD, targetYMD);
+      if (delta === null) return "";
+      if (delta === 0) return "Today";
+      if (delta === -1) return "Yesterday";
+      if (delta < -1) return isCompleted ? `${Math.abs(delta)}d ago` : `${Math.abs(delta)}d overdue`;
+      if (delta === 1) return "Tomorrow";
+      return `In ${delta}d`;
+    }
+
+    function computeHolidayAdjustment(startDate, endDate, enabled) {
+      if (!enabled || !startDate || !endDate) return 0;
+      const startYear = startDate.getUTCFullYear();
+      const endYear = endDate.getUTCFullYear();
+      let extraDays = 0;
+
+      for (let yr = startYear; yr <= endYear; yr++) {
+        const holidays = [
+          new Date(Date.UTC(yr, 11, 25)), // Dec 25
+          new Date(Date.UTC(yr, 11, 26)), // Dec 26
+          new Date(Date.UTC(yr, 0, 1))    // Jan 1
+        ];
+        for (const h of holidays) {
+          if (h >= startDate && h <= endDate) {
+            extraDays += 1;
+          }
+        }
+      }
+      return extraDays;
+    }
+
+    function loadStoredData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_PR_DATA };
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_PR_DATA, ...parsed };
+      } catch (e) {
+        return { ...DEFAULT_PR_DATA };
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      } catch (e) {
+        console.warn("Unable to save to localStorage:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      data: loadStoredData(),
+      pace: "median",
+      holidayBuffer: true
+    };
+
+    // =========================================================================
+    // 4. CORE PREDICTION ENGINE (Anchored to latest completed milestone or today)
+    // =========================================================================
+    function calculateForecast() {
+      const d = state.data;
+      const model = PACE_MODELS[state.pace];
+      const todayYMD = getDeviceTodayYMD();
+
+      // Determine best available anchor for virtual landing steps
+      const hasP1Reply = Boolean(d.p1reply);
+      const hasP1 = Boolean(d.p1);
+      const p1AnchorYMD = d.p1reply || d.p1 || todayYMD;
+      const anchorDate = parseYMD(p1AnchorYMD);
+
+      // Step 1: Portal 2 (P2)
+      let p2Est, p2Min, p2Max, p2Actual = Boolean(d.p2);
+      if (p2Actual) {
+        p2Est = parseYMD(d.p2);
+        p2Min = p2Est;
+        p2Max = p2Est;
+      } else {
+        const rawP2 = addDays(anchorDate, model.p1ReplyToP2);
+        const holP2 = computeHolidayAdjustment(anchorDate, rawP2, state.holidayBuffer);
+        p2Est = addDays(rawP2, holP2);
+        p2Min = addDays(anchorDate, model.p2Range[0]);
+        p2Max = addDays(anchorDate, model.p2Range[1] + holP2);
+      }
+
+      // Step 2: eCOPR Issued
+      let ecoprEst, ecoprMin, ecoprMax, ecoprActual = Boolean(d.ecopr);
+      if (ecoprActual) {
+        ecoprEst = parseYMD(d.ecopr);
+        ecoprMin = ecoprEst;
+        ecoprMax = ecoprEst;
+      } else {
+        const rawEcopr = addDays(p2Est, model.p2ToEcopr);
+        const holEcopr = computeHolidayAdjustment(p2Est, rawEcopr, state.holidayBuffer);
+        ecoprEst = addDays(rawEcopr, holEcopr);
+        ecoprMin = p2Actual ? addDays(p2Est, model.p2ToEcopr - 2) : addDays(anchorDate, model.ecoprRange[0]);
+        ecoprMax = p2Actual ? addDays(p2Est, model.p2ToEcopr + 4 + holEcopr) : addDays(anchorDate, model.ecoprRange[1] + holEcopr);
+      }
+
+      // Step 3: Physical PR Card Mailed & Delivered
+      let cardEst, cardMin, cardMax, cardActual = Boolean(d.card);
+      if (cardActual) {
+        cardEst = parseYMD(d.card);
+        cardMin = cardEst;
+        cardMax = cardEst;
+      } else {
+        const rawCard = addDays(ecoprEst, model.ecoprToCard);
+        const holCard = computeHolidayAdjustment(ecoprEst, rawCard, state.holidayBuffer);
+        cardEst = addDays(rawCard, holCard);
+        cardMin = addDays(ecoprEst, model.cardRange[0]);
+        cardMax = addDays(ecoprEst, model.cardRange[1] + holCard);
+      }
+
+      const anchorLabel = hasP1Reply
+        ? `Anchored to P1 Reply (${formatDisplayDate(d.p1reply, false)})`
+        : hasP1
+          ? `Anchored to P1 Received (${formatDisplayDate(d.p1, false)})`
+          : `Estimated from today (${formatDisplayDate(todayYMD, false)})`;
+
+      return {
+        anchorYMD: p1AnchorYMD,
+        anchorLabel,
+        hasPortalAnchor: hasP1Reply || hasP1,
+        p2:    { est: p2Est,    min: p2Min,    max: p2Max,    actual: p2Actual,    ymd: formatYMD(p2Est) },
+        ecopr: { est: ecoprEst, min: ecoprMin, max: ecoprMax, actual: ecoprActual, ymd: formatYMD(ecoprEst) },
+        card:  { est: cardEst,  min: cardMin,  max: cardMax,  actual: cardActual,  ymd: formatYMD(cardEst) }
+      };
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderKPIs(forecast) {
+      const d = state.data;
+      const todayYMD = getDeviceTodayYMD();
+
+      // Update live header device date badge
+      document.getElementById("header-today-badge").innerHTML = `
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        Today: ${formatDisplayDate(todayYMD, true)}
+      `;
+
+      // Determine latest completed milestone
+      let lastCompleted = null;
+      let completedCount = 0;
+      for (const m of MILESTONES) {
+        if (d[m.key]) {
+          lastCompleted = m;
+          completedCount++;
+        }
+      }
+
+      document.getElementById("completion-fraction").textContent = `${completedCount} / ${MILESTONES.length} steps`;
+
+      const stageBadgeEl = document.getElementById("stage-badge");
+      if (lastCompleted) {
+        stageBadgeEl.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400";
+        stageBadgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Active`;
+        document.getElementById("kpi-current-stage").textContent = lastCompleted.short;
+        document.getElementById("kpi-current-sub").textContent = `Logged ${formatDisplayDate(d[lastCompleted.key])} (${formatRelativeFromToday(d[lastCompleted.key], true)})`;
+      } else {
+        stageBadgeEl.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300";
+        stageBadgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Not Started`;
+        document.getElementById("kpi-current-stage").textContent = "Ready to Begin";
+        document.getElementById("kpi-current-sub").textContent = "Log any milestone below to start tracking";
+      }
+
+      // Elapsed since AOR
+      if (d.aor) {
+        const endRef = d.ecopr || todayYMD;
+        const elapsed = Math.max(0, diffDays(d.aor, endRef));
+        const pct = Math.min(100, Math.round((elapsed / 180) * 100));
+        document.getElementById("kpi-elapsed-days").textContent = `${elapsed} days`;
+        document.getElementById("kpi-elapsed-unit").textContent = d.ecopr ? "AOR to eCOPR" : "since AOR";
+        document.getElementById("kpi-processing-bar").style.width = `${pct}%`;
+      } else {
+        document.getElementById("kpi-elapsed-days").textContent = "—";
+        document.getElementById("kpi-elapsed-unit").textContent = "Awaiting AOR";
+        document.getElementById("kpi-processing-bar").style.width = "0%";
+      }
+
+      // eCOPR KPI
+      document.getElementById("kpi-ecopr-date").textContent = formatDisplayDate(forecast.ecopr.est);
+      document.getElementById("kpi-ecopr-countdown").textContent = forecast.ecopr.actual
+        ? "Completed"
+        : formatRelativeFromToday(forecast.ecopr.ymd, false);
+      document.getElementById("kpi-ecopr-window").textContent = forecast.ecopr.actual
+        ? `Issued on ${formatDisplayDate(d.ecopr)}`
+        : `Window: ${formatShortRange(forecast.ecopr.min, forecast.ecopr.max)}`;
+
+      // PR Card KPI
+      document.getElementById("kpi-card-date").textContent = formatDisplayDate(forecast.card.est);
+      document.getElementById("kpi-card-countdown").textContent = forecast.card.actual
+        ? "Delivered"
+        : formatRelativeFromToday(forecast.card.ymd, false);
+      document.getElementById("kpi-card-window").textContent = forecast.card.actual
+        ? `Received on ${formatDisplayDate(d.card)}`
+        : `Window: ${formatShortRange(forecast.card.min, forecast.card.max)}`;
+    }
+
+    function renderForecastTimeline(forecast) {
+      const container = document.getElementById("forecast-timeline-container");
+      document.getElementById("forecast-anchor-note").textContent = forecast.anchorLabel;
+
+      const projectedDetails = {
+        p2: {
+          ymd: forecast.p2.ymd,
+          est: forecast.p2.est,
+          windowText: formatShortRange(forecast.p2.min, forecast.p2.max),
+          basis: `~${PACE_MODELS[state.pace].p1ReplyToP2}d after P1 reply`
+        },
+        ecopr: {
+          ymd: forecast.ecopr.ymd,
+          est: forecast.ecopr.est,
+          windowText: formatShortRange(forecast.ecopr.min, forecast.ecopr.max),
+          basis: `~${PACE_MODELS[state.pace].p2ToEcopr}d post-P2 declaration`
+        },
+        card: {
+          ymd: forecast.card.ymd,
+          est: forecast.card.est,
+          windowText: formatShortRange(forecast.card.min, forecast.card.max),
+          basis: `~${PACE_MODELS[state.pace].ecoprToCard}d print + Canada Post`
+        }
+      };
+
+      const firstIncompleteIdx = MILESTONES.findIndex(m => !state.data[m.key]);
+
+      // Build unified connected horizontal/scrollable timeline with progressive node sizing
+      const nodesHtml = MILESTONES.map((m, idx) => {
+        const actualVal = state.data[m.key] || "";
+        const isCompleted = Boolean(actualVal);
+        const isNextUp = idx === firstIncompleteIdx;
+        const proj = projectedDetails[m.key] || null;
+        const isLast = idx === MILESTONES.length - 1;
+
+        // Connector line to next node
+        const connector = !isLast ? `
+          <div class="flex items-center self-center shrink-0">
+            <div class="h-0.5 ${isCompleted ? 'w-4 sm:w-5 bg-emerald-500/70' : 'w-4 sm:w-6 border-t-2 border-dashed border-zinc-300 dark:border-zinc-700'}"></div>
+          </div>
+        ` : "";
+
+        // 1. COMPLETED NODE: Compact minimal pill along the timeline rail
+        if (isCompleted) {
+          return `
+            <div class="shrink-0 w-24 sm:w-28 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/50 p-2.5 flex flex-col justify-between transition hover:border-emerald-400/50" title="${m.label}: ${formatDisplayDate(actualVal)}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-4 h-4 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <svg class="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 tabular-nums truncate">
+                  ${formatRelativeFromToday(actualVal, true)}
+                </span>
+              </div>
+              <div class="mt-2">
+                <div class="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate">${m.short}</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums mt-0.5">${formatDisplayDate(actualVal, false)}</div>
+              </div>
+            </div>
+            ${connector}
+          `;
+        }
+
+        // 2. IMMEDIATE NEXT MILESTONE: Expanded hero node on the timeline
+        if (isNextUp) {
+          const estDateLabel = proj ? formatDisplayDate(proj.est, true) : "Log date to start";
+          const relBadge = proj ? formatRelativeFromToday(proj.ymd, false) : "Step 1";
+
+          return `
+            <div data-next-milestone-node="true" class="shrink-0 w-64 sm:w-72 rounded-2xl border-2 border-blue-500/75 dark:border-blue-400/70 bg-gradient-to-br from-blue-50/90 via-white to-indigo-50/40 dark:from-blue-950/35 dark:via-zinc-900 dark:to-indigo-950/20 p-4 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-600 text-white">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                  Next Milestone
+                </span>
+                <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
+                  ${relBadge}
+                </span>
+              </div>
+
+              <div class="mt-3">
+                <div class="text-sm font-bold text-zinc-900 dark:text-white leading-snug">${m.label}</div>
+                <div class="text-lg font-bold text-blue-700 dark:text-blue-300 tabular-nums mt-1">${estDateLabel}</div>
+                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  ${proj ? `Window: ${proj.windowText}` : m.desc}
+                </p>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-blue-200/60 dark:border-blue-800/50 flex items-center justify-between gap-2">
+                <span class="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">
+                  ${proj ? proj.basis : `Step ${idx + 1} of ${MILESTONES.length}`}
+                </span>
+                <button
+                  type="button"
+                  data-quick-today="${m.key}"
+                  class="quick-today-btn shrink-0 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition shadow-xs"
+                >
+                  Mark Today
+                </button>
+              </div>
+            </div>
+            ${connector}
+          `;
+        }
+
+        // 3. SUBSEQUENT UPCOMING MILESTONE: Medium timeline node
+        return `
+          <div class="shrink-0 w-36 sm:w-40 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-white/60 dark:bg-zinc-900/30 p-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1">
+              <span class="w-5 h-5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[10px] font-bold text-zinc-500 dark:text-zinc-400 flex items-center justify-center">
+                ${idx + 1}
+              </span>
+              <span class="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 tabular-nums">
+                ${proj ? formatRelativeFromToday(proj.ymd, false) : "Upcoming"}
+              </span>
+            </div>
+            <div class="mt-2.5">
+              <div class="text-xs font-semibold text-zinc-700 dark:text-zinc-300 truncate">${m.short}</div>
+              <div class="text-xs font-bold text-zinc-900 dark:text-zinc-100 tabular-nums mt-0.5">
+                ${proj ? formatDisplayDate(proj.est, false) : "Pending"}
+              </div>
+              <div class="text-[10px] text-zinc-400 dark:text-zinc-500 truncate mt-0.5">
+                ${proj ? proj.windowText : "Awaiting prior"}
+              </div>
+            </div>
+          </div>
+          ${connector}
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div id="timeline-scroll-strip" class="flex items-stretch overflow-x-auto pb-3 pt-1 px-0.5 scroll-smooth">
+          ${nodesHtml}
+        </div>
+      `;
+
+      // Bind "Mark Today" button on the expanded next-up node
+      container.querySelectorAll(".quick-today-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const key = e.currentTarget.dataset.quickToday;
+          const todayYMD = getDeviceTodayYMD();
+          state.data[key] = todayYMD;
+          saveData();
+          renderAll();
+          showToast(`Logged ${key.toUpperCase()} for today (${formatDisplayDate(todayYMD, false)})`);
+        });
+      });
+
+      // Scroll only the horizontal timeline strip to the active "Next Milestone" card
+      requestAnimationFrame(() => {
+        const strip = document.getElementById("timeline-scroll-strip");
+        const activeCard = strip ? strip.querySelector('[data-next-milestone-node="true"]') : null;
+        if (strip && activeCard) {
+          const targetScrollLeft = activeCard.offsetLeft - 16;
+          strip.scrollTo({
+            left: Math.max(0, targetScrollLeft),
+            behavior: "auto"
+          });
+        }
+      });
+    }
+
+    function renderMilestoneList(forecast) {
+      const listEl = document.getElementById("milestone-list");
+      let prevDateStr = null;
+
+      // Map projected dates for incomplete final 3 steps
+      const projectedMap = {
+        p2: forecast.p2.ymd,
+        ecopr: forecast.ecopr.ymd,
+        card: forecast.card.ymd
+      };
+
+      const firstIncompleteIdx = MILESTONES.findIndex(m => !state.data[m.key]);
+
+      listEl.innerHTML = MILESTONES.map((m, index) => {
+        const actualVal = state.data[m.key] || "";
+        const projectedVal = projectedMap[m.key] || "";
+        const isCompleted = Boolean(actualVal);
+        const effectiveDateStr = actualVal || projectedVal;
+
+        let deltaLabel = "Start";
+        if (index > 0) {
+          if (prevDateStr && effectiveDateStr) {
+            const d = diffDays(prevDateStr, effectiveDateStr);
+            if (d !== null) {
+              deltaLabel = isCompleted ? `+${d}d` : `Est. +${d}d`;
+            } else {
+              deltaLabel = "Pending";
+            }
+          } else {
+            deltaLabel = "Pending";
+          }
+        }
+        if (effectiveDateStr) {
+          prevDateStr = effectiveDateStr;
+        }
+
+        const relFromToday = effectiveDateStr ? formatRelativeFromToday(effectiveDateStr, isCompleted) : "";
+        const isNextUp = index === firstIncompleteIdx;
+
+        return `
+          <div class="p-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isNextUp ? 'bg-blue-50/40 dark:bg-blue-950/15' : 'hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40'} transition">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <!-- Status Icon -->
+              <div class="mt-0.5 shrink-0">
+                ${isCompleted ? `
+                  <div class="w-6 h-6 rounded-full bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                ` : isNextUp ? `
+                  <div class="w-6 h-6 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-ping"></span>
+                  </div>
+                ` : `
+                  <div class="w-6 h-6 rounded-full border-2 border-dashed border-zinc-300 dark:border-zinc-700 flex items-center justify-center text-[10px] font-semibold text-zinc-400">
+                    ${index + 1}
+                  </div>
+                `}
+              </div>
+
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-semibold ${isCompleted ? 'text-zinc-900 dark:text-zinc-100' : isNextUp ? 'text-blue-700 dark:text-blue-300' : 'text-zinc-600 dark:text-zinc-300'}">${m.label}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium tabular-nums ${isCompleted ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300' : 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400'}">
+                    ${deltaLabel}
+                  </span>
+                  ${relFromToday ? `
+                    <span class="text-[11px] font-medium tabular-nums ${isCompleted ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-400 dark:text-zinc-500'}">
+                      · ${relFromToday}
+                    </span>
+                  ` : ''}
+                </div>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">${m.desc}</p>
+              </div>
+            </div>
+
+            <!-- Inline Editable Date Input -->
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              ${!isCompleted && projectedVal ? `
+                <span class="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 tabular-nums hidden md:inline">
+                  Est. ${formatDisplayDate(projectedVal, false)}
+                </span>
+              ` : ''}
+              <input
+                type="date"
+                data-milestone-key="${m.key}"
+                value="${actualVal}"
+                aria-label="${m.label} date"
+                class="milestone-date-input text-xs font-medium tabular-nums px-2.5 py-1.5 rounded-lg border ${
+                  isCompleted
+                    ? 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100'
+                    : 'bg-zinc-50 dark:bg-zinc-900/60 border-dashed border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400'
+                } focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+              />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Attach change listeners to date inputs
+      document.querySelectorAll(".milestone-date-input").forEach(input => {
+        input.addEventListener("change", (e) => {
+          const key = e.target.dataset.milestoneKey;
+          state.data[key] = e.target.value;
+          saveData();
+          renderAll();
+          showToast(`Saved ${key.toUpperCase()} milestone to local storage`);
+        });
+      });
+    }
+
+    function renderTrackerStatuses() {
+      const eligVal = state.data.elig || "Not started";
+      const bgVal = state.data.bg || "Not started";
+
+      const eligSelect = document.getElementById("status-elig");
+      const bgSelect = document.getElementById("status-bg");
+      eligSelect.value = eligVal;
+      bgSelect.value = bgVal;
+
+      const stylePill = (el, val) => {
+        if (val === "Completed") {
+          el.className = "inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400";
+          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${val}`;
+        } else if (val === "In review" || val === "Processing") {
+          el.className = "inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400";
+          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> ${val}`;
+        } else {
+          el.className = "inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400";
+          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> ${val}`;
+        }
+      };
+
+      stylePill(document.getElementById("elig-pill"), eligVal);
+      stylePill(document.getElementById("bg-pill"), bgVal);
+
+      const bioEl = document.getElementById("summary-bio-status");
+      if (state.data.bio) {
+        bioEl.className = "text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 block";
+        bioEl.textContent = `Passed (${formatDisplayDate(state.data.bio, false)})`;
+      } else {
+        bioEl.className = "text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5 block";
+        bioEl.textContent = "Pending";
+      }
+
+      const medEl = document.getElementById("summary-med-status");
+      if (state.data.medical) {
+        medEl.className = "text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 block";
+        medEl.textContent = `Passed (${formatDisplayDate(state.data.medical, false)})`;
+      } else {
+        medEl.className = "text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5 block";
+        medEl.textContent = "Pending";
+      }
+    }
+
+    function renderStageDurations() {
+      const d = state.data;
+      const phases = [
+        { label: "ITA → AOR",           days: diffDays(d.ita, d.aor),         max: 60,  color: "bg-zinc-600 dark:bg-zinc-400" },
+        { label: "AOR → BIL",           days: diffDays(d.aor, d.bil),         max: 45,  color: "bg-blue-500" },
+        { label: "BIL → Bio & Medical", days: diffDays(d.bil, d.medical || d.bio), max: 30, color: "bg-indigo-500" },
+        { label: "Medical → Portal 1",  days: diffDays(d.medical, d.p1),      max: 120, color: "bg-emerald-500" }
+      ];
+
+      const container = document.getElementById("stage-durations-list");
+      container.innerHTML = phases.map(p => {
+        const valText = p.days !== null && p.days >= 0 ? `${p.days} days` : "Pending";
+        const barPct = p.days !== null && p.days >= 0 ? Math.min(100, Math.max(8, Math.round((p.days / p.max) * 100))) : 0;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-medium text-zinc-600 dark:text-zinc-300">${p.label}</span>
+              <span class="font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">${valText}</span>
+            </div>
+            <div class="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+              <div class="h-full ${p.color} rounded-full transition-all duration-500" style="width: ${barPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      const forecast = calculateForecast();
+      renderKPIs(forecast);
+      renderForecastTimeline(forecast);
+      renderMilestoneList(forecast);
+      renderTrackerStatuses();
+      renderStageDurations();
+    }
+
+    // =========================================================================
+    // 6. THEME, CONTROLS & EVENT LISTENERS
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("translate-y-16", "opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-16", "opacity-0");
+      }, 2400);
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem("pr_tracker_theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+      document.documentElement.classList.toggle("dark", isDark);
+      updateThemeIcons(isDark);
+    }
+
+    function updateThemeIcons(isDark) {
+      document.getElementById("icon-sun").classList.toggle("hidden", !isDark);
+      document.getElementById("icon-moon").classList.toggle("hidden", isDark);
+    }
+
+    function bindEvents() {
+      // Theme toggle
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const isDark = !document.documentElement.classList.contains("dark");
+        document.documentElement.classList.toggle("dark", isDark);
+        localStorage.setItem("pr_tracker_theme", isDark ? "dark" : "light");
+        updateThemeIcons(isDark);
+      });
+
+      // Projection pace buttons
+      document.querySelectorAll(".pace-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          state.pace = e.currentTarget.dataset.pace;
+          document.querySelectorAll(".pace-btn").forEach(b => {
+            const active = b.dataset.pace === state.pace;
+            b.className = active
+              ? "pace-btn px-2.5 py-1 rounded-lg transition bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs"
+              : "pace-btn px-2.5 py-1 rounded-lg transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white";
+          });
+          renderAll();
+        });
+      });
+
+      // Holiday buffer toggle
+      document.getElementById("holiday-buffer-toggle").addEventListener("change", (e) => {
+        state.holidayBuffer = e.target.checked;
+        renderAll();
+      });
+
+      // IRCC Tracker Status Dropdowns
+      document.getElementById("status-elig").addEventListener("change", (e) => {
+        state.data.elig = e.target.value;
+        saveData();
+        renderTrackerStatuses();
+        showToast("Eligibility status saved");
+      });
+
+      document.getElementById("status-bg").addEventListener("change", (e) => {
+        state.data.bg = e.target.value;
+        saveData();
+        renderTrackerStatuses();
+        showToast("Background check status saved");
+      });
+
+      // Clear all locally stored data
+      document.getElementById("btn-reset-default").addEventListener("click", () => {
+        state.data = { ...DEFAULT_PR_DATA };
+        saveData();
+        renderAll();
+        showToast("Cleared all saved milestone data");
+      });
+
+      // Re-sync live device date if tab regains focus or crosses midnight
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) renderAll();
+      });
+      window.addEventListener("focus", () => renderAll());
+    }
+
+    // =========================================================================
+    // 7. BOOTSTRAP APPLICATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
