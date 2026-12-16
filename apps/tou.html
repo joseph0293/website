@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,8 +20,15 @@
         }
     </script>
     <style>
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-        
+        /* Remove double tap to zoom */
+        * {
+            touch-action: manipulation;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
         /* Apple Golden Gate Frosted Glass Styles */
         .glass-hero-light {
             background: rgba(255, 255, 255, 0.94);
@@ -29,6 +37,7 @@
             border: 1px solid rgba(226, 232, 240, 0.95);
             box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.06);
         }
+
         .glass-hero-dark {
             background: rgba(28, 28, 30, 0.88);
             backdrop-filter: blur(24px);
@@ -51,6 +60,7 @@
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
+
         .season-switch-thumb {
             position: absolute;
             top: 4px;
@@ -61,6 +71,7 @@
             transition: transform 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
             pointer-events: none;
         }
+
         .season-switch-label {
             position: relative;
             z-index: 10;
@@ -84,6 +95,7 @@
             outline: none;
             cursor: pointer;
         }
+
         input[type="range"].tou-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
@@ -96,9 +108,11 @@
             cursor: pointer;
             transition: transform 0.12s ease;
         }
+
         input[type="range"].tou-slider::-webkit-slider-thumb:active {
             transform: scale(1.15);
         }
+
         input[type="range"].tou-slider::-moz-range-thumb {
             width: 20px;
             height: 20px;
@@ -111,39 +125,44 @@
         }
     </style>
     <script>
-        (function() {
-            // Immediate inline theme detection to prevent flash of unstyled/erroneous colors
-            const savedTheme = localStorage.getItem('tou_theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
-                document.documentElement.classList.remove('dark');
-            } else {
-                document.documentElement.classList.add('dark');
-            }
-        })();
+            (function () {
+                // Immediate inline theme detection to prevent flash of unstyled/erroneous colors
+                const savedTheme = localStorage.getItem('tou_theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            })();
     </script>
 </head>
-<body class="bg-[#F2F2F7] dark:bg-[#000000] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300 antialiased selection:bg-[#00843D] selection:text-white">
+
+<body
+    class="bg-[#F2F2F7] dark:bg-[#000000] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300 antialiased selection:bg-[#00843D] selection:text-white">
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-[#1C1C1E]/80 border-b border-slate-200/80 dark:border-white/10 transition-colors duration-300">
+    <header
+        class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-[#1C1C1E]/80 border-b border-slate-200/80 dark:border-white/10 transition-colors duration-300">
         <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
             <!-- Brand Title with Flat-Color Toronto Hydro Green Badge & Yellow Bolt -->
             <div class="flex items-center space-x-2.5 shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-[#00843D] flex items-center justify-center shadow-sm">
                     <svg class="w-5 h-5 fill-current text-[#FDB913]" viewBox="0 0 24 24">
-                        <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/>
+                        <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" />
                     </svg>
                 </div>
                 <div>
                     <h1 class="text-base font-bold tracking-tight leading-tight">TOU Tracker</h1>
-                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Toronto Hydro</p>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Toronto Hydro
+                    </p>
                 </div>
             </div>
-            
+
             <!-- Right Controls: Mathematically Centered Summer/Winter Switch & Light/Dark Toggle -->
             <div class="flex items-center space-x-2.5">
-                <div role="switch" aria-checked="false" id="seasonSwitch" onclick="toggleSeason()" class="season-switch-track bg-slate-200/95 dark:bg-[#2C2C2E] border border-slate-300/70 dark:border-white/10">
+                <div role="switch" aria-checked="false" id="seasonSwitch" onclick="toggleSeason()"
+                    class="season-switch-track bg-slate-200/95 dark:bg-[#2C2C2E] border border-slate-300/70 dark:border-white/10">
                     <div id="seasonThumb" class="season-switch-thumb bg-white dark:bg-[#48484A] shadow-sm"></div>
                     <span id="labelSummer" class="season-switch-label text-slate-900 dark:text-white">
                         <span>☀️</span><span>Summer</span>
@@ -154,20 +173,34 @@
                 </div>
 
                 <!-- Light/Dark Mode Toggle Switch -->
-                <button onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-slate-200/95 dark:bg-[#2C2C2E] hover:bg-slate-300/80 dark:hover:bg-[#3A3A3C] border border-slate-300/70 dark:border-white/10 transition flex items-center justify-center text-slate-700 dark:text-amber-300 shrink-0" aria-label="Toggle Light/Dark Mode" title="Switch Theme">
-                    <svg id="themeIconDark" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    <svg id="themeIconLight" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                <button onclick="toggleTheme()"
+                    class="w-9 h-9 rounded-full bg-slate-200/95 dark:bg-[#2C2C2E] hover:bg-slate-300/80 dark:hover:bg-[#3A3A3C] border border-slate-300/70 dark:border-white/10 transition flex items-center justify-center text-slate-700 dark:text-amber-300 shrink-0"
+                    aria-label="Toggle Light/Dark Mode" title="Switch Theme">
+                    <svg id="themeIconDark" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                    <svg id="themeIconLight" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
                 </button>
             </div>
         </div>
     </header>
 
     <main class="max-w-3xl mx-auto px-4 py-5 w-full flex-grow space-y-5">
-        
+
         <!-- First Panel: Main Live TOU Card -->
-        <section id="heroCard" class="relative overflow-hidden rounded-[26px] p-5 sm:p-6 transition-all duration-300 glass-hero-dark">
+        <section id="heroCard"
+            class="relative overflow-hidden rounded-[26px] p-5 sm:p-6 transition-all duration-300 glass-hero-dark">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                <span id="statusBadge"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
                     <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span id="statusText">OFF-PEAK</span>
                 </span>
@@ -178,7 +211,8 @@
 
             <div class="my-3">
                 <div class="flex items-baseline gap-1.5">
-                    <span id="currentRateVal" class="text-5xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">9.8</span>
+                    <span id="currentRateVal"
+                        class="text-5xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">9.8</span>
                     <span class="text-xl sm:text-2xl font-semibold text-slate-500 dark:text-slate-400">¢ / kWh</span>
                 </div>
                 <p id="rateDescription" class="text-xs text-slate-600 dark:text-slate-400 mt-1.5">
@@ -192,7 +226,8 @@
                     <span class="text-slate-500 dark:text-slate-400 font-medium">Next rate change</span>
                     <div class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                         <span>in</span>
-                        <span id="countdownTimer" class="font-mono bg-slate-200/80 dark:bg-white/10 px-2 py-0.5 rounded-md text-xs tabular-nums">00:00:00</span>
+                        <span id="countdownTimer"
+                            class="font-mono bg-slate-200/80 dark:bg-white/10 px-2 py-0.5 rounded-md text-xs tabular-nums">00:00:00</span>
                         <span id="nextRateLabel" class="text-emerald-600 dark:text-emerald-400">→ On-Peak (20.3¢)</span>
                     </div>
                 </div>
@@ -204,67 +239,97 @@
         </section>
 
         <!-- Second Panel: Interactive Appliance Cost Estimator -->
-        <section class="rounded-[26px] p-5 sm:p-6 bg-white dark:bg-[#1C1C1E] border border-slate-200/90 dark:border-white/10 shadow-sm">
+        <section
+            class="rounded-[26px] p-5 sm:p-6 bg-white dark:bg-[#1C1C1E] border border-slate-200/90 dark:border-white/10 shadow-sm">
             <!-- Header Row with + Add Appliance & Clear All -->
             <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                 <div>
                     <h2 class="text-base font-bold tracking-tight text-slate-900 dark:text-white">Cost Estimator</h2>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Tap name or watts to edit • Adjust usage hours</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Tap name or watts to edit • Adjust usage
+                        hours</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="clearAllHours()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-[#2C2C2E] dark:hover:bg-[#3A3A3C] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition active:scale-95">
+                    <button type="button" onclick="clearAllHours()"
+                        class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-[#2C2C2E] dark:hover:bg-[#3A3A3C] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition active:scale-95">
                         Clear All
                     </button>
-                    <button type="button" onclick="toggleAddModal(true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#00843D] hover:bg-[#006e32] text-white shadow-sm transition active:scale-95">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                    <button type="button" onclick="toggleAddModal(true)"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#00843D] hover:bg-[#006e32] text-white shadow-sm transition active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4">
+                            </path>
+                        </svg>
                         <span>Add Appliance</span>
                     </button>
                 </div>
             </div>
 
             <!-- Total Estimated Cost Banner -->
-            <div class="mb-4 p-4 rounded-2xl bg-slate-100/90 dark:bg-[#2C2C2E]/90 border border-slate-200/80 dark:border-white/10 flex items-center justify-between">
+            <div
+                class="mb-4 p-4 rounded-2xl bg-slate-100/90 dark:bg-[#2C2C2E]/90 border border-slate-200/80 dark:border-white/10 flex items-center justify-between">
                 <div>
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Estimated Cost</div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Total Estimated Cost</div>
                     <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                        <span id="totalKwhText" class="font-semibold">0.00 kWh</span> across <span id="activeCountText">0 active appliances</span>
+                        <span id="totalKwhText" class="font-semibold">0.00 kWh</span> across <span
+                            id="activeCountText">0 active appliances</span>
                     </div>
                 </div>
                 <div class="text-right">
-                    <div id="totalCostText" class="text-2xl sm:text-3xl font-bold text-[#00843D] dark:text-emerald-400 tabular-nums">$0.00</div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">@ <span id="estimatorRateBadge">9.8¢</span> / kWh</div>
+                    <div id="totalCostText"
+                        class="text-2xl sm:text-3xl font-bold text-[#00843D] dark:text-emerald-400 tabular-nums">$0.00
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">@ <span
+                            id="estimatorRateBadge">9.8¢</span> / kWh</div>
                 </div>
             </div>
 
             <!-- Inline Add Custom Appliance Drawer -->
-            <div id="addApplianceDrawer" class="hidden mb-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/15 space-y-3 transition-all">
+            <div id="addApplianceDrawer"
+                class="hidden mb-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/15 space-y-3 transition-all">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Add Custom Appliance</span>
-                    <button type="button" onclick="toggleAddModal(false)" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <button type="button" onclick="toggleAddModal(false)"
+                        class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
                     </button>
                 </div>
 
                 <div class="flex items-center gap-2.5">
-                    <div id="emojiPreviewBox" class="w-10 h-10 rounded-xl bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 flex items-center justify-center text-xl shrink-0">
+                    <div id="emojiPreviewBox"
+                        class="w-10 h-10 rounded-xl bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 flex items-center justify-center text-xl shrink-0">
                         ⚡
                     </div>
-                    <input type="text" id="customNameInput" oninput="previewSmartEmoji(this.value)" onkeydown="if(event.key==='Enter') addCustomAppliance()" placeholder="e.g., Air Fryer, Space Heater, PS5..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00843D]">
+                    <input type="text" id="customNameInput" oninput="previewSmartEmoji(this.value)"
+                        onkeydown="if(event.key==='Enter') addCustomAppliance()"
+                        placeholder="e.g., Air Fryer, Space Heater, PS5..."
+                        class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00843D]">
                 </div>
 
                 <div>
                     <div class="flex flex-wrap justify-between items-center gap-1 mb-1.5">
-                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Power Draw (Watts)</span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Power Draw
+                            (Watts)</span>
                         <div class="flex gap-1">
-                            <button type="button" onclick="setCustomWatts(100)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">100W</button>
-                            <button type="button" onclick="setCustomWatts(500)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">500W</button>
-                            <button type="button" onclick="setCustomWatts(1500)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">1500W</button>
-                            <button type="button" onclick="setCustomWatts(3000)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">3000W</button>
+                            <button type="button" onclick="setCustomWatts(100)"
+                                class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">100W</button>
+                            <button type="button" onclick="setCustomWatts(500)"
+                                class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">500W</button>
+                            <button type="button" onclick="setCustomWatts(1500)"
+                                class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">1500W</button>
+                            <button type="button" onclick="setCustomWatts(3000)"
+                                class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">3000W</button>
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <input type="number" id="customWattsInput" value="1000" min="1" max="20000" onkeydown="if(event.key==='Enter') addCustomAppliance()" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#00843D]">
-                        <button type="button" onclick="addCustomAppliance()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#00843D] hover:bg-[#006e32] text-white shrink-0 transition">
+                        <input type="number" id="customWattsInput" value="1000" min="1" max="20000"
+                            onkeydown="if(event.key==='Enter') addCustomAppliance()"
+                            class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#00843D]">
+                        <button type="button" onclick="addCustomAppliance()"
+                            class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#00843D] hover:bg-[#006e32] text-white shrink-0 transition">
                             Add
                         </button>
                     </div>
@@ -551,7 +616,7 @@
             const m = date.getMonth();
             const d = date.getDate();
             const y = date.getFullYear();
-            const dateStr = `${y}-${String(m+1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
             const fixedHolidays = [`${y}-01-01`, `${y}-07-01`, `${y}-09-07`, `${y}-12-25`, `${y}-12-26`];
             return fixedHolidays.includes(dateStr);
         }
@@ -634,7 +699,7 @@
         }
 
         function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, function(m) {
+            return String(str).replace(/[&<>"']/g, function (m) {
                 return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
             });
         }
@@ -652,7 +717,7 @@
             const tier = getRateTier(now);
             const listEl = document.getElementById('applianceList');
             const isDark = document.documentElement.classList.contains('dark');
-            
+
             let totalKwh = 0;
             let totalCents = 0;
             let activeCount = 0;
@@ -672,8 +737,8 @@
                     if (app.hours > 0) activeCount++;
 
                     const isSelected = app.hours > 0;
-                    const cardBorder = isSelected 
-                        ? 'border-[#00843D]/50 dark:border-emerald-500/45 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06]' 
+                    const cardBorder = isSelected
+                        ? 'border-[#00843D]/50 dark:border-emerald-500/45 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06]'
                         : 'border-slate-200/90 dark:border-white/10 bg-slate-50/80 dark:bg-[#2C2C2E]/60';
 
                     const pct = (app.hours / 12) * 100;
@@ -792,7 +857,7 @@
         // Main Real-Time Clock & Rate Sync
         function updateTracker() {
             const now = new Date();
-            
+
             // Concise Date & Time without year: "Tue, Dec 15 · 9:37 PM"
             const weekday = now.toLocaleDateString('en-US', { weekday: 'short' });
             const monthDay = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -830,7 +895,7 @@
             renderAppliances();
         }
 
-        window.onload = function() {
+        window.onload = function () {
             loadAppliances();
             updateHeroCardStyling();
             updateSeasonSwitchUI();
@@ -839,4 +904,5 @@
         };
     </script>
 </body>
+
 </html>

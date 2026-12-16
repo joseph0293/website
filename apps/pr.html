@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="antialiased">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,67 +32,88 @@
     }
   </script>
   <style>
+    /* Remove double tap to zoom */
+    * {
+      touch-action: manipulation;
+    }
+
     /* Clean custom scrollbar & subtle transitions */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: transparent;
     }
+
     ::-webkit-scrollbar-thumb {
       background: rgba(156, 163, 175, 0.35);
       border-radius: 9999px;
     }
+
     input[type="date"]::-webkit-calendar-picker-indicator {
       cursor: pointer;
       opacity: 0.65;
     }
+
     .dark input[type="date"]::-webkit-calendar-picker-indicator {
       filter: invert(1);
     }
   </style>
 </head>
-<body class="bg-canvas-light text-zinc-900 dark:bg-canvas-dark dark:text-zinc-100 min-h-screen transition-colors duration-200 selection:bg-rose-500/20 selection:text-rose-600 dark:selection:text-rose-400">
+
+<body
+  class="bg-canvas-light text-zinc-900 dark:bg-canvas-dark dark:text-zinc-100 min-h-screen transition-colors duration-200 selection:bg-rose-500/20 selection:text-rose-600 dark:selection:text-rose-400">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-canvas-light/85 dark:bg-canvas-dark/85 border-b border-zinc-200/80 dark:border-zinc-800/80">
+  <header
+    class="sticky top-0 z-30 backdrop-blur-md bg-canvas-light/85 dark:bg-canvas-dark/85 border-b border-zinc-200/80 dark:border-zinc-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Brand / Title -->
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center text-white shadow-sm shadow-rose-600/20">
+        <div
+          class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center text-white shadow-sm shadow-rose-600/20">
           <!-- Authentic 11-Point Canadian Maple Leaf SVG -->
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 1.5l-1.9 3.6-2.4-.7.9 4.2-2.2-1.1-.6 1.7-3.3-.6 1.2 3.1-1.5 1.1 3.7 2.8-.6 1.8h5.9v4.1h1.6v-4.1h5.9l-.6-1.8 3.7-2.8-1.5-1.1 1.2-3.1-3.3.6-.6-1.7-2.2 1.1.9-4.2-2.4.7L12 1.5z"/>
+            <path
+              d="M12 1.5l-1.9 3.6-2.4-.7.9 4.2-2.2-1.1-.6 1.7-3.3-.6 1.2 3.1-1.5 1.1 3.7 2.8-.6 1.8h5.9v4.1h1.6v-4.1h5.9l-.6-1.8 3.7-2.8-1.5-1.1 1.2-3.1-3.3.6-.6-1.7-2.2 1.1.9-4.2-2.4.7L12 1.5z" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-semibold text-base sm:text-lg tracking-tight">PR Journey Tracker</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+            <span
+              class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
               Inland Express Entry
             </span>
           </div>
-          <p class="text-xs text-zinc-500 dark:text-zinc-400 hidden sm:block">Canadian Permanent Residence &amp; Portal Timeline</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 hidden sm:block">Canadian Permanent Residence &amp; Portal
+            Timeline</p>
         </div>
       </div>
 
       <!-- Right Controls: Live Device Date & Theme Toggle -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <span id="header-today-badge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-800 tabular-nums">
+        <span id="header-today-badge"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-800 tabular-nums">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           Today: —
         </span>
 
         <!-- Theme Toggle Button -->
-        <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark Mode" class="p-2.5 rounded-xl bg-surface-light dark:bg-surface-dark border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition shadow-xs">
+        <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark Mode"
+          class="p-2.5 rounded-xl bg-surface-light dark:bg-surface-dark border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition shadow-xs">
           <!-- Sun icon (shown in dark mode) -->
-          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
           <!-- Moon icon (shown in light mode) -->
           <svg id="icon-moon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
       </div>
@@ -104,24 +126,30 @@
     <!-- Top Status Banner + KPI Summary Grid -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- KPI 1: Current Stage -->
-      <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+      <div
+        class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Current Stage</span>
-          <span id="stage-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Current
+            Stage</span>
+          <span id="stage-badge"
+            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
             <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
             Not Started
           </span>
         </div>
         <div class="mt-3">
           <div id="kpi-current-stage" class="text-xl font-bold tracking-tight">Ready to Begin</div>
-          <p id="kpi-current-sub" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Enter your first milestone date below</p>
+          <p id="kpi-current-sub" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Enter your first milestone date
+            below</p>
         </div>
       </div>
 
       <!-- KPI 2: Elapsed Since AOR -->
-      <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+      <div
+        class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Processing Time</span>
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Processing
+            Time</span>
           <span class="text-xs text-zinc-400 dark:text-zinc-500">vs. 152d CEC med</span>
         </div>
         <div class="mt-3">
@@ -130,16 +158,20 @@
             <span id="kpi-elapsed-unit" class="text-xs font-medium text-zinc-500 dark:text-zinc-400"></span>
           </div>
           <div class="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full mt-2.5 overflow-hidden">
-            <div id="kpi-processing-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <div id="kpi-processing-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500"
+              style="width: 0%"></div>
           </div>
         </div>
       </div>
 
       <!-- KPI 3: Estimated eCOPR -->
-      <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+      <div
+        class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Est. eCOPR Date</span>
-          <span id="kpi-ecopr-countdown" class="text-xs font-medium text-blue-600 dark:text-blue-400 tabular-nums">—</span>
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Est. eCOPR
+            Date</span>
+          <span id="kpi-ecopr-countdown"
+            class="text-xs font-medium text-blue-600 dark:text-blue-400 tabular-nums">—</span>
         </div>
         <div class="mt-3">
           <div id="kpi-ecopr-date" class="text-xl font-bold tabular-nums tracking-tight">—</div>
@@ -148,10 +180,13 @@
       </div>
 
       <!-- KPI 4: Estimated PR Card Mailed -->
-      <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+      <div
+        class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Est. Card Arrival</span>
-          <span id="kpi-card-countdown" class="text-xs font-medium text-rose-600 dark:text-rose-400 tabular-nums">—</span>
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Est. Card
+            Arrival</span>
+          <span id="kpi-card-countdown"
+            class="text-xs font-medium text-rose-600 dark:text-rose-400 tabular-nums">—</span>
         </div>
         <div class="mt-3">
           <div id="kpi-card-date" class="text-xl font-bold tabular-nums tracking-tight">—</div>
@@ -161,25 +196,36 @@
     </section>
 
     <!-- Interactive Connected Timeline Forecast -->
-    <section class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-zinc-200/70 dark:border-zinc-800/70">
+    <section
+      class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs">
+      <div
+        class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-zinc-200/70 dark:border-zinc-800/70">
         <div>
           <h2 class="text-base font-semibold tracking-tight">Journey &amp; Landing Forecast Timeline</h2>
           <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-            Completed milestones stay compact along the rail while your immediate next step expands with live projections.
+            Completed milestones stay compact along the rail while your immediate next step expands with live
+            projections.
           </p>
         </div>
 
         <!-- Projection Pace & Holiday Controls -->
         <div class="flex flex-wrap items-center gap-2.5">
-          <div class="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 text-xs font-medium" role="group" aria-label="Projection Speed">
-            <button type="button" data-pace="fast" class="pace-btn px-2.5 py-1 rounded-lg transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Fast (P25)</button>
-            <button type="button" data-pace="median" class="pace-btn px-2.5 py-1 rounded-lg transition bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs">Typical</button>
-            <button type="button" data-pace="conservative" class="pace-btn px-2.5 py-1 rounded-lg transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Conservative</button>
+          <div
+            class="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 text-xs font-medium"
+            role="group" aria-label="Projection Speed">
+            <button type="button" data-pace="fast"
+              class="pace-btn px-2.5 py-1 rounded-lg transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Fast
+              (P25)</button>
+            <button type="button" data-pace="median"
+              class="pace-btn px-2.5 py-1 rounded-lg transition bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-xs">Typical</button>
+            <button type="button" data-pace="conservative"
+              class="pace-btn px-2.5 py-1 rounded-lg transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Conservative</button>
           </div>
 
-          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 text-xs font-medium cursor-pointer select-none">
-            <input id="holiday-buffer-toggle" type="checkbox" checked class="rounded border-zinc-300 text-rose-600 focus:ring-rose-500" />
+          <label
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 text-xs font-medium cursor-pointer select-none">
+            <input id="holiday-buffer-toggle" type="checkbox" checked
+              class="rounded border-zinc-300 text-rose-600 focus:ring-rose-500" />
             <span>Holiday Buffer</span>
           </label>
         </div>
@@ -191,9 +237,12 @@
       </div>
 
       <!-- Benchmark Footnote -->
-      <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-        <span>MapleAlerts Dec 2026 Inland CEC Medians: AOR→eCOPR 152d (P25–P75: 115–172d) · P1→P2: 7d · P2→eCOPR: 5d · Card: ~40d.</span>
-        <span id="forecast-anchor-note" class="font-medium text-zinc-600 dark:text-zinc-300">Awaiting prior milestones</span>
+      <div
+        class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+        <span>MapleAlerts Dec 2026 Inland CEC Medians: AOR→eCOPR 152d (P25–P75: 115–172d) · P1→P2: 7d · P2→eCOPR: 5d ·
+          Card: ~40d.</span>
+        <span id="forecast-anchor-note" class="font-medium text-zinc-600 dark:text-zinc-300">Awaiting prior
+          milestones</span>
       </div>
     </section>
 
@@ -201,13 +250,17 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
       <!-- Left 8 Cols: Complete Milestone Ledger (Inline Editable) -->
-      <div class="lg:col-span-8 bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
-        <div class="px-5 sm:px-6 py-4 border-b border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-between">
+      <div
+        class="lg:col-span-8 bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl shadow-xs overflow-hidden">
+        <div
+          class="px-5 sm:px-6 py-4 border-b border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-between">
           <div>
             <h2 class="text-base font-semibold tracking-tight">Milestone History &amp; Log</h2>
-            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Click any date to log or update a milestone (auto-saved in browser)</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Click any date to log or update a milestone
+              (auto-saved in browser)</p>
           </div>
-          <span id="completion-fraction" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 tabular-nums">
+          <span id="completion-fraction"
+            class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 tabular-nums">
             0 / 10 steps
           </span>
         </div>
@@ -221,22 +274,28 @@
       <div class="lg:col-span-4 space-y-6">
 
         <!-- IRCC Application Status Tracker Card -->
-        <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div
+          class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold tracking-tight">IRCC Tracker Status</h3>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">GCKey / Tracker</span>
+            <span
+              class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">GCKey
+              / Tracker</span>
           </div>
 
           <div class="space-y-3">
             <!-- Eligibility -->
             <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800">
               <div class="flex items-center justify-between mb-1.5">
-                <label for="status-elig" class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Eligibility</label>
-                <span id="elig-pill" class="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+                <label for="status-elig"
+                  class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Eligibility</label>
+                <span id="elig-pill"
+                  class="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
                   <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Not started
                 </span>
               </div>
-              <select id="status-elig" class="w-full text-sm font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <select id="status-elig"
+                class="w-full text-sm font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
                 <option value="Not started">Not started</option>
                 <option value="In review">In review</option>
                 <option value="Completed">Completed</option>
@@ -246,12 +305,15 @@
             <!-- Background Check -->
             <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800">
               <div class="flex items-center justify-between mb-1.5">
-                <label for="status-bg" class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Background Check</label>
-                <span id="bg-pill" class="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+                <label for="status-bg" class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Background
+                  Check</label>
+                <span id="bg-pill"
+                  class="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
                   <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span> Not started
                 </span>
               </div>
-              <select id="status-bg" class="w-full text-sm font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <select id="status-bg"
+                class="w-full text-sm font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500">
                 <option value="Not started">Not started</option>
                 <option value="Processing">Processing</option>
                 <option value="Completed">Completed</option>
@@ -262,38 +324,46 @@
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800">
                 <span class="text-[11px] text-zinc-500 dark:text-zinc-400 block">Biometrics</span>
-                <span id="summary-bio-status" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5 block">Pending</span>
+                <span id="summary-bio-status"
+                  class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5 block">Pending</span>
               </div>
               <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200/60 dark:border-zinc-800">
                 <span class="text-[11px] text-zinc-500 dark:text-zinc-400 block">Medical Exam</span>
-                <span id="summary-med-status" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5 block">Pending</span>
+                <span id="summary-med-status"
+                  class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5 block">Pending</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Stage Duration Breakdown Card -->
-        <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div
+          class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold tracking-tight">Stage Durations vs. Benchmark</h3>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">MapleAlerts CEC</span>
+            <span
+              class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">MapleAlerts
+              CEC</span>
           </div>
           <div id="stage-durations-list" class="space-y-3.5">
             <!-- Rendered dynamically -->
           </div>
           <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between">
             <span class="text-xs text-zinc-500 dark:text-zinc-400">Stored locally in this browser</span>
-            <button id="btn-reset-default" type="button" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">
+            <button id="btn-reset-default" type="button"
+              class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">
               Clear all data
             </button>
           </div>
         </div>
 
         <!-- Contextual PR Journey Tips & Portal Insights -->
-        <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-3">
+        <div
+          class="bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold tracking-tight">Stage Insights &amp; Tips</h3>
-            <span id="tip-stage-tag" class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">General</span>
+            <span id="tip-stage-tag"
+              class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">General</span>
           </div>
           <div id="contextual-tips-list" class="space-y-2.5 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
             <!-- Rendered dynamically based on current stage -->
@@ -312,9 +382,12 @@
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
-    <div class="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg flex items-center gap-2">
-      <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+    <div
+      class="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg flex items-center gap-2">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+        stroke-width="2.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
       </svg>
       <span id="toast-msg">Updated</span>
@@ -356,16 +429,16 @@
     const STORAGE_KEY = "pr_journey_tracker_fresh_v2";
 
     const MILESTONES = [
-      { key: "ita",     label: "Invitation to Apply (ITA)",     short: "ITA",       desc: "Express Entry draw invitation received" },
-      { key: "aor",     label: "Acknowledgement of Receipt",    short: "AOR",       desc: "e-APR submitted & official AOR issued" },
-      { key: "bil",     label: "Biometrics Instruction Letter", short: "BIL",       desc: "IRCC request to submit biometrics" },
-      { key: "bio",     label: "Biometrics Completed",          short: "Biometrics",desc: "Fingerprints & photo linked in GCKey" },
-      { key: "medical", label: "Medical Exam Passed",           short: "Medical",   desc: "IME results approved on tracker" },
-      { key: "p1",      label: "Portal 1 Email (P1)",           short: "Portal 1",  desc: "IRCC PR confirmation email received" },
-      { key: "p1reply", label: "Replied to Portal 1",           short: "P1 Reply",  desc: "Sent declaration details & Canada address" },
-      { key: "p2",      label: "Portal 2 Credentials (P2)",     short: "Portal 2",  desc: "PR Portal login + photo & address upload" },
-      { key: "ecopr",   label: "eCOPR Document Issued",         short: "eCOPR",     desc: "Official electronic Confirmation of PR" },
-      { key: "card",    label: "PR Card Mailed & Delivered",    short: "PR Card",   desc: "Physical PR card received at address" }
+      { key: "ita", label: "Invitation to Apply (ITA)", short: "ITA", desc: "Express Entry draw invitation received" },
+      { key: "aor", label: "Acknowledgement of Receipt", short: "AOR", desc: "e-APR submitted & official AOR issued" },
+      { key: "bil", label: "Biometrics Instruction Letter", short: "BIL", desc: "IRCC request to submit biometrics" },
+      { key: "bio", label: "Biometrics Completed", short: "Biometrics", desc: "Fingerprints & photo linked in GCKey" },
+      { key: "medical", label: "Medical Exam Passed", short: "Medical", desc: "IME results approved on tracker" },
+      { key: "p1", label: "Portal 1 Email (P1)", short: "Portal 1", desc: "IRCC PR confirmation email received" },
+      { key: "p1reply", label: "Replied to Portal 1", short: "P1 Reply", desc: "Sent declaration details & Canada address" },
+      { key: "p2", label: "Portal 2 Credentials (P2)", short: "Portal 2", desc: "PR Portal login + photo & address upload" },
+      { key: "ecopr", label: "eCOPR Document Issued", short: "eCOPR", desc: "Official electronic Confirmation of PR" },
+      { key: "card", label: "PR Card Mailed & Delivered", short: "PR Card", desc: "Physical PR card received at address" }
     ];
 
     // 2026 Canadian Inland CEC Portal & Card Production Benchmarks (MapleAlerts Dec 2026 Cohort)
@@ -401,11 +474,11 @@
 
     // MapleAlerts Dec 2026 Inland CEC Stage Benchmarks (n=10,502 tracked applicants)
     const CEC_STAGE_BENCHMARKS = [
-      { id: "ita_aor", label: "ITA → AOR",           median: 28, p25: 14, p75: 45, max: 60,  color: "bg-zinc-600 dark:bg-zinc-400" },
-      { id: "aor_bil", label: "AOR → BIL",           median: 42, p25: 28, p75: 59, max: 75,  color: "bg-blue-500" },
-      { id: "aor_med", label: "AOR → Medical",       median: 60, p25: 43, p75: 75, max: 90,  color: "bg-indigo-500" },
-      { id: "aor_p1",  label: "AOR → Portal 1",      median: 134, p25: 95, p75: 158, max: 180, color: "bg-emerald-500" },
-      { id: "p1_ecopr",label: "P1 → eCOPR",          median: 13, p25: 9,  p75: 18, max: 30,  color: "bg-rose-500" }
+      { id: "ita_aor", label: "ITA → AOR", median: 28, p25: 14, p75: 45, max: 60, color: "bg-zinc-600 dark:bg-zinc-400" },
+      { id: "aor_bil", label: "AOR → BIL", median: 42, p25: 28, p75: 59, max: 75, color: "bg-blue-500" },
+      { id: "aor_med", label: "AOR → Medical", median: 60, p25: 43, p75: 75, max: 90, color: "bg-indigo-500" },
+      { id: "aor_p1", label: "AOR → Portal 1", median: 134, p25: 95, p75: 158, max: 180, color: "bg-emerald-500" },
+      { id: "p1_ecopr", label: "P1 → eCOPR", median: 13, p25: 9, p75: 18, max: 30, color: "bg-rose-500" }
     ];
 
     // =========================================================================
@@ -951,11 +1024,10 @@
                 data-milestone-key="${m.key}"
                 value="${actualVal}"
                 aria-label="${m.label} date"
-                class="milestone-date-input text-xs font-medium tabular-nums px-2.5 py-1.5 rounded-lg border ${
-                  isCompleted
-                    ? 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100'
-                    : 'bg-zinc-50 dark:bg-zinc-900/60 border-dashed border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400'
-                } focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                class="milestone-date-input text-xs font-medium tabular-nums px-2.5 py-1.5 rounded-lg border ${isCompleted
+            ? 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100'
+            : 'bg-zinc-50 dark:bg-zinc-900/60 border-dashed border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400'
+          } focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
               />
             </div>
           </div>
@@ -1235,4 +1307,5 @@
     });
   </script>
 </body>
+
 </html>
