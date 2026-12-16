@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Toronto Hydro TOU Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -21,26 +21,99 @@
     <style>
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
         
-        /* Explicit Apple Golden Gate Frosted Glass Styles for Light and Dark modes */
+        /* Apple Golden Gate Frosted Glass Styles */
         .glass-hero-light {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(229, 231, 235, 0.9);
-            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.06);
         }
         .glass-hero-dark {
-            background: rgba(30, 30, 32, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+            background: rgba(28, 28, 30, 0.88);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Tactile Apple-style Summer/Winter Segmented Pill Switch */
+        .season-switch-track {
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            position: relative;
+            padding: 4px;
+            border-radius: 9999px;
+            min-width: 162px;
+            height: 38px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .season-switch-thumb {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            border-radius: 9999px;
+            transition: transform 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
+            pointer-events: none;
+        }
+        .season-switch-label {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            transition: color 0.2s ease;
+        }
+
+        /* Custom Range Slider Styling */
+        input[type="range"].tou-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].tou-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #00843D;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+        input[type="range"].tou-slider::-webkit-slider-thumb:active {
+            transform: scale(1.15);
+        }
+        input[type="range"].tou-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #00843D;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+            transition: transform 0.12s ease;
         }
     </style>
     <script>
         (function() {
-            // Check saved theme or system preference, default to dark
-            const savedTheme = localStorage.getItem('theme');
+            // Immediate inline theme detection to prevent flash of unstyled/erroneous colors
+            const savedTheme = localStorage.getItem('tou_theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
                 document.documentElement.classList.remove('dark');
@@ -50,31 +123,38 @@
         })();
     </script>
 </head>
-<body class="bg-slate-100 dark:bg-[#0a0a0c] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-white">
+<body class="bg-[#F2F2F7] dark:bg-[#000000] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300 antialiased selection:bg-[#00843D] selection:text-white">
 
-    <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/70 dark:bg-black/60 border-b border-slate-200 dark:border-white/10 transition-colors duration-300">
-        <div class="max-w-xl mx-auto px-4 py-3.5 flex justify-between items-center">
-            <div class="flex items-center space-x-2.5">
-                <!-- Toronto Hydro Brand Colors (Green & Yellow Gradient) -->
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-yellow-400 flex items-center justify-center text-slate-900 shadow-md shadow-emerald-500/20">
-                    <svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-[#1C1C1E]/80 border-b border-slate-200/80 dark:border-white/10 transition-colors duration-300">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
+            <!-- Brand Title with Flat-Color Toronto Hydro Green Badge & Yellow Bolt -->
+            <div class="flex items-center space-x-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-[#00843D] flex items-center justify-center shadow-sm">
+                    <svg class="w-5 h-5 fill-current text-[#FDB913]" viewBox="0 0 24 24">
+                        <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-base font-semibold tracking-tight">TOU Tracker</h1>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Toronto Hydro / OEB</p>
+                    <h1 class="text-base font-bold tracking-tight leading-tight">TOU Tracker</h1>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Toronto Hydro</p>
                 </div>
             </div>
             
-            <div class="flex items-center space-x-2">
-                <!-- Season Switcher -->
-                <button onclick="toggleSeason()" id="seasonBtn" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-200/70 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 transition flex items-center gap-1.5">
-                    <span id="seasonIcon">☀️</span> <span id="seasonText">Summer</span>
-                </button>
+            <!-- Right Controls: Mathematically Centered Summer/Winter Switch & Light/Dark Toggle -->
+            <div class="flex items-center space-x-2.5">
+                <div role="switch" aria-checked="false" id="seasonSwitch" onclick="toggleSeason()" class="season-switch-track bg-slate-200/95 dark:bg-[#2C2C2E] border border-slate-300/70 dark:border-white/10">
+                    <div id="seasonThumb" class="season-switch-thumb bg-white dark:bg-[#48484A] shadow-sm"></div>
+                    <span id="labelSummer" class="season-switch-label text-slate-900 dark:text-white">
+                        <span>☀️</span><span>Summer</span>
+                    </span>
+                    <span id="labelWinter" class="season-switch-label text-slate-500 dark:text-slate-400">
+                        <span>❄️</span><span>Winter</span>
+                    </span>
+                </div>
 
-                <!-- Light/Dark Theme Toggle -->
-                <button onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-slate-200/70 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 transition flex items-center justify-center text-slate-700 dark:text-amber-300" aria-label="Toggle Theme">
+                <!-- Light/Dark Mode Toggle Switch -->
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-slate-200/95 dark:bg-[#2C2C2E] hover:bg-slate-300/80 dark:hover:bg-[#3A3A3C] border border-slate-300/70 dark:border-white/10 transition flex items-center justify-center text-slate-700 dark:text-amber-300 shrink-0" aria-label="Toggle Light/Dark Mode" title="Switch Theme">
                     <svg id="themeIconDark" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     <svg id="themeIconLight" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                 </button>
@@ -82,197 +162,391 @@
         </div>
     </header>
 
-    <main class="max-w-xl mx-auto px-4 py-6 w-full flex-grow space-y-5">
+    <main class="max-w-3xl mx-auto px-4 py-5 w-full flex-grow space-y-5">
         
-        <!-- Live Status Card (Golden Gate Apple Style with dynamic class assignment) -->
-        <div id="heroCard" class="relative overflow-hidden rounded-3xl p-6 transition-all duration-300 border">
-            <div class="flex justify-between items-start mb-4">
-                <div>
-                    <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span id="statusText">Off-Peak</span>
-                    </span>
-                </div>
-                <div id="liveDateTime" class="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Mon, Sep 21 · 7:46 PM
+        <!-- First Panel: Main Live TOU Card -->
+        <section id="heroCard" class="relative overflow-hidden rounded-[26px] p-5 sm:p-6 transition-all duration-300 glass-hero-dark">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                    <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="statusText">OFF-PEAK</span>
+                </span>
+                <div id="liveDateTime" class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                    Tue, Dec 15 · 9:37 PM
                 </div>
             </div>
 
-            <div class="my-4">
-                <div class="text-5xl font-bold tracking-tight mb-1 text-slate-900 dark:text-white">
-                    <span id="currentRateVal">9.8</span><span class="text-2xl font-semibold text-slate-500 dark:text-slate-400">¢/kWh</span>
+            <div class="my-3">
+                <div class="flex items-baseline gap-1.5">
+                    <span id="currentRateVal" class="text-5xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">9.8</span>
+                    <span class="text-xl sm:text-2xl font-semibold text-slate-500 dark:text-slate-400">¢ / kWh</span>
                 </div>
-                <p id="rateDescription" class="text-xs text-slate-600 dark:text-slate-400">
+                <p id="rateDescription" class="text-xs text-slate-600 dark:text-slate-400 mt-1.5">
                     Lowest demand period. Ideal for heavy appliance use.
                 </p>
             </div>
 
-            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/15 flex justify-between items-center text-xs">
-                <div class="text-slate-500 dark:text-slate-400">Next Rate Change</div>
-                <div class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                    <span id="countdownTimer" class="font-mono bg-slate-200/80 dark:bg-white/10 px-2 py-0.5 rounded text-xs">00:00:00</span>
-                    <span id="nextRateLabel" class="text-emerald-600 dark:text-emerald-400">Mid-Peak at 7:00 AM</span>
+            <!-- Next Rate Change & Integrated Seasonal Schedule Line -->
+            <div class="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-white/10 space-y-2 text-xs">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-slate-500 dark:text-slate-400 font-medium">Next rate change</span>
+                    <div class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                        <span>in</span>
+                        <span id="countdownTimer" class="font-mono bg-slate-200/80 dark:bg-white/10 px-2 py-0.5 rounded-md text-xs tabular-nums">00:00:00</span>
+                        <span id="nextRateLabel" class="text-emerald-600 dark:text-emerald-400">→ On-Peak (20.3¢)</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
+                    <span id="seasonalStatusLine" class="font-medium">Winter rates active (until April 30, 2027)</span>
+                    <span class="text-[10px] opacity-75">OEB TOU</span>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Seasonal Schedule Indicator -->
-        <div class="px-4 py-3 rounded-2xl bg-white/70 dark:bg-[#161618]/70 border border-slate-200/80 dark:border-white/10 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between">
-            <span class="flex items-center gap-2">
-                <span class="text-base">📅</span>
-                <span id="seasonInfoText">Summer Rates active (May 1 – Oct 31)</span>
-            </span>
-            <span class="text-[10px] text-slate-400 font-medium">Auto-switches Nov 1</span>
-        </div>
-
-        <div class="rounded-3xl p-6 bg-white dark:bg-[#161618] border border-slate-200/80 dark:border-white/10 shadow-sm">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-sm font-semibold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                    <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                    Appliance Cost Estimator
-                </h3>
-                <span class="text-xs font-medium text-slate-400" id="hoursBadge">1 hour</span>
-            </div>
-
-            <!-- Appliance Selection Grid (6 specified items) -->
-            <div class="grid grid-cols-3 gap-2.5 mb-5">
-                <button onclick="selectAppliance(200, 'Desktop PC', this)" class="appliance-btn p-3 rounded-2xl border border-emerald-500 bg-emerald-500/10 text-left transition group">
-                    <div class="text-lg mb-1">💻</div>
-                    <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">Desktop PC</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">200W</div>
-                </button>
-                <button onclick="selectAppliance(800, 'Laundry machine', this)" class="appliance-btn p-3 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-emerald-500/50 bg-slate-50 dark:bg-white/5 text-left transition group">
-                    <div class="text-lg mb-1">🧺</div>
-                    <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">Laundry</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">800W</div>
-                </button>
-                <button onclick="selectAppliance(4000, 'Dryer', this)" class="appliance-btn p-3 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-emerald-500/50 bg-slate-50 dark:bg-white/5 text-left transition group">
-                    <div class="text-lg mb-1">🔥</div>
-                    <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">Dryer</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">4,000W</div>
-                </button>
-                <button onclick="selectAppliance(1500, 'Room heater', this)" class="appliance-btn p-3 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-emerald-500/50 bg-slate-50 dark:bg-white/5 text-left transition group">
-                    <div class="text-lg mb-1">♨️</div>
-                    <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">Heater</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">1,500W</div>
-                </button>
-                <button onclick="selectAppliance(50, 'Room fan', this)" class="appliance-btn p-3 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-emerald-500/50 bg-slate-50 dark:bg-white/5 text-left transition group">
-                    <div class="text-lg mb-1">🌀</div>
-                    <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">Fan</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">50W</div>
-                </button>
-                <button onclick="selectAppliance(150, 'TV', this)" class="appliance-btn p-3 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-emerald-500/50 bg-slate-50 dark:bg-white/5 text-left transition group">
-                    <div class="text-lg mb-1">📺</div>
-                    <div class="text-xs font-semibold text-slate-900 dark:text-white truncate">TV</div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">150W</div>
-                </button>
-            </div>
-
-            <!-- Time Slider (1 to 5 hours) -->
-            <div class="space-y-2 mb-5">
-                <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
-                    <span>Duration: <strong id="sliderValueText" class="text-emerald-600 dark:text-emerald-400">1 hour</strong></span>
-                    <span>5 hours max</span>
-                </div>
-                <input type="range" id="durationSlider" min="1" max="5" value="1" step="1" oninput="onDurationChange(this.value)" class="w-full h-2 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-emerald-500">
-                <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-                    <span>1h</span><span>2h</span><span>3h</span><span>4h</span><span>5h</span>
-                </div>
-            </div>
-
-            <!-- Calculation Output Box -->
-            <div class="bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 rounded-2xl p-4 flex items-center justify-between">
+        <!-- Second Panel: Interactive Appliance Cost Estimator -->
+        <section class="rounded-[26px] p-5 sm:p-6 bg-white dark:bg-[#1C1C1E] border border-slate-200/90 dark:border-white/10 shadow-sm">
+            <!-- Header Row with + Add Appliance & Clear All -->
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                 <div>
-                    <div id="calcAppTitle" class="text-xs font-semibold text-slate-800 dark:text-slate-200">Desktop PC (0.2 kW)</div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">For <span id="hoursLabelSub">1 hour</span> at <span id="calcRateText">9.8¢</span> rate</div>
+                    <h2 class="text-base font-bold tracking-tight text-slate-900 dark:text-white">Cost Estimator</h2>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Tap name or watts to edit • Adjust usage hours</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="clearAllHours()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-[#2C2C2E] dark:hover:bg-[#3A3A3C] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition active:scale-95">
+                        Clear All
+                    </button>
+                    <button type="button" onclick="toggleAddModal(true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#00843D] hover:bg-[#006e32] text-white shadow-sm transition active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        <span>Add Appliance</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Total Estimated Cost Banner -->
+            <div class="mb-4 p-4 rounded-2xl bg-slate-100/90 dark:bg-[#2C2C2E]/90 border border-slate-200/80 dark:border-white/10 flex items-center justify-between">
+                <div>
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Estimated Cost</div>
+                    <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        <span id="totalKwhText" class="font-semibold">0.00 kWh</span> across <span id="activeCountText">0 active appliances</span>
+                    </div>
                 </div>
                 <div class="text-right">
-                    <div class="text-[10px] uppercase font-bold text-emerald-600 dark:text-emerald-400 tracking-wider">Estimated Cost</div>
-                    <div id="calcCostResult" class="text-lg font-bold text-slate-900 dark:text-white">0.20¢</div>
+                    <div id="totalCostText" class="text-2xl sm:text-3xl font-bold text-[#00843D] dark:text-emerald-400 tabular-nums">$0.00</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">@ <span id="estimatorRateBadge">9.8¢</span> / kWh</div>
                 </div>
             </div>
-        </div>
+
+            <!-- Inline Add Custom Appliance Drawer -->
+            <div id="addApplianceDrawer" class="hidden mb-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/15 space-y-3 transition-all">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Add Custom Appliance</span>
+                    <button type="button" onclick="toggleAddModal(false)" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <div id="emojiPreviewBox" class="w-10 h-10 rounded-xl bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 flex items-center justify-center text-xl shrink-0">
+                        ⚡
+                    </div>
+                    <input type="text" id="customNameInput" oninput="previewSmartEmoji(this.value)" onkeydown="if(event.key==='Enter') addCustomAppliance()" placeholder="e.g., Air Fryer, Space Heater, PS5..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00843D]">
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap justify-between items-center gap-1 mb-1.5">
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Power Draw (Watts)</span>
+                        <div class="flex gap-1">
+                            <button type="button" onclick="setCustomWatts(100)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">100W</button>
+                            <button type="button" onclick="setCustomWatts(500)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">500W</button>
+                            <button type="button" onclick="setCustomWatts(1500)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">1500W</button>
+                            <button type="button" onclick="setCustomWatts(3000)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">3000W</button>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="number" id="customWattsInput" value="1000" min="1" max="20000" onkeydown="if(event.key==='Enter') addCustomAppliance()" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#00843D]">
+                        <button type="button" onclick="addCustomAppliance()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#00843D] hover:bg-[#006e32] text-white shrink-0 transition">
+                            Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Appliance Cards Grid: 1 col on mobile (<640px), 2 cols side-by-side on >=640px -->
+            <div id="applianceList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Dynamically rendered appliance cards -->
+            </div>
+        </section>
 
     </main>
 
-    <footer class="py-4 text-center text-xs text-slate-400 dark:text-slate-500 border-t border-slate-200 dark:border-white/5">
-        Generated with Google Gemini by Sunit J
+    <!-- Subtle Footnote / Disclaimer -->
+    <footer class="max-w-3xl mx-auto w-full px-4 py-5 text-center text-xs text-slate-400 dark:text-slate-500">
+        Generated with Gemini by Sunit J
     </footer>
 
     <script>
-        // State Management
-        let currentSeason = 'summer'; // 'summer' or 'winter'
-        let selectedWatts = 200;
-        let selectedAppName = 'Desktop PC';
-        let selectedHours = 1;
+        // Standard Ontario Energy Board (OEB) Time-of-Use Rates
+        const RATES = {
+            offPeak: 9.8,
+            midPeak: 15.7,
+            onPeak: 20.3
+        };
 
-        // Apply correct Golden Gate hero card styling immediately based on theme
+        // Default Appliances on fresh start (all initialized to 0 hours)
+        const DEFAULT_APPLIANCES = [
+            { id: 'app-stove', name: 'Stove', emoji: '🍳', watts: 3000, hours: 0 },
+            { id: 'app-pc', name: 'Desktop PC', emoji: '🖥️', watts: 350, hours: 0 },
+            { id: 'app-laundry', name: 'Laundry', emoji: '🧺', watts: 500, hours: 0 },
+            { id: 'app-dryer', name: 'Dryer', emoji: '🌀', watts: 4000, hours: 0 },
+            { id: 'app-tv', name: 'TV', emoji: '📺', watts: 150, hours: 0 }
+        ];
+
+        const STORAGE_KEY = 'tou_appliances_v3';
+
+        // Detect default season based on current device date (May 1 - Oct 31 = Summer, Nov 1 - Apr 30 = Winter)
+        function detectSeasonFromDate(dateObj) {
+            const month = dateObj.getMonth(); // 0 = Jan, 4 = May, 9 = Oct, 10 = Nov
+            return (month >= 4 && month <= 9) ? 'summer' : 'winter';
+        }
+
+        let currentSeason = detectSeasonFromDate(new Date());
+        let appliances = [];
+
+        // Load appliances from localStorage or initialize defaults on fresh start
+        function loadAppliances() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved !== null) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        appliances = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not load saved appliances:', e);
+            }
+            appliances = JSON.parse(JSON.stringify(DEFAULT_APPLIANCES));
+            saveAppliances();
+        }
+
+        function saveAppliances() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appliances));
+            } catch (e) {
+                console.warn('Could not save appliances:', e);
+            }
+        }
+
+        // Smart Emoji Resolver based on appliance keywords
+        function getSmartEmoji(name) {
+            const lower = (name || '').toLowerCase();
+            if (lower.includes('coffee') || lower.includes('kettle') || lower.includes('espresso') || lower.includes('tea')) return '☕';
+            if (lower.includes('air fryer') || lower.includes('fryer') || lower.includes('oven') || lower.includes('stove') || lower.includes('microwave') || lower.includes('toast')) return '🍳';
+            if (lower.includes('washer') || lower.includes('laundry') || lower.includes('washing')) return '🧺';
+            if (lower.includes('dryer')) return '🌀';
+            if (lower.includes('heater') || lower.includes('furnace') || lower.includes('radiator')) return '🔥';
+            if (lower.includes('ac') || lower.includes('air condition') || lower.includes('cool')) return '❄️';
+            if (lower.includes('fan') || lower.includes('purifier') || lower.includes('humidifier')) return '🌬️';
+            if (lower.includes('tv') || lower.includes('television') || lower.includes('screen')) return '📺';
+            if (lower.includes('monitor')) return '🖥️';
+            if (lower.includes('pc') || lower.includes('computer') || lower.includes('desktop')) return '🖥️';
+            if (lower.includes('laptop') || lower.includes('macbook')) return '💻';
+            if (lower.includes('game') || lower.includes('ps5') || lower.includes('xbox') || lower.includes('nintendo') || lower.includes('console')) return '🎮';
+            if (lower.includes('fridge') || lower.includes('refrigerator') || lower.includes('freezer')) return '🧊';
+            if (lower.includes('dishwasher') || lower.includes('dish')) return '🍽️';
+            if (lower.includes('light') || lower.includes('lamp') || lower.includes('bulb')) return '💡';
+            if (lower.includes('vacuum') || lower.includes('roomba') || lower.includes('dyson')) return '🧹';
+            if (lower.includes('ev') || lower.includes('car') || lower.includes('tesla') || lower.includes('charger')) return '🔌';
+            if (lower.includes('hair') || lower.includes('blow')) return '💇';
+            if (lower.includes('iron') || lower.includes('steam')) return '👔';
+            if (lower.includes('speaker') || lower.includes('audio') || lower.includes('sound')) return '🔊';
+            if (lower.includes('router') || lower.includes('wifi') || lower.includes('modem')) return '📡';
+            if (lower.includes('phone') || lower.includes('ipad') || lower.includes('tablet')) return '📱';
+            return '⚡';
+        }
+
+        function previewSmartEmoji(val) {
+            document.getElementById('emojiPreviewBox').textContent = getSmartEmoji(val);
+        }
+
+        function setCustomWatts(w) {
+            document.getElementById('customWattsInput').value = w;
+        }
+
+        function toggleAddModal(show) {
+            const drawer = document.getElementById('addApplianceDrawer');
+            if (show) {
+                drawer.classList.remove('hidden');
+                document.getElementById('customNameInput').focus();
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function addCustomAppliance() {
+            const nameInput = document.getElementById('customNameInput');
+            const wattsInput = document.getElementById('customWattsInput');
+            const name = nameInput.value.trim();
+            const watts = parseInt(wattsInput.value, 10);
+
+            if (!name) {
+                nameInput.focus();
+                return;
+            }
+            const validWatts = (!isNaN(watts) && watts > 0) ? watts : 500;
+            const emoji = getSmartEmoji(name);
+
+            appliances.push({
+                id: 'app-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                name: name,
+                emoji: emoji,
+                watts: validWatts,
+                hours: 0
+            });
+
+            nameInput.value = '';
+            document.getElementById('emojiPreviewBox').textContent = '⚡';
+            toggleAddModal(false);
+            saveAppliances();
+            renderAppliances();
+        }
+
+        // Inline edit appliance name
+        function updateApplianceName(id, newName) {
+            const item = appliances.find(a => a.id === id);
+            if (!item) return;
+            const trimmed = newName.trim();
+            if (trimmed) {
+                item.name = trimmed;
+                item.emoji = getSmartEmoji(trimmed);
+                saveAppliances();
+            }
+            renderAppliances();
+        }
+
+        // Inline edit appliance watts
+        function updateApplianceWatts(id, newWattsVal) {
+            const item = appliances.find(a => a.id === id);
+            if (!item) return;
+            const parsed = parseInt(newWattsVal, 10);
+            if (!isNaN(parsed) && parsed > 0) {
+                item.watts = parsed;
+                saveAppliances();
+            }
+            renderAppliances();
+        }
+
+        // Adjust hours via slider or +/- 0.5h buttons
+        function setApplianceHours(id, newHoursVal) {
+            const item = appliances.find(a => a.id === id);
+            if (!item) return;
+            const clamped = Math.max(0, Math.min(12, Math.round(parseFloat(newHoursVal) * 2) / 2));
+            item.hours = clamped;
+            saveAppliances();
+            renderAppliances();
+        }
+
+        function stepApplianceHours(id, delta) {
+            const item = appliances.find(a => a.id === id);
+            if (!item) return;
+            setApplianceHours(id, item.hours + delta);
+        }
+
+        function duplicateAppliance(id) {
+            const idx = appliances.findIndex(a => a.id === id);
+            if (idx !== -1) {
+                const orig = appliances[idx];
+                const clone = {
+                    ...orig,
+                    id: 'app-' + Date.now() + '-' + Math.floor(Math.random() * 1000)
+                };
+                appliances.splice(idx + 1, 0, clone);
+                saveAppliances();
+                renderAppliances();
+            }
+        }
+
+        function deleteAppliance(id) {
+            appliances = appliances.filter(a => a.id !== id);
+            saveAppliances();
+            renderAppliances();
+        }
+
+        // Clear All: resets all appliances' hours to 0 without deleting custom or edited appliances
+        function clearAllHours() {
+            appliances.forEach(app => {
+                app.hours = 0;
+            });
+            saveAppliances();
+            renderAppliances();
+        }
+
+        // Update Golden Gate hero card styling based on current theme
         function updateHeroCardStyling() {
             const heroCard = document.getElementById('heroCard');
             const isDark = document.documentElement.classList.contains('dark');
             if (isDark) {
-                heroCard.className = "relative overflow-hidden rounded-3xl p-6 transition-all duration-300 glass-hero-dark";
+                heroCard.className = "relative overflow-hidden rounded-[26px] p-5 sm:p-6 transition-all duration-300 glass-hero-dark";
             } else {
-                heroCard.className = "relative overflow-hidden rounded-3xl p-6 transition-all duration-300 glass-hero-light";
+                heroCard.className = "relative overflow-hidden rounded-[26px] p-5 sm:p-6 transition-all duration-300 glass-hero-light";
             }
         }
 
-        // Theme Toggle with Card Class Switching
         function toggleTheme() {
             const html = document.documentElement;
             if (html.classList.contains('dark')) {
                 html.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
+                localStorage.setItem('tou_theme', 'light');
             } else {
                 html.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
+                localStorage.setItem('tou_theme', 'dark');
             }
             updateHeroCardStyling();
             updateTracker();
         }
 
-        // Season Toggle
+        function updateSeasonSwitchUI() {
+            const thumb = document.getElementById('seasonThumb');
+            const labelSummer = document.getElementById('labelSummer');
+            const labelWinter = document.getElementById('labelWinter');
+            const seasonSwitch = document.getElementById('seasonSwitch');
+
+            if (currentSeason === 'summer') {
+                thumb.style.transform = 'translateX(0%)';
+                labelSummer.className = "season-switch-label text-slate-900 dark:text-white";
+                labelWinter.className = "season-switch-label text-slate-500 dark:text-slate-400";
+                seasonSwitch.setAttribute('aria-checked', 'false');
+            } else {
+                thumb.style.transform = 'translateX(100%)';
+                labelSummer.className = "season-switch-label text-slate-500 dark:text-slate-400";
+                labelWinter.className = "season-switch-label text-slate-900 dark:text-white";
+                seasonSwitch.setAttribute('aria-checked', 'true');
+            }
+        }
+
         function toggleSeason() {
             currentSeason = currentSeason === 'summer' ? 'winter' : 'summer';
-            const icon = document.getElementById('seasonIcon');
-            const text = document.getElementById('seasonText');
-            const seasonInfo = document.getElementById('seasonInfoText');
-            
-            if (currentSeason === 'summer') {
-                icon.textContent = '☀️';
-                text.textContent = 'Summer';
-                seasonInfo.textContent = 'Summer Rates active (May 1 – Oct 31)';
-            } else {
-                icon.textContent = '❄️';
-                text.textContent = 'Winter';
-                seasonInfo.textContent = 'Winter Rates active (Nov 1 – Apr 30)';
-            }
+            updateSeasonSwitchUI();
             updateTracker();
         }
 
-        // Appliance selection
-        function selectAppliance(watts, name, btnElement) {
-            selectedWatts = watts;
-            selectedAppName = name;
-
-            // Update button styles
-            document.querySelectorAll('.appliance-btn').forEach(btn => {
-                btn.className = "appliance-btn p-3 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-emerald-500/50 bg-slate-50 dark:bg-white/5 text-left transition group";
-            });
-            btnElement.className = "appliance-btn p-3 rounded-2xl border border-emerald-500 bg-emerald-500/10 text-left transition group";
-
-            updateCalculator();
+        // Dynamic Seasonal Status Line inside First Panel
+        function getSeasonalStatusLine(dateObj) {
+            const year = dateObj.getFullYear();
+            const month = dateObj.getMonth(); // 0-11
+            if (currentSeason === 'winter') {
+                // If May-Dec (month >= 4), April 30 is next year; if Jan-Apr (0-3), April 30 is this year
+                const targetYear = month >= 4 ? year + 1 : year;
+                return `Winter rates active (until April 30, ${targetYear})`;
+            } else {
+                // If Nov-Dec (month >= 10), next Oct 31 is next year; otherwise this year
+                const targetYear = month >= 10 ? year + 1 : year;
+                return `Summer rates active (until October 31, ${targetYear})`;
+            }
         }
 
-        function onDurationChange(val) {
-            selectedHours = parseInt(val);
-            document.getElementById('sliderValueText').textContent = `${selectedHours} hour${selectedHours > 1 ? 's' : ''}`;
-            document.getElementById('hoursBadge').textContent = `${selectedHours}h`;
-            document.getElementById('hoursLabelSub').textContent = `${selectedHours} hour${selectedHours > 1 ? 's' : ''}`;
-            updateCalculator();
-        }
-
-        // Ontario Holiday check (simplified placeholder)
+        // Ontario Statutory Holiday Check
         function isOntarioHoliday(date) {
             const m = date.getMonth();
             const d = date.getDate();
@@ -282,46 +556,52 @@
             return fixedHolidays.includes(dateStr);
         }
 
-        // Rate tier determination
+        // Determine Active TOU Tier
         function getRateTier(dateObj) {
             const dayOfWeek = dateObj.getDay();
             const hour = dateObj.getHours();
 
             if (dayOfWeek === 0 || dayOfWeek === 6 || isOntarioHoliday(dateObj)) {
-                return { tier: 'off-peak', name: 'Off-Peak', rate: 9.8, desc: 'Weekends & holidays are all-day Off-Peak.' };
+                return { tier: 'off-peak', name: 'OFF-PEAK', label: 'Off-Peak', rate: RATES.offPeak, desc: 'Weekends & statutory holidays are all-day Off-Peak.' };
             }
 
             if (currentSeason === 'summer') {
                 if (hour >= 19 || hour < 7) {
-                    return { tier: 'off-peak', name: 'Off-Peak', rate: 9.8, desc: 'Evening off-peak hours (7 PM to 7 AM).' };
+                    return { tier: 'off-peak', name: 'OFF-PEAK', label: 'Off-Peak', rate: RATES.offPeak, desc: 'Evening & overnight low-demand hours (7:00 PM – 7:00 AM).' };
                 } else if ((hour >= 7 && hour < 11) || (hour >= 17 && hour < 19)) {
-                    return { tier: 'mid-peak', name: 'Mid-Peak', rate: 15.7, desc: 'Summer mid-peak hours (7am-11am & 5pm-7pm).' };
+                    return { tier: 'mid-peak', name: 'MID-PEAK', label: 'Mid-Peak', rate: RATES.midPeak, desc: 'Summer moderate demand hours (7–11 AM & 5–7 PM).' };
                 } else {
-                    return { tier: 'on-peak', name: 'On-Peak', rate: 20.3, desc: 'Summer on-peak hours (11am-5pm).' };
+                    return { tier: 'on-peak', name: 'ON-PEAK', label: 'On-Peak', rate: RATES.onPeak, desc: 'Summer highest demand window (11:00 AM – 5:00 PM).' };
                 }
             } else {
                 if (hour >= 19 || hour < 7) {
-                    return { tier: 'off-peak', name: 'Off-Peak', rate: 9.8, desc: 'Evening off-peak hours (7 PM to 7 AM).' };
+                    return { tier: 'off-peak', name: 'OFF-PEAK', label: 'Off-Peak', rate: RATES.offPeak, desc: 'Evening & overnight low-demand hours (7:00 PM – 7:00 AM).' };
                 } else if (hour >= 11 && hour < 17) {
-                    return { tier: 'mid-peak', name: 'Mid-Peak', rate: 15.7, desc: 'Winter mid-peak hours (11am-5pm).' };
+                    return { tier: 'mid-peak', name: 'MID-PEAK', label: 'Mid-Peak', rate: RATES.midPeak, desc: 'Winter moderate demand hours (11:00 AM – 5:00 PM).' };
                 } else {
-                    return { tier: 'on-peak', name: 'On-Peak', rate: 20.3, desc: 'Winter on-peak hours (7am-11am & 5pm-7pm).' };
+                    return { tier: 'on-peak', name: 'ON-PEAK', label: 'On-Peak', rate: RATES.onPeak, desc: 'Winter highest demand hours (7–11 AM & 5–7 PM).' };
                 }
             }
         }
 
-        // Countdown to next change
         function getNextTransition(dateObj) {
-            const currentHour = dateObj.getHours();
-            const currentMinute = dateObj.getMinutes();
-            const currentSecond = dateObj.getSeconds();
             const dayOfWeek = dateObj.getDay();
             const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6 || isOntarioHoliday(dateObj));
 
             if (isWeekend) {
-                return { text: 'Off-Peak All Day (Next: Mon 7:00 AM)', secondsLeft: (24 - currentHour) * 3600 - currentMinute * 60 - currentSecond + (7 * 3600) };
+                const daysUntilMonday = dayOfWeek === 6 ? 2 : (dayOfWeek === 0 ? 1 : 1);
+                const nextMon = new Date(dateObj);
+                nextMon.setDate(nextMon.getDate() + daysUntilMonday);
+                nextMon.setHours(7, 0, 0, 0);
+                const diffSec = Math.max(0, Math.floor((nextMon - dateObj) / 1000));
+                const nextTier = getRateTier(nextMon);
+                return {
+                    text: `→ ${nextTier.label} (${nextTier.rate.toFixed(1)}¢)`,
+                    secondsLeft: diffSec
+                };
             }
 
+            const currentHour = dateObj.getHours();
             const transitions = [7, 11, 17, 19];
             let nextHour = transitions.find(h => h > currentHour);
             let targetDate = new Date(dateObj);
@@ -333,12 +613,12 @@
                 targetDate.setHours(nextHour, 0, 0, 0);
             }
 
-            const diffSec = Math.floor((targetDate - dateObj) / 1000);
+            const diffSec = Math.max(0, Math.floor((targetDate - dateObj) / 1000));
             const nextTier = getRateTier(targetDate);
 
             return {
-                text: `${nextTier.name} at ${targetDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`,
-                secondsLeft: diffSec > 0 ? diffSec : 0
+                text: `→ ${nextTier.label} (${nextTier.rate.toFixed(1)}¢)`,
+                secondsLeft: diffSec
             };
         }
 
@@ -349,45 +629,197 @@
             return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         }
 
-        function updateCalculator() {
-            const now = new Date();
-            const tier = getRateTier(now);
-            const totalKw = selectedWatts / 1000;
-            const cost = totalKw * tier.rate * selectedHours; // in cents
-
-            document.getElementById('calcAppTitle').textContent = `${selectedAppName} (${selectedWatts >= 1000 ? (selectedWatts/1000) + ' kW' : selectedWatts + 'W'})`;
-            document.getElementById('calcRateText').textContent = `${tier.rate.toFixed(1)}¢`;
-            
-            if (cost >= 100) {
-                document.getElementById('calcCostResult').textContent = `$${(cost / 100).toFixed(2)}`;
-            } else {
-                document.getElementById('calcCostResult').textContent = `${cost.toFixed(2)}¢`;
-            }
+        function formatDollarCost(cents) {
+            return `$${(cents / 100).toFixed(2)}`;
         }
 
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+
+        // Render Editable Appliance Cards & Update Total Cost
+        function renderAppliances() {
+            // Avoid re-rendering DOM while the user is actively typing inside an inline appliance input
+            const activeEl = document.activeElement;
+            if (activeEl && activeEl.dataset && activeEl.dataset.inlineEdit === 'true') {
+                updateTotalSummaryOnly();
+                return;
+            }
+
+            const now = new Date();
+            const tier = getRateTier(now);
+            const listEl = document.getElementById('applianceList');
+            const isDark = document.documentElement.classList.contains('dark');
+            
+            let totalKwh = 0;
+            let totalCents = 0;
+            let activeCount = 0;
+
+            if (appliances.length === 0) {
+                listEl.innerHTML = `
+                    <div class="col-span-full text-center py-8 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-white/15 text-xs text-slate-500 dark:text-slate-400">
+                        No appliances listed. Tap <strong>+ Add Appliance</strong> above to add one.
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = appliances.map(app => {
+                    const kwh = (app.watts / 1000) * app.hours;
+                    const costCents = kwh * tier.rate;
+                    totalKwh += kwh;
+                    totalCents += costCents;
+                    if (app.hours > 0) activeCount++;
+
+                    const isSelected = app.hours > 0;
+                    const cardBorder = isSelected 
+                        ? 'border-[#00843D]/50 dark:border-emerald-500/45 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06]' 
+                        : 'border-slate-200/90 dark:border-white/10 bg-slate-50/80 dark:bg-[#2C2C2E]/60';
+
+                    const pct = (app.hours / 12) * 100;
+                    const trackBg = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(148,163,184,0.35)';
+                    const sliderBg = `linear-gradient(to right, #00843D 0%, #00843D ${pct}%, ${trackBg} ${pct}%, ${trackBg} 100%)`;
+
+                    return `
+                        <div class="p-3.5 rounded-2xl border ${cardBorder} flex flex-col justify-between gap-3 transition-all">
+                            <!-- Top Row: Emoji, Inline Editable Name & Watts, Cost, Duplicate & Delete -->
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                    <span class="text-2xl shrink-0 select-none">${app.emoji}</span>
+                                    <div class="min-w-0 flex-1 space-y-0.5">
+                                        <input
+                                            type="text"
+                                            data-inline-edit="true"
+                                            value="${escapeHtml(app.name)}"
+                                            aria-label="Edit appliance name"
+                                            onchange="updateApplianceName('${app.id}', this.value)"
+                                            onkeydown="if(event.key==='Enter') this.blur()"
+                                            class="w-full bg-transparent hover:bg-slate-200/60 dark:hover:bg-white/10 focus:bg-white dark:focus:bg-[#1C1C1E] px-1.5 py-0.5 -ml-1.5 rounded-md text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#00843D] truncate transition"
+                                        />
+                                        <div class="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+                                            <input
+                                                type="number"
+                                                min="1"
+                                                max="25000"
+                                                data-inline-edit="true"
+                                                value="${app.watts}"
+                                                aria-label="Edit appliance wattage"
+                                                onchange="updateApplianceWatts('${app.id}', this.value)"
+                                                onkeydown="if(event.key==='Enter') this.blur()"
+                                                class="w-16 bg-transparent hover:bg-slate-200/60 dark:hover:bg-white/10 focus:bg-white dark:focus:bg-[#1C1C1E] px-1.5 py-0.5 -ml-1.5 rounded-md text-[11px] font-medium text-slate-600 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-[#00843D] tabular-nums transition"
+                                            />
+                                            <span>W</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <span class="text-xs font-bold ${isSelected ? 'text-[#00843D] dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'} tabular-nums mr-1">
+                                        ${formatDollarCost(costCents)}
+                                    </span>
+                                    <!-- Duplicate Button -->
+                                    <button type="button" onclick="duplicateAppliance('${app.id}')" title="Duplicate appliance" aria-label="Duplicate ${escapeHtml(app.name)}" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    </button>
+                                    <!-- Delete Button -->
+                                    <button type="button" onclick="deleteAppliance('${app.id}')" title="Delete appliance" aria-label="Delete ${escapeHtml(app.name)}" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Row: - Button, 0.5h Step Slider, + Button & Hours Readout -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between items-center text-[11px]">
+                                    <span class="text-slate-500 dark:text-slate-400">Usage duration</span>
+                                    <span class="font-semibold ${isSelected ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'} tabular-nums">${app.hours % 1 === 0 ? app.hours.toFixed(0) : app.hours.toFixed(1)} hrs</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onclick="stepApplianceHours('${app.id}', -0.5)"
+                                        aria-label="Decrease hours by 0.5"
+                                        class="w-9 h-9 rounded-xl bg-white dark:bg-[#1C1C1E] hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center justify-center text-sm font-bold text-slate-700 dark:text-slate-200 shrink-0 active:scale-95 transition"
+                                    >−</button>
+                                    <input
+                                        type="range"
+                                        min="0"
+                                        max="12"
+                                        step="0.5"
+                                        value="${app.hours}"
+                                        style="background: ${sliderBg};"
+                                        aria-label="Usage hours for ${escapeHtml(app.name)}"
+                                        oninput="setApplianceHours('${app.id}', this.value)"
+                                        class="tou-slider w-full"
+                                    />
+                                    <button
+                                        type="button"
+                                        onclick="stepApplianceHours('${app.id}', 0.5)"
+                                        aria-label="Increase hours by 0.5"
+                                        class="w-9 h-9 rounded-xl bg-white dark:bg-[#1C1C1E] hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center justify-center text-sm font-bold text-slate-700 dark:text-slate-200 shrink-0 active:scale-95 transition"
+                                    >+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            updateTotalSummaryDisplay(totalKwh, totalCents, activeCount, tier.rate);
+        }
+
+        function updateTotalSummaryOnly() {
+            const tier = getRateTier(new Date());
+            let totalKwh = 0;
+            let totalCents = 0;
+            let activeCount = 0;
+            appliances.forEach(app => {
+                const kwh = (app.watts / 1000) * app.hours;
+                totalKwh += kwh;
+                totalCents += kwh * tier.rate;
+                if (app.hours > 0) activeCount++;
+            });
+            updateTotalSummaryDisplay(totalKwh, totalCents, activeCount, tier.rate);
+        }
+
+        function updateTotalSummaryDisplay(totalKwh, totalCents, activeCount, rate) {
+            document.getElementById('totalKwhText').textContent = `${totalKwh.toFixed(2)} kWh`;
+            document.getElementById('activeCountText').textContent = `${activeCount} active ${activeCount === 1 ? 'appliance' : 'appliances'}`;
+            document.getElementById('totalCostText').textContent = formatDollarCost(totalCents);
+            document.getElementById('estimatorRateBadge').textContent = `${rate.toFixed(1)}¢`;
+        }
+
+        // Main Real-Time Clock & Rate Sync
         function updateTracker() {
             const now = new Date();
             
-            // Concise Date & Time format without year: "Mon, Sep 21 · 7:46 PM"
-            const options = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' };
-            document.getElementById('liveDateTime').textContent = now.toLocaleDateString('en-US', options).replace(',', ' ·');
+            // Concise Date & Time without year: "Tue, Dec 15 · 9:37 PM"
+            const weekday = now.toLocaleDateString('en-US', { weekday: 'short' });
+            const monthDay = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            document.getElementById('liveDateTime').textContent = `${weekday}, ${monthDay} · ${timeStr}`;
 
             const tier = getRateTier(now);
             document.getElementById('currentRateVal').textContent = tier.rate.toFixed(1);
             document.getElementById('statusText').textContent = tier.name;
             document.getElementById('rateDescription').textContent = tier.desc;
+            document.getElementById('seasonalStatusLine').textContent = getSeasonalStatusLine(now);
 
             const badge = document.getElementById('statusBadge');
+            const statusDot = document.getElementById('statusDot');
             const nextRateLabel = document.getElementById('nextRateLabel');
 
             if (tier.tier === 'off-peak') {
-                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-400";
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-400";
+                statusDot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
                 nextRateLabel.className = "text-emerald-600 dark:text-emerald-400";
             } else if (tier.tier === 'mid-peak') {
-                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400";
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400";
+                statusDot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
                 nextRateLabel.className = "text-amber-600 dark:text-amber-400";
             } else {
-                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-rose-500/15 text-rose-700 dark:text-rose-400";
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/15 text-rose-700 dark:text-rose-400";
+                statusDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-pulse";
                 nextRateLabel.className = "text-rose-600 dark:text-rose-400";
             }
 
@@ -395,11 +827,13 @@
             document.getElementById('countdownTimer').textContent = formatCountdown(transition.secondsLeft);
             document.getElementById('nextRateLabel').textContent = transition.text;
 
-            updateCalculator();
+            renderAppliances();
         }
 
         window.onload = function() {
+            loadAppliances();
             updateHeroCardStyling();
+            updateSeasonSwitchUI();
             updateTracker();
             setInterval(updateTracker, 1000);
         };
