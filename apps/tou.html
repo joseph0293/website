@@ -19,11 +19,6 @@
         }
     </script>
     <style>
-        /* Remove double tap to zoom */
-        * {
-            touch-action: manipulation;
-        }
-        
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
         
         /* Apple Golden Gate Frosted Glass Styles */
@@ -245,41 +240,6 @@
                 </div>
             </div>
 
-            <!-- Inline Add Custom Appliance Drawer -->
-            <div id="addApplianceDrawer" class="hidden mb-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/15 space-y-3 transition-all">
-                <div class="flex justify-between items-center">
-                    <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Add Custom Appliance</span>
-                    <button type="button" onclick="toggleAddModal(false)" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-2.5">
-                    <div id="emojiPreviewBox" class="w-10 h-10 rounded-xl bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 flex items-center justify-center text-xl shrink-0">
-                        ⚡
-                    </div>
-                    <input type="text" id="customNameInput" oninput="previewSmartEmoji(this.value)" onkeydown="if(event.key==='Enter') addCustomAppliance()" placeholder="e.g., Air Fryer, Space Heater, PS5..." class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00843D]">
-                </div>
-
-                <div>
-                    <div class="flex flex-wrap justify-between items-center gap-1 mb-1.5">
-                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Power Draw (Watts)</span>
-                        <div class="flex gap-1">
-                            <button type="button" onclick="setCustomWatts(100)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">100W</button>
-                            <button type="button" onclick="setCustomWatts(500)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">500W</button>
-                            <button type="button" onclick="setCustomWatts(1500)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">1500W</button>
-                            <button type="button" onclick="setCustomWatts(3000)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 hover:border-[#00843D]">3000W</button>
-                        </div>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="number" id="customWattsInput" value="1000" min="1" max="20000" onkeydown="if(event.key==='Enter') addCustomAppliance()" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#1C1C1E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#00843D]">
-                        <button type="button" onclick="addCustomAppliance()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#00843D] hover:bg-[#006e32] text-white shrink-0 transition">
-                            Add
-                        </button>
-                    </div>
-                </div>
-            </div>
-
             <!-- Responsive Appliance Cards Grid: 1 col on mobile (<640px), 2 cols side-by-side on >=640px -->
             <div id="applianceList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Dynamically rendered appliance cards -->
@@ -287,6 +247,67 @@
         </section>
 
     </main>
+
+    <!-- Add Custom Appliance Modal (Matches Edit Appliance Modal Style) -->
+    <div id="addApplianceModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-opacity" onclick="if(event.target === this) toggleAddModal(false)">
+        <div class="w-full max-w-sm rounded-[24px] p-5 bg-white dark:bg-[#1C1C1E] border border-slate-200/90 dark:border-white/15 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Add Custom Appliance</h3>
+                <button type="button" onclick="toggleAddModal(false)" aria-label="Close add modal" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label for="customNameInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Appliance Name</label>
+                    <div class="flex items-center gap-2.5">
+                        <div id="emojiPreviewBox" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/10 flex items-center justify-center text-xl shrink-0">
+                            ⚡
+                        </div>
+                        <input
+                            type="text"
+                            id="customNameInput"
+                            oninput="previewSmartEmoji(this.value)"
+                            onkeydown="if(event.key==='Enter') addCustomAppliance()"
+                            placeholder="e.g., Air Fryer, Space Heater, PS5..."
+                            class="w-full px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00843D]"
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap justify-between items-center gap-1 mb-1.5">
+                        <label for="customWattsInput" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Power Draw (Watts)</label>
+                        <div class="flex gap-1">
+                            <button type="button" onclick="setCustomWatts(100)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/10 hover:border-[#00843D] transition">100W</button>
+                            <button type="button" onclick="setCustomWatts(500)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/10 hover:border-[#00843D] transition">500W</button>
+                            <button type="button" onclick="setCustomWatts(1500)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/10 hover:border-[#00843D] transition">1500W</button>
+                            <button type="button" onclick="setCustomWatts(3000)" class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/10 hover:border-[#00843D] transition">3000W</button>
+                        </div>
+                    </div>
+                    <input
+                        type="number"
+                        id="customWattsInput"
+                        value="1000"
+                        min="1"
+                        max="25000"
+                        onkeydown="if(event.key==='Enter') addCustomAppliance()"
+                        class="w-full px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 dark:bg-[#2C2C2E] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-[#00843D]"
+                    />
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1">
+                <button type="button" onclick="toggleAddModal(false)" class="px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-[#2C2C2E] dark:hover:bg-[#3A3A3C] text-slate-700 dark:text-slate-200 transition">
+                    Cancel
+                </button>
+                <button type="button" onclick="addCustomAppliance()" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#00843D] hover:bg-[#006e32] text-white shadow-sm transition">
+                    Add Appliance
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Edit Appliance Modal -->
     <div id="editApplianceModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-opacity" onclick="if(event.target === this) closeEditModal()">
@@ -436,12 +457,13 @@
         }
 
         function toggleAddModal(show) {
-            const drawer = document.getElementById('addApplianceDrawer');
+            const modal = document.getElementById('addApplianceModal');
             if (show) {
-                drawer.classList.remove('hidden');
-                document.getElementById('customNameInput').focus();
+                modal.classList.remove('hidden');
+                const nameInput = document.getElementById('customNameInput');
+                nameInput.focus();
             } else {
-                drawer.classList.add('hidden');
+                modal.classList.add('hidden');
             }
         }
 
@@ -892,8 +914,14 @@
         }
 
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && editingApplianceId) {
-                closeEditModal();
+            if (e.key === 'Escape') {
+                if (editingApplianceId) {
+                    closeEditModal();
+                }
+                const addModal = document.getElementById('addApplianceModal');
+                if (addModal && !addModal.classList.contains('hidden')) {
+                    toggleAddModal(false);
+                }
             }
         });
 
