@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -24,6 +25,10 @@
       --pill-bg: rgba(118, 118, 128, 0.14);
       --pill-active: #ffffff;
       --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      touch-action: manipulation;
     }
 
     html.dark {
@@ -97,7 +102,7 @@
       align-items: center;
     }
 
-    .top-actions > * + * {
+    .top-actions>*+* {
       margin-left: 8px;
     }
 
@@ -1275,7 +1280,7 @@
       align-items: center;
     }
 
-    .timer-controls > * + * {
+    .timer-controls>*+* {
       margin-left: 8px;
     }
 
@@ -1338,45 +1343,76 @@
       .container {
         padding: 12px 10px 26px;
       }
+
       .timer-dock {
         width: calc(100% - 14px);
         padding: 8px 10px;
       }
+
       .timer-display {
         font-size: 21px;
         min-width: 60px;
       }
+
       .add-30-btn {
         height: 40px;
         padding: 0 11px;
         font-size: 14px;
       }
+
       .timer-icon-btn {
         width: 40px;
         height: 40px;
       }
-      .timer-controls > * + * {
+
+      .timer-controls>*+* {
         margin-left: 6px;
       }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <!-- Top Bar -->
     <div class="top-bar">
       <div class="date-label" id="appTitle">5 Day Gym</div>
       <div class="top-actions">
-        <button class="icon-btn circle" id="openCalendarBtn" aria-label="Open Workout Calendar" title="History Calendar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <button class="icon-btn circle" id="openCalendarBtn" aria-label="Open Workout Calendar"
+          title="History Calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
         </button>
         <button class="icon-btn" id="jumpTodayBtn" style="display:none;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 14 4 9 9 4"></polyline>
+            <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+          </svg>
           Today
         </button>
         <button class="icon-btn circle" id="themeToggleBtn" aria-label="Toggle Theme">
-          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg id="themeIconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
       </div>
     </div>
@@ -1395,7 +1431,8 @@
       <div class="ring-wrapper">
         <svg class="ring-svg" viewBox="0 0 72 72">
           <circle class="ring-bg" cx="36" cy="36" r="29"></circle>
-          <circle class="ring-progress" id="ringProgress" cx="36" cy="36" r="29" stroke-dasharray="182.21" stroke-dashoffset="182.21"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="36" cy="36" r="29" stroke-dasharray="182.21"
+            stroke-dashoffset="182.21"></circle>
         </svg>
         <div class="ring-center">
           <div class="ring-count" id="ringCount">0/5</div>
@@ -1409,11 +1446,21 @@
     <!-- Dismissible Shoulder Care Note -->
     <div class="shoulder-banner" id="shoulderBanner" style="display:none;">
       <div class="shoulder-banner-text">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-        <span><strong>Right-Shoulder Care:</strong> Stay in a pain-free range; skip any press, fly, or rear-delt move if sore.</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span><strong>Right-Shoulder Care:</strong> Stay in a pain-free range; skip any press, fly, or rear-delt move if
+          sore.</span>
       </div>
       <button class="close-banner-btn" id="closeShoulderBtn" aria-label="Dismiss shoulder note" title="Dismiss">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
       </button>
     </div>
 
@@ -1429,57 +1476,83 @@
     <div class="equipment-drawer">
       <button class="drawer-toggle" id="eqDrawerBtn" aria-expanded="false">
         <span style="display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;">
-          <svg style="margin-right:8px;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"></path><path d="M6.5 17.5h11"></path><path d="M3 10v4"></path><path d="M21 10v4"></path><path d="M6.5 4v16"></path><path d="M17.5 4v16"></path></svg>
+          <svg style="margin-right:8px;" width="17" height="17" viewBox="0 0 24 24" fill="none"
+            stroke="var(--accent-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5h11"></path>
+            <path d="M6.5 17.5h11"></path>
+            <path d="M3 10v4"></path>
+            <path d="M21 10v4"></path>
+            <path d="M6.5 4v16"></path>
+            <path d="M17.5 4v16"></path>
+          </svg>
           HOIST Equipment Video Guide
         </span>
-        <svg id="eqChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        <svg id="eqChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
       </button>
       <div class="drawer-content" id="eqDrawerContent">
         <div class="eq-row">
-          <a class="eq-link" href="https://www.youtube.com/watch?v=FwHJVKmjbsc" target="_blank" rel="noopener noreferrer">
+          <a class="eq-link" href="https://www.youtube.com/watch?v=FwHJVKmjbsc" target="_blank"
+            rel="noopener noreferrer">
             <span>HOIST HD-1500 Multi Press</span>
             <span class="eq-link-badge">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
               Demo
             </span>
           </a>
           <div class="eq-meta">Align handles at mid-chest; keep wrists neutral and elbows slightly tucked.</div>
         </div>
         <div class="eq-row">
-          <a class="eq-link" href="https://www.youtube.com/watch?v=cadprgd4Jdk" target="_blank" rel="noopener noreferrer">
+          <a class="eq-link" href="https://www.youtube.com/watch?v=cadprgd4Jdk" target="_blank"
+            rel="noopener noreferrer">
             <span>HOIST HD-3200 Lat Pulldown / Row</span>
             <span class="eq-link-badge">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
               Video
             </span>
           </a>
           <div class="eq-meta">Lock thighs under pad for pulldowns; brace chest against pad for mid rows.</div>
         </div>
         <div class="eq-row">
-          <a class="eq-link" href="https://www.youtube.com/watch?v=_mtrUtUGIJ4" target="_blank" rel="noopener noreferrer">
+          <a class="eq-link" href="https://www.youtube.com/watch?v=_mtrUtUGIJ4" target="_blank"
+            rel="noopener noreferrer">
             <span>HOIST HD-3900 Pec Fly / Rear Delt</span>
             <span class="eq-link-badge">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
               Video
             </span>
           </a>
           <div class="eq-meta">Set arms back for rear-delt fly; sit tall with chest on pad and light weight.</div>
         </div>
         <div class="eq-row">
-          <a class="eq-link" href="https://www.youtube.com/watch?v=FwHJVKmjbsc" target="_blank" rel="noopener noreferrer">
+          <a class="eq-link" href="https://www.youtube.com/watch?v=FwHJVKmjbsc" target="_blank"
+            rel="noopener noreferrer">
             <span>HOIST HD-3400 Leg Ext / Curl</span>
             <span class="eq-link-badge">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
               Demo
             </span>
           </a>
           <div class="eq-meta">Align knees with the red pivot point; adjust ankle roller smoothly.</div>
         </div>
         <div class="eq-row">
-          <a class="eq-link" href="https://www.youtube.com/watch?v=Utd1AwuAT8s" target="_blank" rel="noopener noreferrer">
+          <a class="eq-link" href="https://www.youtube.com/watch?v=Utd1AwuAT8s" target="_blank"
+            rel="noopener noreferrer">
             <span>HOIST RS-1403 Leg Press</span>
             <span class="eq-link-badge">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
               Video
             </span>
           </a>
@@ -1497,7 +1570,11 @@
       <div class="cal-header">
         <div class="cal-title">Workout History</div>
         <button type="button" class="cal-close-btn" id="closeCalendarBtn" aria-label="Close calendar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
 
@@ -1551,10 +1628,16 @@
     <div class="timer-controls">
       <button class="add-30-btn" id="timerAdd30Btn" aria-label="Add 30 seconds">+30s</button>
       <button class="timer-icon-btn btn-start" id="timerToggleBtn" aria-label="Start Timer">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
       </button>
       <button class="timer-icon-btn btn-reset-timer" id="timerResetBtn" aria-label="Reset Timer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
       </button>
     </div>
   </div>
@@ -1797,7 +1880,7 @@
       try {
         var raw = localStorage.getItem(WEIGHTS_KEY);
         if (raw) return JSON.parse(raw) || {};
-      } catch (e) {}
+      } catch (e) { }
       return {};
     }
 
@@ -1806,7 +1889,7 @@
     function saveWeights() {
       try {
         localStorage.setItem(WEIGHTS_KEY, JSON.stringify(savedWeights));
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function cloneWeightsSnapshot() {
@@ -1827,7 +1910,7 @@
           var parsed = JSON.parse(raw);
           if (parsed && parsed.entries) history = parsed.entries;
         }
-      } catch (e) {}
+      } catch (e) { }
 
       // One-time non-destructive migration from legacy gym_dashboard_state_v2
       try {
@@ -1863,7 +1946,7 @@
             }
           }
         }
-      } catch (e) {}
+      } catch (e) { }
 
       return history;
     }
@@ -1876,7 +1959,7 @@
           version: 1,
           entries: historyEntries
         }));
-      } catch (e) {}
+      } catch (e) { }
     }
 
     var nowDevice = new Date();
@@ -1893,7 +1976,7 @@
     var shoulderBannerDismissed = false;
     try {
       shoulderBannerDismissed = localStorage.getItem(SHOULDER_DISMISSED_KEY) === "1";
-    } catch (e) {}
+    } catch (e) { }
 
     function getDateKeyForTab(dayIndex) {
       var weekStart = getCurrentWeekStartDate();
@@ -1966,11 +2049,11 @@
         sun.style.display = "block";
         moon.style.display = "none";
       }
-      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) { }
     }
 
     var savedTheme = "dark";
-    try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (e) {}
+    try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (e) { }
     applyTheme(savedTheme);
 
     document.getElementById("themeToggleBtn").addEventListener("click", function () {
@@ -1981,7 +2064,7 @@
     document.getElementById("closeShoulderBtn").addEventListener("click", function () {
       shoulderBannerDismissed = true;
       document.getElementById("shoulderBanner").style.display = "none";
-      try { localStorage.setItem(SHOULDER_DISMISSED_KEY, "1"); } catch (e) {}
+      try { localStorage.setItem(SHOULDER_DISMISSED_KEY, "1"); } catch (e) { }
     });
 
     function renderDateHeader() {
@@ -2104,11 +2187,11 @@
           var tip = rec.tips[t];
           tipsHtml +=
             '<div class="rest-tip-item">' +
-              '<div class="rest-tip-icon">' + getIconSvg(tip.icon, 18) + '</div>' +
-              '<div>' +
-                '<div class="rest-tip-title">' + tip.title + '</div>' +
-                '<div class="rest-tip-desc">' + tip.desc + '</div>' +
-              '</div>' +
+            '<div class="rest-tip-icon">' + getIconSvg(tip.icon, 18) + '</div>' +
+            '<div>' +
+            '<div class="rest-tip-title">' + tip.title + '</div>' +
+            '<div class="rest-tip-desc">' + tip.desc + '</div>' +
+            '</div>' +
             '</div>';
         }
         var restDiv = document.createElement("div");
@@ -2147,30 +2230,30 @@
             }
             weightRowHtml =
               '<div class="weight-row">' +
-                '<span class="weight-label">' + getIconSvg("dumbbell", 14) + 'Weight</span>' +
-                '<div class="weight-controls">' +
-                  '<button type="button" class="wt-step-btn wt-minus" aria-label="Decrease weight">&minus;</button>' +
-                  '<select class="wt-select" aria-label="Select weight">' + optsHtml + '</select>' +
-                  '<button type="button" class="wt-step-btn wt-plus" aria-label="Increase weight">+</button>' +
-                '</div>' +
+              '<span class="weight-label">' + getIconSvg("dumbbell", 14) + 'Weight</span>' +
+              '<div class="weight-controls">' +
+              '<button type="button" class="wt-step-btn wt-minus" aria-label="Decrease weight">&minus;</button>' +
+              '<select class="wt-select" aria-label="Select weight">' + optsHtml + '</select>' +
+              '<button type="button" class="wt-step-btn wt-plus" aria-label="Increase weight">+</button>' +
+              '</div>' +
               '</div>';
           }
 
           card.innerHTML =
             '<div class="check-circle" aria-hidden="true">' + getIconSvg("check", 15) + '</div>' +
             '<div class="ex-content">' +
-              '<div class="ex-top-row">' +
-                '<div class="ex-title-wrap">' +
-                  '<span class="ex-title-icon">' + getIconSvg(ex.icon, 16) + '</span>' +
-                  '<span class="ex-title">' + ex.name + '</span>' +
-                '</div>' +
-                '<span class="ex-duration-pill">' + getIconSvg("clock", 12) + ex.duration + '</span>' +
-              '</div>' +
-              '<div class="ex-machine-line">' + getIconSvg("machine", 15) + '<span>' + ex.machine + '</span></div>' +
-              '<div class="ex-metrics">' + metricsHtml + '</div>' +
-              weightRowHtml +
-              '<div class="ex-tip">' + ex.tip + '</div>' +
-              (ex.videoUrl ? '<a class="ex-video-link" href="' + ex.videoUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>' + (ex.videoLabel || "Form Video") + '</a>' : '') +
+            '<div class="ex-top-row">' +
+            '<div class="ex-title-wrap">' +
+            '<span class="ex-title-icon">' + getIconSvg(ex.icon, 16) + '</span>' +
+            '<span class="ex-title">' + ex.name + '</span>' +
+            '</div>' +
+            '<span class="ex-duration-pill">' + getIconSvg("clock", 12) + ex.duration + '</span>' +
+            '</div>' +
+            '<div class="ex-machine-line">' + getIconSvg("machine", 15) + '<span>' + ex.machine + '</span></div>' +
+            '<div class="ex-metrics">' + metricsHtml + '</div>' +
+            weightRowHtml +
+            '<div class="ex-tip">' + ex.tip + '</div>' +
+            (ex.videoUrl ? '<a class="ex-video-link" href="' + ex.videoUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>' + (ex.videoLabel || "Form Video") + '</a>' : '') +
             '</div>';
 
           if (ex.weightKey) {
@@ -2355,8 +2438,8 @@
           var wtText = (ex.weightKey && weightsSnap[ex.weightKey]) ? weightsSnap[ex.weightKey] : "";
           rowsHtml +=
             '<div class="cal-ex-item">' +
-              '<div class="cal-ex-left"><span class="cal-ex-dot ' + (isDone ? "done" : "") + '"></span><span>' + ex.name + '</span></div>' +
-              '<span class="cal-ex-wt">' + wtText + '</span>' +
+            '<div class="cal-ex-left"><span class="cal-ex-dot ' + (isDone ? "done" : "") + '"></span><span>' + ex.name + '</span></div>' +
+            '<span class="cal-ex-wt">' + wtText + '</span>' +
             '</div>';
         }
       } else if (planDay.restRecommendation && planDay.restRecommendation.tips) {
@@ -2364,15 +2447,15 @@
           var rtip = planDay.restRecommendation.tips[rt];
           rowsHtml +=
             '<div class="cal-ex-item">' +
-              '<div class="cal-ex-left"><span class="cal-ex-dot" style="background:var(--accent-cyan);"></span><span>' + rtip.title + '</span></div>' +
+            '<div class="cal-ex-left"><span class="cal-ex-dot" style="background:var(--accent-cyan);"></span><span>' + rtip.title + '</span></div>' +
             '</div>';
         }
       }
 
       document.getElementById("calDetailCard").innerHTML =
         '<div class="cal-detail-top">' +
-          '<span class="cal-detail-date">' + planDay.name + ', ' + monthNames[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + ', ' + d.getFullYear() + '</span>' +
-          '<span class="cal-detail-badge">' + badgeText + '</span>' +
+        '<span class="cal-detail-date">' + planDay.name + ', ' + monthNames[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + ', ' + d.getFullYear() + '</span>' +
+        '<span class="cal-detail-badge">' + badgeText + '</span>' +
         '</div>' +
         '<div class="cal-detail-focus">' + planDay.focus + '</div>' +
         rowsHtml;
@@ -2482,7 +2565,7 @@
         if (!AudioCtx) return;
         if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
         if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function playMessageTone() {
@@ -2505,7 +2588,7 @@
           osc.start(startT);
           osc.stop(startT + 0.38);
         }
-      } catch (e) {}
+      } catch (e) { }
       if (navigator.vibrate) navigator.vibrate([220, 90, 220]);
     }
 
@@ -2579,4 +2662,5 @@
     updateTimerUI();
   </script>
 </body>
+
 </html>
