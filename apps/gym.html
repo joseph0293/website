@@ -620,12 +620,33 @@
       line-height: 1.38;
     }
 
+    .ex-video-link {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: rgba(250, 17, 79, 0.12);
+      border: 1px solid rgba(250, 17, 79, 0.24);
+      color: var(--accent-pink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ex-video-link svg {
+      margin-right: 5px;
+    }
+
     /* Rest Day Card */
     .rest-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px 16px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
       text-align: center;
     }
@@ -1344,7 +1365,7 @@
   <div class="container">
     <!-- Top Bar -->
     <div class="top-bar">
-      <div class="date-label" id="currentDateText">Loading...</div>
+      <div class="date-label" id="appTitle">5 Day Gym</div>
       <div class="top-actions">
         <button class="icon-btn circle" id="openCalendarBtn" aria-label="Open Workout Calendar" title="History Calendar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -1363,7 +1384,10 @@
     <!-- Hero Activity Card -->
     <div class="hero-card">
       <div class="hero-info">
-        <div class="today-badge" id="dayBadge">TODAY</div>
+        <div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:4px;">
+          <span class="date-label" id="heroDateText" style="font-size:12px;margin-right:8px;"></span>
+          <span class="today-badge" id="dayBadge" style="margin-bottom:0;">TODAY</span>
+        </div>
         <h1 class="day-title" id="heroDayName">Sunday</h1>
         <div class="day-focus" id="heroFocus">Push — Chest, Shoulders, Triceps</div>
         <div class="hero-stats" id="heroStats"></div>
@@ -1491,10 +1515,6 @@
         <div class="cal-stat-box">
           <div class="cal-stat-num" id="statFullDays">0</div>
           <div class="cal-stat-lbl">100% Days</div>
-        </div>
-        <div class="cal-stat-box">
-          <div class="cal-stat-num" id="statSixSixDays">0</div>
-          <div class="cal-stat-lbl">6/6 Days</div>
         </div>
         <div class="cal-stat-box">
           <div class="cal-stat-num" id="statTotalDone">0</div>
@@ -1629,6 +1649,94 @@
         }
       }
     ];
+
+    var FRIDAY_MAT_ROTATION = [
+      {
+        name: "Dead Bug",
+        duration: "4 min",
+        machine: "Mat / bodyweight",
+        sets: "2",
+        reps: "8–12 / side",
+        rest: "45–60s",
+        tip: "Week 1: Press lower back gently into the floor, slowly extend opposite arm and leg, and return with control.",
+        videoUrl: "https://www.youtube.com/shorts/g_BYB0R-4Ws",
+        videoLabel: "Dead Bug Short"
+      },
+      {
+        name: "Bird Dog",
+        duration: "4 min",
+        machine: "Mat / bodyweight",
+        sets: "2",
+        reps: "8–12 / side",
+        rest: "45–60s",
+        tip: "Week 2: From all fours, reach opposite arm and leg out straight without arching your lower back or rotating hips.",
+        videoUrl: "https://www.youtube.com/shorts/wiFNA3sqjCA",
+        videoLabel: "Bird Dog Short"
+      },
+      {
+        name: "Standard Crunch",
+        duration: "4 min",
+        machine: "Mat / bodyweight",
+        sets: "2",
+        reps: "12–15",
+        rest: "45–60s",
+        tip: "Week 3: Keep chin slightly tucked, hands light behind ears, and curl shoulder blades off the mat using your abs.",
+        videoUrl: "https://www.youtube.com/shorts/Xyd_fa5zoEU",
+        videoLabel: "Standard Crunch Short"
+      },
+      {
+        name: "Heel Touch",
+        duration: "4 min",
+        machine: "Mat / bodyweight",
+        sets: "2",
+        reps: "12–16 / side",
+        rest: "45–60s",
+        tip: "Week 4: With knees bent and shoulders slightly lifted, reach side-to-side to tap each heel and squeeze obliques.",
+        videoUrl: "https://www.youtube.com/shorts/9bR-elyolBQ",
+        videoLabel: "Heel Touch Short"
+      },
+      {
+        name: "Reverse Crunch",
+        duration: "4 min",
+        machine: "Mat / bodyweight",
+        sets: "2",
+        reps: "10–15",
+        rest: "45–60s",
+        tip: "5th Friday: Press lower back into the mat and curl hips up slowly using your abs—don't swing legs.",
+        videoUrl: "https://www.youtube.com/shorts/hyv14e2QDq0",
+        videoLabel: "Reverse Crunch Short"
+      }
+    ];
+
+    function getFridayMatRotationForDate(dateKey) {
+      var d = parseDateKey(dateKey);
+      var weekOfMonth = Math.ceil(d.getDate() / 7);
+      var idx = Math.min(weekOfMonth - 1, FRIDAY_MAT_ROTATION.length - 1);
+      if (idx < 0) idx = 0;
+      return FRIDAY_MAT_ROTATION[idx];
+    }
+
+    function getResolvedExercise(ex, dateKey) {
+      if (ex.id === "fri-5") {
+        var rot = getFridayMatRotationForDate(dateKey);
+        return {
+          id: ex.id,
+          icon: ex.icon,
+          name: rot.name,
+          duration: rot.duration,
+          machine: rot.machine,
+          weightKey: ex.weightKey,
+          weightType: ex.weightType,
+          sets: rot.sets,
+          reps: rot.reps,
+          rest: rot.rest,
+          tip: rot.tip,
+          videoUrl: rot.videoUrl,
+          videoLabel: rot.videoLabel
+        };
+      }
+      return ex;
+    }
 
     function getWeightOptions(type) {
       var list = [];
@@ -1877,10 +1985,7 @@
     });
 
     function renderDateHeader() {
-      var now = new Date();
-      var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      document.getElementById("currentDateText").textContent = days[now.getDay()] + ", " + months[now.getMonth()] + " " + now.getDate();
+      // Static app title "5 Day Gym" is displayed in the top bar
     }
 
     function renderTabs() {
@@ -1966,6 +2071,9 @@
         badge.style.display = "none";
       }
 
+      var selDateObj = parseDateKey(selectedDateKey);
+      var shortMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      document.getElementById("heroDateText").textContent = shortMonths[selDateObj.getMonth()] + " " + selDateObj.getDate() + ", " + selDateObj.getFullYear();
       document.getElementById("heroDayName").textContent = day.name;
       document.getElementById("heroFocus").textContent = day.focus;
 
@@ -2015,7 +2123,8 @@
       }
 
       for (var i = 0; i < day.exercises.length; i++) {
-        (function (ex) {
+        (function (rawEx) {
+          var ex = getResolvedExercise(rawEx, selectedDateKey);
           var isDone = !!comp[ex.id];
           var card = document.createElement("div");
           card.className = "exercise-card" + (isDone ? " completed" : "");
@@ -2061,6 +2170,7 @@
               '<div class="ex-metrics">' + metricsHtml + '</div>' +
               weightRowHtml +
               '<div class="ex-tip">' + ex.tip + '</div>' +
+              (ex.videoUrl ? '<a class="ex-video-link" href="' + ex.videoUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>' + (ex.videoLabel || "Form Video") + '</a>' : '') +
             '</div>';
 
           if (ex.weightKey) {
@@ -2149,7 +2259,6 @@
 
       var activeDays = 0;
       var fullDays = 0;
-      var sixSixDays = 0;
       var totalDone = 0;
 
       var grid = document.getElementById("calGrid");
@@ -2182,7 +2291,6 @@
           activeDays++;
           totalDone += doneCount;
           if (totalCount > 0 && doneCount === totalCount) fullDays++;
-          if (doneCount === 6 && totalCount === 6) sixSixDays++;
         }
 
         var cell = document.createElement("div");
@@ -2217,7 +2325,6 @@
 
       document.getElementById("statActiveDays").textContent = String(activeDays);
       document.getElementById("statFullDays").textContent = String(fullDays);
-      document.getElementById("statSixSixDays").textContent = String(sixSixDays);
       document.getElementById("statTotalDone").textContent = String(totalDone);
 
       renderCalendarDetail(calSelectedKey);
@@ -2243,7 +2350,7 @@
 
       if (planDay.type === "workout") {
         for (var j = 0; j < planDay.exercises.length; j++) {
-          var ex = planDay.exercises[j];
+          var ex = getResolvedExercise(planDay.exercises[j], key);
           var isDone = !!comp[ex.id];
           var wtText = (ex.weightKey && weightsSnap[ex.weightKey]) ? weightsSnap[ex.weightKey] : "";
           rowsHtml +=
@@ -2252,8 +2359,14 @@
               '<span class="cal-ex-wt">' + wtText + '</span>' +
             '</div>';
         }
-      } else {
-        rowsHtml = '<div class="cal-ex-item"><span>Scheduled recovery day</span><span class="cal-ex-wt">Off</span></div>';
+      } else if (planDay.restRecommendation && planDay.restRecommendation.tips) {
+        for (var rt = 0; rt < planDay.restRecommendation.tips.length; rt++) {
+          var rtip = planDay.restRecommendation.tips[rt];
+          rowsHtml +=
+            '<div class="cal-ex-item">' +
+              '<div class="cal-ex-left"><span class="cal-ex-dot" style="background:var(--accent-cyan);"></span><span>' + rtip.title + '</span></div>' +
+            '</div>';
+        }
       }
 
       document.getElementById("calDetailCard").innerHTML =
@@ -2303,7 +2416,7 @@
         var wSnap = (entry && entry.weights) ? entry.weights : {};
         if (planDay.type !== "workout") continue;
         for (var j = 0; j < planDay.exercises.length; j++) {
-          var ex = planDay.exercises[j];
+          var ex = getResolvedExercise(planDay.exercises[j], k);
           var wt = (ex.weightKey && wSnap[ex.weightKey]) ? wSnap[ex.weightKey] : "";
           lines.push([
             k,
