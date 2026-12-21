@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fitness — Custom Gym Plan</title>
+  <!-- SheetJS Community Edition -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-secondary: #e5e5ea;
+      --text-primary: #000000;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #8e8e93;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent-green: #30d158;
+      --accent-green-dim: rgba(48, 209, 88, 0.14);
+      --accent-pink: #fa114f;
+      --accent-blue: #007aff;
+      --accent-orange: #ff9f0a;
+      --accent-cyan: #32ade6;
+      --ring-track: rgba(0, 0, 0, 0.08);
+      --shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+      --pill-bg: rgba(118, 118, 128, 0.14);
+      --pill-active: #ffffff;
+      --pill-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      touch-action: manipulation;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html.dark {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-secondary: #2c2c2e;
+      --text-primary: #ffffff;
+      --text-secondary: #aeaeb2;
+      --text-tertiary: #8e8e93;
+      --border: rgba(255, 255, 255, 0.11);
+      --accent-green: #a4ff00;
+      --accent-green-dim: rgba(164, 255, 0, 0.16);
+      --accent-pink: #fa114f;
+      --accent-blue: #0a84ff;
+      --accent-orange: #ff9f0a;
+      --accent-cyan: #5ac8fa;
+      --ring-track: rgba(255, 255, 255, 0.13);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+      --pill-bg: rgba(118, 118, 128, 0.26);
+      --pill-active: #3a3a3c;
+      --pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.4;
+      min-height: 100vh;
+      padding-bottom: 106px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .top-actions {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .top-actions>*+* {
+      margin-left: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn svg {
+      margin-right: 5px;
+    }
+
+    .icon-btn.circle {
+      width: 40px;
+      padding: 0;
+    }
+
+    .icon-btn.circle svg {
+      margin-right: 0;
+    }
+
+    /* Hero Header with Activity Ring */
+    .hero-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 15px 16px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .hero-info {
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+      padding-right: 12px;
+    }
+
+    .today-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-green-dim);
+      color: var(--accent-green);
+      margin-bottom: 5px;
+    }
+
+    .day-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin-bottom: 4px;
+    }
+
+    .day-focus {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .hero-stats {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .hero-stat-item {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-right: 12px;
+    }
+
+    .hero-stat-item svg {
+      margin-right: 4px;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      -webkit-transform: rotate(-90deg);
+      transform: rotate(-90deg);
+      width: 72px;
+      height: 72px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 8;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent-green);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease, stroke 0.25s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-count {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ring-count.rest-label {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Prominent Day Tabs */
+    .day-tabs {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      background: var(--pill-bg);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .day-tab {
+      position: relative;
+      -webkit-flex: 1;
+      flex: 1;
+      height: 42px;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin: 0 1px;
+    }
+
+    .day-tab.is-today {
+      border-color: var(--accent-green);
+      background: var(--accent-green-dim);
+      color: var(--accent-green);
+    }
+
+    .day-tab.active {
+      background: var(--pill-active);
+      color: var(--text-primary);
+      box-shadow: var(--pill-shadow);
+    }
+
+    .day-tab.is-today.active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #000000;
+    }
+
+    .day-tab.is-complete::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+
+    .day-tab.is-today.active.is-complete::after {
+      background: #000000;
+    }
+
+    .day-tab.is-rest {
+      opacity: 0.65;
+    }
+
+    .day-tab.is-rest.active,
+    .day-tab.is-rest.is-today {
+      opacity: 1;
+    }
+
+    /* Onboarding Card (First-Time Empty State) */
+    .onboarding-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .onboarding-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--accent-green-dim);
+      color: var(--accent-green);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .onboarding-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .onboarding-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent-green);
+      color: #000000;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-secondary);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .danger-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent-pink);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary-btn svg,
+    .secondary-btn svg {
+      margin-right: 8px;
+    }
+
+    /* Exercise Cards */
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .exercise-card:active {
+      opacity: 0.88;
+    }
+
+    .exercise-card.completed {
+      opacity: 0.62;
+      border-color: var(--accent-green);
+    }
+
+    .exercise-card.completed .ex-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .check-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--text-tertiary);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      margin-top: 2px;
+      margin-right: 12px;
+      color: transparent;
+      background: transparent;
+    }
+
+    .exercise-card.completed .check-circle {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #000000;
+    }
+
+    .ex-content {
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ex-top-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .ex-title-wrap {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      min-width: 0;
+      padding-right: 8px;
+    }
+
+    .ex-title-icon {
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      margin-right: 6px;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+    }
+
+    .ex-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .ex-duration-pill {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--surface-secondary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ex-duration-pill svg {
+      margin-right: 4px;
+    }
+
+    .ex-machine-line {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface-secondary);
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .ex-machine-line svg {
+      color: var(--accent-blue);
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      margin-right: 7px;
+    }
+
+    .ex-metrics {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .metric-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--pill-bg);
+      padding: 3px 9px;
+      border-radius: 7px;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .metric-chip strong {
+      color: var(--text-primary);
+    }
+
+    .weight-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      background: var(--pill-bg);
+      border-radius: 12px;
+      padding: 5px 8px 5px 11px;
+      margin-bottom: 8px;
+    }
+
+    .weight-label {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .weight-label svg {
+      margin-right: 6px;
+      color: var(--accent-green);
+    }
+
+    .weight-controls {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .wt-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .wt-select {
+      height: 34px;
+      min-width: 82px;
+      margin: 0 6px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .ex-tip {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .ex-video-link {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: rgba(250, 17, 79, 0.12);
+      border: 1px solid rgba(250, 17, 79, 0.24);
+      color: var(--accent-pink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ex-video-link svg {
+      margin-right: 5px;
+    }
+
+    /* Rest Day Card */
+    .rest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .rest-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(50, 173, 230, 0.14);
+      color: var(--accent-cyan);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .rest-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .rest-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .rest-tip-item {
+      background: var(--surface-secondary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .rest-tip-icon {
+      color: var(--accent-cyan);
+      margin-right: 10px;
+      margin-top: 2px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .rest-tip-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .rest-tip-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer Action Row */
+    .section-divider {
+      margin: 18px 0 12px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .manage-plan-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 19px;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .manage-plan-btn svg {
+      margin-right: 6px;
+    }
+
+    .reset-pill-btn {
+      background: rgba(250, 17, 79, 0.12);
+      border: 1px solid rgba(250, 17, 79, 0.25);
+      color: var(--accent-pink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 19px;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      padding: 6px 0 10px;
+    }
+
+    /* Generic Modal Sheet */
+    .cal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 200;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .cal-backdrop.open {
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .cal-sheet {
+      width: 100%;
+      max-width: 470px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .cal-header {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .cal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-body-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .modal-btn-row {
+      display: -webkit-flex;
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn-row button {
+      -webkit-flex: 1;
+      flex: 1;
+      margin: 0;
+    }
+
+    /* Calendar Grid */
+    .cal-nav-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      background: var(--pill-bg);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cal-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cal-month-label {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .cal-stats-grid {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-stat-box {
+      -webkit-flex: 1;
+      flex: 1;
+      background: var(--surface-secondary);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+      margin: 0 3px;
+    }
+
+    .cal-stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-green);
+    }
+
+    .cal-stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .cal-dow-row {
+      display: -webkit-flex;
+      display: flex;
+      margin-bottom: 6px;
+    }
+
+    .cal-dow {
+      -webkit-flex: 1;
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+    }
+
+    .cal-grid {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .cal-cell {
+      width: 14.2857%;
+      padding: 2px;
+    }
+
+    .cal-day-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      background: var(--surface-secondary);
+      color: var(--text-primary);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cal-day-btn.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day-btn.is-today {
+      border-color: var(--accent-green);
+    }
+
+    .cal-day-btn.selected {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    .cal-day-btn.full-done {
+      background: var(--accent-green-dim);
+      border-color: var(--accent-green);
+    }
+
+    .cal-day-num {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .cal-day-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .cal-day-btn.selected .cal-day-sub {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .cal-detail-card {
+      background: var(--surface-secondary);
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .cal-detail-top {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .cal-detail-date {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .cal-detail-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+    }
+
+    .cal-ex-item {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .cal-ex-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 8px;
+      background: var(--text-tertiary);
+    }
+
+    .cal-ex-dot.done {
+      background: var(--accent-green);
+    }
+
+    .cal-actions-row {
+      display: -webkit-flex;
+      display: flex;
+      gap: 8px;
+    }
+
+    .cal-action-btn {
+      -webkit-flex: 1;
+      flex: 1;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-secondary);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cal-action-btn.primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* Floating Rest Timer Dock */
+    .timer-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 480px;
+      background: rgba(28, 28, 30, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 9px 14px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      z-index: 100;
+      color: #ffffff;
+    }
+
+    html:not(.dark) .timer-dock {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      color: #000000;
+    }
+
+    .timer-left {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .timer-display {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 68px;
+    }
+
+    .timer-display.running {
+      color: var(--accent-green);
+    }
+
+    .timer-display.done {
+      color: var(--accent-pink);
+    }
+
+    .timer-done-badge {
+      display: none;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(250, 17, 79, 0.18);
+      color: var(--accent-pink);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .timer-done-badge.show {
+      display: inline-block;
+    }
+
+    .timer-controls {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-30-btn {
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 22px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .timer-icon-btn {
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
+      cursor: pointer;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .btn-start {
+      background: var(--accent-green);
+      color: #000000;
+    }
+
+    .btn-pause {
+      background: var(--accent-orange);
+      color: #000000;
+    }
+
+    .btn-reset-timer {
+      background: var(--pill-bg);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Hidden File Input -->
+  <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none;" />
+
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="date-label" id="appTitle">My Gym Plan</div>
+      <div class="top-actions">
+        <button class="icon-btn circle" id="openCalendarBtn" aria-label="Open Workout Calendar" title="History Calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="jumpTodayBtn" style="display:none;">Today</button>
+        <button class="icon-btn circle" id="themeToggleBtn" aria-label="Toggle Theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Card -->
+    <div class="hero-card" id="heroCard">
+      <div class="hero-info">
+        <div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:4px;">
+          <span class="date-label" id="heroDateText" style="font-size:12px;margin-right:8px;"></span>
+          <span class="today-badge" id="dayBadge" style="margin-bottom:0;">TODAY</span>
+        </div>
+        <h1 class="day-title" id="heroDayName">Sunday</h1>
+        <div class="day-focus" id="heroFocus"></div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="ring-wrapper">
+        <svg class="ring-svg" viewBox="0 0 72 72">
+          <circle class="ring-bg" cx="36" cy="36" r="29"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="36" cy="36" r="29" stroke-dasharray="182.21" stroke-dashoffset="182.21"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-count" id="ringCount">0/0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day Tabs -->
+    <div class="day-tabs" id="dayTabs" role="tablist"></div>
+
+    <!-- Main Content (Onboarding or Exercise Cards) -->
+    <div id="mainContent"></div>
+
+    <!-- Bottom Action Row (Replaces Session label with Manage Plan button) -->
+    <div class="section-divider" id="actionRow" style="display:none;">
+      <button class="manage-plan-btn" id="openManagePlanBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        Manage Plan
+      </button>
+      <button class="reset-pill-btn" id="resetDayBtn">Reset Checkmarks</button>
+    </div>
+
+    <div class="footer-credit">Generated with Gemini by Sunit J</div>
+  </div>
+
+  <!-- Manage Plan Modal -->
+  <div class="cal-backdrop" id="managePlanModal" role="dialog" aria-modal="true">
+    <div class="cal-sheet">
+      <div class="cal-header">
+        <div class="cal-title">Manage Workout Plan</div>
+        <button type="button" class="cal-close-btn" id="closeManagePlanBtn">&times;</button>
+      </div>
+      <p class="modal-body-text">
+        Download the Excel template to customize your days, exercises, icons, and rest times — or upload an updated <strong>.xlsx</strong> plan to replace the current one.
+      </p>
+      <button type="button" class="primary-btn" id="modalDownloadTemplateBtn">Download Excel Template</button>
+      <button type="button" class="secondary-btn" id="modalUploadPlanBtn">Upload New Excel Plan</button>
+    </div>
+  </div>
+
+  <!-- Reset Checkmarks Confirmation Modal -->
+  <div class="cal-backdrop" id="resetConfirmModal" role="dialog" aria-modal="true">
+    <div class="cal-sheet">
+      <div class="cal-header">
+        <div class="cal-title">Reset Checkmarks?</div>
+        <button type="button" class="cal-close-btn" id="closeResetConfirmBtn">&times;</button>
+      </div>
+      <p class="modal-body-text" id="resetConfirmText">This will clear all completed checkmarks for this day. Your logged weights will remain saved.</p>
+      <div class="modal-btn-row">
+        <button type="button" class="secondary-btn" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="danger-btn" id="confirmResetBtn">Reset Day</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Modal -->
+  <div class="cal-backdrop" id="calendarModal" role="dialog" aria-modal="true">
+    <div class="cal-sheet">
+      <div class="cal-header">
+        <div class="cal-title">Workout History</div>
+        <button type="button" class="cal-close-btn" id="closeCalendarBtn">&times;</button>
+      </div>
+      <div class="cal-nav-row">
+        <button type="button" class="cal-nav-btn" id="prevMonthBtn">&lsaquo;</button>
+        <div class="cal-month-label" id="calMonthLabel">December 2026</div>
+        <button type="button" class="cal-nav-btn" id="nextMonthBtn">&rsaquo;</button>
+      </div>
+      <div class="cal-stats-grid">
+        <div class="cal-stat-box"><div class="cal-stat-num" id="statActiveDays">0</div><div class="cal-stat-lbl">Workout Days</div></div>
+        <div class="cal-stat-box"><div class="cal-stat-num" id="statFullDays">0</div><div class="cal-stat-lbl">100% Days</div></div>
+        <div class="cal-stat-box"><div class="cal-stat-num" id="statTotalDone">0</div><div class="cal-stat-lbl">Exercises</div></div>
+      </div>
+      <div class="cal-dow-row"><div class="cal-dow">S</div><div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-detail-card" id="calDetailCard"></div>
+      <div class="cal-actions-row">
+        <button type="button" class="cal-action-btn" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="cal-action-btn primary" id="openSelectedInDashboardBtn">View in Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rest Timer Dock -->
+  <div class="timer-dock" role="region" aria-label="Rest Timer">
+    <div class="timer-left">
+      <div class="timer-display" id="timerDisplay">00:30</div>
+      <span class="timer-done-badge" id="timerDoneBadge">Time's Up!</span>
+    </div>
+    <div class="timer-controls">
+      <button class="add-30-btn" id="timerAdd30Btn">+30s</button>
+      <button class="timer-icon-btn btn-start" id="timerToggleBtn" aria-label="Start Timer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      </button>
+      <button class="timer-icon-btn btn-reset-timer" id="timerResetBtn" aria-label="Reset Timer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    var CUSTOM_PLAN_KEY = "gym_custom_plan_v1";
+    var CUSTOM_TITLE_KEY = "gym_custom_title_v1";
+    var CUSTOM_XLSX_KEY = "gym_custom_xlsx_b64_v1";
+    var CUSTOM_XLSX_NAME_KEY = "gym_custom_xlsx_name_v1";
+    var DEFAULT_TEMPLATE_NAME = "Gym_Workout_Template.xlsx";
+    var DEFAULT_TEMPLATE_BASE64 = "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";
+    var HISTORY_KEY = "gym_workout_history_v1";
+    var WEIGHTS_KEY = "gym_equipment_weights_v1";
+    var THEME_KEY = "gym_dashboard_theme_v1";
+
+    var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+
+    var DEFAULT_REST_TIPS = [
+      { icon: "walk", title: "Optional 15–25 Min Easy Walk", desc: "Relaxed pace to boost circulation without adding fatigue." },
+      { icon: "stretch", title: "Light Mobility & Stretching", desc: "Gentle full-body movement within a comfortable range." },
+      { icon: "droplet", title: "Hydrate & Sleep Well", desc: "Keep protein steady and aim for 7–8 hours of quality rest." }
+    ];
+
+    function getIconSvg(type, size) {
+      size = size || 16;
+      var icons = {
+        dumbbell: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"></path><path d="M6.5 17.5h11"></path><path d="M3 10v4"></path><path d="M21 10v4"></path><path d="M6.5 4v16"></path><path d="M17.5 4v16"></path></svg>',
+        flame: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>',
+        heart: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-pink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
+        zap: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
+        walk: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"></circle><path d="M13 7l-3 5 3 3v6"></path><path d="M10 12l-3 4"></path><path d="M15 9l3 3"></path></svg>',
+        bike: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="18.5" cy="17.5" r="3.5"></circle><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path></svg>',
+        barbell: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"></line><rect x="4" y="8" width="3" height="8" rx="1"></rect><rect x="17" y="8" width="3" height="8" rx="1"></rect></svg>',
+        stretch: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M4 10l8 2 8-2"></path><path d="M12 12v8"></path><path d="M9 20l3-4 3 4"></path></svg>',
+        timer: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+        trophy: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>',
+        machine: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>',
+        clock: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+        check: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+        droplet: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>',
+        moon: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+        coffee: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>'
+      };
+      return icons[String(type || "").toLowerCase()] || icons.dumbbell;
+    }
+
+    function getWeightOptions(type) {
+      var list = [];
+      if (type === "dumbbell") {
+        var dbs = [5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
+        for (var i = 0; i < dbs.length; i++) list.push(dbs[i] + " lb");
+      } else if (type === "machine") {
+        for (var w = 10; w <= 300; w += 5) list.push(w + " lb");
+      }
+      return list;
+    }
+
+    function calcDayTotalMinutes(exercises) {
+      var totalSec = 0;
+      for (var i = 0; i < exercises.length; i++) {
+        var ex = exercises[i];
+        var durMin = parseFloat(ex.durationMin) || 0;
+        var restSec = parseFloat(ex.restSec) || 0;
+        totalSec += (durMin * 60) + restSec;
+      }
+      return Math.round(totalSec / 60);
+    }
+
+    function loadPlan() {
+      try {
+        var raw = localStorage.getItem(CUSTOM_PLAN_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function loadTitle() {
+      try {
+        return localStorage.getItem(CUSTOM_TITLE_KEY) || "My Gym Plan";
+      } catch (e) { return "My Gym Plan"; }
+    }
+
+    var WORKOUT_PLAN = loadPlan();
+    var PLAN_TITLE = loadTitle();
+
+    /* Base64 <-> Uint8Array helpers for storing & downloading the exact styled .xlsx file */
+    function uint8ToBase64(u8) {
+      var binary = "";
+      var chunk = 0x8000;
+      for (var i = 0; i < u8.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUint8(b64) {
+      var binary = atob(b64);
+      var len = binary.length;
+      var bytes = new Uint8Array(len);
+      for (var i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    /* Download the saved uploaded .xlsx file (or the built-in styled template if none saved yet) */
+    function downloadExcelTemplate() {
+      var b64 = null;
+      var filename = DEFAULT_TEMPLATE_NAME;
+      try {
+        b64 = localStorage.getItem(CUSTOM_XLSX_KEY);
+        if (b64) {
+          filename = localStorage.getItem(CUSTOM_XLSX_NAME_KEY) || DEFAULT_TEMPLATE_NAME;
+        }
+      } catch (e) {}
+      if (!b64) {
+        b64 = DEFAULT_TEMPLATE_BASE64;
+        filename = DEFAULT_TEMPLATE_NAME;
+      }
+      try {
+        var bytes = base64ToUint8(b64);
+        var blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      } catch (err) {
+        alert("Could not generate the Excel download. Please try again.");
+      }
+    }
+
+    /* Parse Uploaded Excel / CSV File */
+    function handleFileUpload(file) {
+      if (!file) return;
+      if (typeof XLSX === "undefined") {
+        alert("SheetJS library is not loaded. Please check your internet connection.");
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          var data = new Uint8Array(e.target.result);
+          var wb = XLSX.read(data, { type: "array" });
+
+          // Initialize 7-day empty plan
+          var newPlan = [];
+          for (var i = 0; i < 7; i++) {
+            newPlan.push({
+              dayIndex: i,
+              letter: DAY_LETTERS[i],
+              name: DAY_NAMES[i],
+              type: "rest",
+              focus: "",
+              exercises: []
+            });
+          }
+
+          var newTitle = "My Gym Plan";
+          var ovSheet = wb.Sheets["Day Overview"] || wb.Sheets[wb.SheetNames[0]];
+          if (ovSheet) {
+            var ovRows = XLSX.utils.sheet_to_json(ovSheet, { header: 1, defval: "" });
+            for (var r = 0; r < ovRows.length; r++) {
+              var row = ovRows[r];
+              var firstCell = String(row[0] || "").trim().toLowerCase();
+              if (firstCell.indexOf("plan title") >= 0 && String(row[1] || "").trim()) {
+                newTitle = String(row[1]).trim().slice(0, 24);
+                continue;
+              }
+              var dIdx = DAY_NAMES.findIndex(function (dn) { return dn.toLowerCase() === firstCell; });
+              if (dIdx >= 0) {
+                var dtype = String(row[1] || "").trim().toLowerCase();
+                newPlan[dIdx].type = (dtype === "rest") ? "rest" : "workout";
+                newPlan[dIdx].focus = String(row[2] || "").trim();
+              }
+            }
+          }
+
+          var exSheet = wb.Sheets["Exercises"] || wb.Sheets[wb.SheetNames[wb.SheetNames.length > 1 ? 1 : 0]];
+          if (exSheet) {
+            var rawRows = XLSX.utils.sheet_to_json(exSheet, { header: 1, defval: "" });
+            var headerRowIdx = -1;
+            var colMap = {};
+            for (var h = 0; h < rawRows.length; h++) {
+              var rCells = rawRows[h].map(function (c) { return String(c || "").trim().toLowerCase(); });
+              if (rCells.indexOf("day") >= 0 && rCells.indexOf("exercise name") >= 0) {
+                headerRowIdx = h;
+                rCells.forEach(function (label, idx) { colMap[label] = idx; });
+                break;
+              }
+            }
+            var counter = 0;
+            if (headerRowIdx >= 0) {
+              for (var k = headerRowIdx + 1; k < rawRows.length; k++) {
+                var row = rawRows[k];
+                var dayName = String(row[colMap["day"]] || "").trim().toLowerCase();
+                var exName = String(row[colMap["exercise name"]] || "").trim();
+                if (!dayName || !exName) continue;
+                var dayIdx = DAY_NAMES.findIndex(function (dn) { return dn.toLowerCase() === dayName; });
+                if (dayIdx < 0) continue;
+
+                var wtRaw = String(row[colMap["weight picker"]] || "").trim().toLowerCase();
+                var wtType = "";
+                if (wtRaw.indexOf("machine") >= 0) wtType = "machine";
+                else if (wtRaw.indexOf("dumbbell") >= 0) wtType = "dumbbell";
+
+                var durRaw = row[colMap["duration (min)"]];
+                var durVal = parseFloat(durRaw) || 0;
+                var restRaw = row[colMap["rest (sec)"]];
+                var restVal = (restRaw !== "" && restRaw !== undefined && restRaw !== null) ? (parseFloat(restRaw) || 0) : 60;
+                var setsRaw = row[colMap["sets"]];
+                var repsRaw = row[colMap["reps / time"]];
+                var iconRaw = row[colMap["icon"]];
+                var equipRaw = row[colMap["equipment / machine"]];
+                var tipRaw = row[colMap["tip / comment"]];
+                var vidRaw = row[colMap["video url"]];
+                counter++;
+
+                newPlan[dayIdx].type = "workout";
+                newPlan[dayIdx].exercises.push({
+                  id: "ex-" + dayIdx + "-" + counter,
+                  icon: String(iconRaw || "dumbbell").trim().toLowerCase(),
+                  name: exName,
+                  durationMin: durVal,
+                  duration: durVal > 0 ? (durVal + " min") : "",
+                  machine: String(equipRaw || "").trim(),
+                  weightKey: wtType ? ("wt-" + exName.toLowerCase().replace(/[^a-z0-9]+/g, "-")) : "",
+                  weightType: wtType,
+                  sets: (setsRaw !== "" && setsRaw !== undefined) ? String(setsRaw).trim() : "",
+                  reps: (repsRaw !== "" && repsRaw !== undefined) ? String(repsRaw).trim() : "",
+                  restSec: restVal,
+                  rest: restVal > 0 ? (restVal + "s") : "",
+                  tip: String(tipRaw || "").trim(),
+                  videoUrl: String(vidRaw || "").trim()
+                });
+              }
+            }
+          }
+
+          WORKOUT_PLAN = newPlan;
+          PLAN_TITLE = newTitle || "My Gym Plan";
+          localStorage.setItem(CUSTOM_PLAN_KEY, JSON.stringify(WORKOUT_PLAN));
+          localStorage.setItem(CUSTOM_TITLE_KEY, PLAN_TITLE);
+          try {
+            localStorage.setItem(CUSTOM_XLSX_KEY, uint8ToBase64(data));
+            localStorage.setItem(CUSTOM_XLSX_NAME_KEY, file.name || DEFAULT_TEMPLATE_NAME);
+          } catch (storageErr) {
+            console.warn("Could not cache uploaded Excel file in localStorage:", storageErr);
+          }
+          document.getElementById("managePlanModal").classList.remove("open");
+          renderDashboard();
+        } catch (err) {
+          alert("Could not parse Excel file. Please use the provided template format.");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    document.getElementById("excelFileInput").addEventListener("change", function (e) {
+      handleFileUpload(e.target.files[0]);
+      e.target.value = "";
+    });
+
+    /* LocalStorage Helpers for History & Weights */
+    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+    function toDateKey(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+    function parseDateKey(k) { var p = k.split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+    function getCurrentWeekStartDate() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate() - n.getDay()); }
+    function getDateKeyForTab(dayIndex) { var ws = getCurrentWeekStartDate(); return toDateKey(new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + dayIndex)); }
+
+    var savedWeights = {};
+    try { savedWeights = JSON.parse(localStorage.getItem(WEIGHTS_KEY) || "{}"); } catch (e) {}
+    function saveWeights() { try { localStorage.setItem(WEIGHTS_KEY, JSON.stringify(savedWeights)); } catch (e) {} }
+
+    var historyEntries = {};
+    try { var hr = JSON.parse(localStorage.getItem(HISTORY_KEY) || "{}"); historyEntries = hr.entries || {}; } catch (e) {}
+    function saveHistory() { try { localStorage.setItem(HISTORY_KEY, JSON.stringify({ version: 1, entries: historyEntries })); } catch (e) {} }
+
+    function getCompletedMapForDate(dk) { return (historyEntries[dk] && historyEntries[dk].completed) ? historyEntries[dk].completed : {}; }
+    function setExerciseCompletedForDate(dk, dayIndex, exId, done) {
+      if (!historyEntries[dk]) historyEntries[dk] = { dayIndex: dayIndex, completed: {}, weights: Object.assign({}, savedWeights), updatedAt: new Date().toISOString() };
+      if (done) historyEntries[dk].completed[exId] = true; else delete historyEntries[dk].completed[exId];
+      historyEntries[dk].weights = Object.assign({}, savedWeights);
+      if (Object.keys(historyEntries[dk].completed).length === 0) delete historyEntries[dk];
+      saveHistory();
+    }
+
+    var nowDevice = new Date();
+    var todayKey = toDateKey(nowDevice);
+    var todayDeviceIndex = nowDevice.getDay();
+    var selectedDayIndex = todayDeviceIndex;
+    var selectedDateKey = todayKey;
+
+    /* Theme Toggle */
+    function applyTheme(t) {
+      var sun = document.getElementById("themeIconSun"), moon = document.getElementById("themeIconMoon");
+      if (t === "light") { document.documentElement.classList.remove("dark"); sun.style.display = "none"; moon.style.display = "block"; }
+      else { document.documentElement.classList.add("dark"); sun.style.display = "block"; moon.style.display = "none"; }
+      try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    }
+    applyTheme((function(){ try { return localStorage.getItem(THEME_KEY) || "dark"; } catch(e){ return "dark"; } })());
+    document.getElementById("themeToggleBtn").addEventListener("click", function () {
+      applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    });
+
+    function renderTabs() {
+      var container = document.getElementById("dayTabs");
+      container.innerHTML = "";
+      if (!WORKOUT_PLAN) { container.style.display = "none"; return; }
+      container.style.display = "flex";
+      for (var i = 0; i < WORKOUT_PLAN.length; i++) {
+        (function (day) {
+          var btn = document.createElement("button");
+          btn.className = "day-tab";
+          if (day.dayIndex === selectedDayIndex) btn.classList.add("active");
+          if (day.dayIndex === todayDeviceIndex) btn.classList.add("is-today");
+          if (day.type === "rest" || day.exercises.length === 0) btn.classList.add("is-rest");
+          if (day.type === "workout" && day.exercises.length > 0) {
+            var comp = getCompletedMapForDate(getDateKeyForTab(day.dayIndex));
+            if (day.exercises.every(function (ex) { return !!comp[ex.id]; })) btn.classList.add("is-complete");
+          }
+          btn.textContent = day.letter;
+          btn.addEventListener("click", function () { selectedDayIndex = day.dayIndex; selectedDateKey = getDateKeyForTab(day.dayIndex); renderDashboard(); });
+          container.appendChild(btn);
+        })(WORKOUT_PLAN[i]);
+      }
+    }
+
+    function updateRing(day, comp) {
+      var ringProgress = document.getElementById("ringProgress");
+      var ringCount = document.getElementById("ringCount");
+      var circ = 182.21;
+      if (!day || day.type === "rest" || day.exercises.length === 0) {
+        ringProgress.style.strokeDashoffset = 0;
+        ringProgress.style.stroke = "var(--accent-cyan)";
+        ringCount.classList.add("rest-label");
+        ringCount.textContent = "REST";
+        return;
+      }
+      ringCount.classList.remove("rest-label");
+      var total = day.exercises.length;
+      var done = day.exercises.filter(function (ex) { return !!comp[ex.id]; }).length;
+      ringProgress.style.stroke = (done === total) ? "var(--accent-blue)" : "var(--accent-green)";
+      ringProgress.style.strokeDashoffset = circ * (1 - (done / total));
+      ringCount.textContent = done + "/" + total;
+    }
+
+    function renderDashboard() {
+      document.getElementById("appTitle").textContent = PLAN_TITLE;
+      var mainContent = document.getElementById("mainContent");
+      var heroCard = document.getElementById("heroCard");
+      var actionRow = document.getElementById("actionRow");
+
+      if (!WORKOUT_PLAN) {
+        heroCard.style.display = "none";
+        actionRow.style.display = "none";
+        renderTabs();
+        mainContent.innerHTML =
+          '<div class="onboarding-card">' +
+          '<div class="onboarding-icon">' + getIconSvg("dumbbell", 28) + '</div>' +
+          '<h2 class="onboarding-title">Build Your Custom Plan</h2>' +
+          '<p class="onboarding-desc">Download the Excel template, add your exercises, icons, and rest periods, then upload it here. Everything stays 100% local on your device.</p>' +
+          '<button type="button" class="primary-btn" id="onboardDownloadBtn">Download Excel Template</button>' +
+          '<button type="button" class="secondary-btn" id="onboardUploadBtn">Upload Excel Plan (.xlsx)</button>' +
+          '</div>';
+        document.getElementById("onboardDownloadBtn").addEventListener("click", downloadExcelTemplate);
+        document.getElementById("onboardUploadBtn").addEventListener("click", function () { document.getElementById("excelFileInput").click(); });
+        return;
+      }
+
+      heroCard.style.display = "flex";
+      actionRow.style.display = "flex";
+      var day = WORKOUT_PLAN[selectedDayIndex];
+      var comp = getCompletedMapForDate(selectedDateKey);
+      var isToday = selectedDateKey === todayKey;
+
+      document.getElementById("jumpTodayBtn").style.display = isToday ? "none" : "inline-flex";
+      var badge = document.getElementById("dayBadge");
+      badge.style.display = isToday ? "inline-block" : "none";
+      badge.textContent = (day.type === "rest") ? "TODAY • REST" : "TODAY";
+
+      var selDateObj = parseDateKey(selectedDateKey);
+      var sm = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      document.getElementById("heroDateText").textContent = sm[selDateObj.getMonth()] + " " + selDateObj.getDate() + ", " + selDateObj.getFullYear();
+      document.getElementById("heroDayName").textContent = day.name;
+      var focusEl = document.getElementById("heroFocus");
+      focusEl.textContent = day.focus || "";
+      focusEl.style.display = day.focus ? "block" : "none";
+
+      var heroStats = document.getElementById("heroStats");
+      if (day.type === "workout" && day.exercises.length > 0) {
+        var totalMin = calcDayTotalMinutes(day.exercises);
+        heroStats.innerHTML = '<span class="hero-stat-item">' + getIconSvg("clock", 13) + 'Est. ' + totalMin + ' min</span>' +
+          '<span class="hero-stat-item">' + getIconSvg("dumbbell", 13) + day.exercises.length + ' exercises</span>';
+      } else {
+        heroStats.innerHTML = '<span class="hero-stat-item">' + getIconSvg("moon", 13) + 'Off-Day</span>';
+      }
+
+      updateRing(day, comp);
+      renderTabs();
+      mainContent.innerHTML = "";
+
+      if (day.type === "rest" || day.exercises.length === 0) {
+        document.getElementById("resetDayBtn").style.display = "none";
+        var tipsHtml = DEFAULT_REST_TIPS.map(function (t) {
+          return '<div class="rest-tip-item"><div class="rest-tip-icon">' + getIconSvg(t.icon, 18) + '</div><div><div class="rest-tip-title">' + t.title + '</div><div class="rest-tip-desc">' + t.desc + '</div></div></div>';
+        }).join("");
+        mainContent.innerHTML = '<div class="rest-card"><div class="rest-icon-wrap">' + getIconSvg("coffee", 28) + '</div><h2 class="rest-title">Recovery & Rest Day</h2><p class="rest-subtitle">Give your muscles time to rebuild before your next session.</p>' + tipsHtml + '</div>';
+        return;
+      }
+
+      document.getElementById("resetDayBtn").style.display = "inline-flex";
+      day.exercises.forEach(function (ex) {
+        var isDone = !!comp[ex.id];
+        var card = document.createElement("div");
+        card.className = "exercise-card" + (isDone ? " completed" : "");
+
+        var metricsHtml = "";
+        if (ex.sets) metricsHtml += '<span class="metric-chip">Sets: <strong>' + ex.sets + '</strong></span>';
+        if (ex.reps) metricsHtml += '<span class="metric-chip">' + (ex.sets ? 'Reps: ' : 'Time: ') + '<strong>' + ex.reps + '</strong></span>';
+        if (ex.rest) metricsHtml += '<span class="metric-chip">Rest: <strong>' + ex.rest + '</strong></span>';
+
+        var weightRowHtml = "";
+        if (ex.weightKey && ex.weightType) {
+          var opts = getWeightOptions(ex.weightType);
+          var cur = savedWeights[ex.weightKey] || "";
+          var oHtml = '<option value="">-- lb --</option>' + opts.map(function (o) {
+            return '<option value="' + o + '"' + (o === cur ? ' selected' : '') + '>' + o + '</option>';
+          }).join("");
+          weightRowHtml = '<div class="weight-row"><span class="weight-label">' + getIconSvg("dumbbell", 14) + 'Weight</span><div class="weight-controls"><button type="button" class="wt-step-btn wt-minus">&minus;</button><select class="wt-select">' + oHtml + '</select><button type="button" class="wt-step-btn wt-plus">+</button></div></div>';
+        }
+
+        card.innerHTML =
+          '<div class="check-circle">' + getIconSvg("check", 15) + '</div>' +
+          '<div class="ex-content">' +
+          '<div class="ex-top-row"><div class="ex-title-wrap"><span class="ex-title-icon">' + getIconSvg(ex.icon, 16) + '</span><span class="ex-title">' + ex.name + '</span></div>' +
+          (ex.duration ? '<span class="ex-duration-pill">' + getIconSvg("clock", 12) + ex.duration + '</span>' : '') + '</div>' +
+          (ex.machine ? '<div class="ex-machine-line">' + getIconSvg("machine", 15) + '<span>' + ex.machine + '</span></div>' : '') +
+          (metricsHtml ? '<div class="ex-metrics">' + metricsHtml + '</div>' : '') +
+          weightRowHtml +
+          (ex.tip ? '<div class="ex-tip">' + ex.tip + '</div>' : '') +
+          (ex.videoUrl ? '<a class="ex-video-link" href="' + ex.videoUrl + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>Form Video</a>' : '') +
+          '</div>';
+
+        if (ex.weightKey && ex.weightType) {
+          var wtRow = card.querySelector(".weight-row");
+          var sel = card.querySelector(".wt-select");
+          var optsList = getWeightOptions(ex.weightType);
+          wtRow.addEventListener("click", function (e) { e.stopPropagation(); });
+          sel.addEventListener("change", function () { savedWeights[ex.weightKey] = sel.value; saveWeights(); });
+          card.querySelector(".wt-minus").addEventListener("click", function () {
+            var idx = optsList.indexOf(sel.value);
+            sel.value = idx > 0 ? optsList[idx - 1] : optsList[0];
+            savedWeights[ex.weightKey] = sel.value; saveWeights();
+          });
+          card.querySelector(".wt-plus").addEventListener("click", function () {
+            var idx = optsList.indexOf(sel.value);
+            sel.value = (idx >= 0 && idx < optsList.length - 1) ? optsList[idx + 1] : optsList[0];
+            savedWeights[ex.weightKey] = sel.value; saveWeights();
+          });
+        }
+
+        card.addEventListener("click", function () {
+          setExerciseCompletedForDate(selectedDateKey, day.dayIndex, ex.id, !comp[ex.id]);
+          renderDashboard();
+        });
+        mainContent.appendChild(card);
+      });
+    }
+
+    /* Modals */
+    document.getElementById("openManagePlanBtn").addEventListener("click", function () { document.getElementById("managePlanModal").classList.add("open"); });
+    document.getElementById("closeManagePlanBtn").addEventListener("click", function () { document.getElementById("managePlanModal").classList.remove("open"); });
+    document.getElementById("modalDownloadTemplateBtn").addEventListener("click", downloadExcelTemplate);
+    document.getElementById("modalUploadPlanBtn").addEventListener("click", function () { document.getElementById("excelFileInput").click(); });
+
+    document.getElementById("resetDayBtn").addEventListener("click", function () {
+      document.getElementById("resetConfirmModal").classList.add("open");
+    });
+    document.getElementById("closeResetConfirmBtn").addEventListener("click", function () { document.getElementById("resetConfirmModal").classList.remove("open"); });
+    document.getElementById("cancelResetBtn").addEventListener("click", function () { document.getElementById("resetConfirmModal").classList.remove("open"); });
+    document.getElementById("confirmResetBtn").addEventListener("click", function () {
+      if (historyEntries[selectedDateKey]) { delete historyEntries[selectedDateKey]; saveHistory(); }
+      document.getElementById("resetConfirmModal").classList.remove("open");
+      renderDashboard();
+    });
+
+    document.getElementById("jumpTodayBtn").addEventListener("click", function () {
+      var n = new Date(); todayKey = toDateKey(n); todayDeviceIndex = n.getDay();
+      selectedDayIndex = todayDeviceIndex; selectedDateKey = todayKey; renderDashboard();
+    });
+
+    /* Calendar */
+    var calYear = nowDevice.getFullYear(), calMonth = nowDevice.getMonth(), calSelectedKey = todayKey;
+    var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    function renderCalendar() {
+      document.getElementById("calMonthLabel").textContent = monthNames[calMonth] + " " + calYear;
+      var firstDay = new Date(calYear, calMonth, 1).getDay();
+      var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      var grid = document.getElementById("calGrid"); grid.innerHTML = "";
+      var activeDays = 0, fullDays = 0, totalDone = 0;
+
+      for (var e = 0; e < firstDay; e++) grid.innerHTML += '<div class="cal-cell"><div class="cal-day-btn empty"></div></div>';
+      for (var dNum = 1; dNum <= daysInMonth; dNum++) {
+        var dk = toDateKey(new Date(calYear, calMonth, dNum));
+        var entry = historyEntries[dk];
+        var doneCount = entry && entry.completed ? Object.keys(entry.completed).length : 0;
+        if (doneCount > 0) { activeDays++; totalDone += doneCount; }
+        var btn = document.createElement("button");
+        btn.className = "cal-day-btn" + (dk === todayKey ? " is-today" : "") + (dk === calSelectedKey ? " selected" : "") + (doneCount > 0 ? " full-done" : "");
+        btn.innerHTML = '<span class="cal-day-num">' + dNum + '</span><span class="cal-day-sub">' + (doneCount > 0 ? doneCount + "✓" : "·") + '</span>';
+        (function (k) { btn.addEventListener("click", function () { calSelectedKey = k; renderCalendar(); }); })(dk);
+        var cell = document.createElement("div"); cell.className = "cal-cell"; cell.appendChild(btn); grid.appendChild(cell);
+      }
+      document.getElementById("statActiveDays").textContent = String(activeDays);
+      document.getElementById("statFullDays").textContent = String(fullDays);
+      document.getElementById("statTotalDone").textContent = String(totalDone);
+      var entrySel = historyEntries[calSelectedKey];
+      var countSel = entrySel && entrySel.completed ? Object.keys(entrySel.completed).length : 0;
+      document.getElementById("calDetailCard").innerHTML = '<div class="cal-detail-top"><span class="cal-detail-date">' + calSelectedKey + '</span><span class="cal-detail-badge">' + countSel + ' done</span></div>';
+    }
+
+    document.getElementById("openCalendarBtn").addEventListener("click", function () { renderCalendar(); document.getElementById("calendarModal").classList.add("open"); });
+    document.getElementById("closeCalendarBtn").addEventListener("click", function () { document.getElementById("calendarModal").classList.remove("open"); });
+    document.getElementById("prevMonthBtn").addEventListener("click", function () { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+    document.getElementById("nextMonthBtn").addEventListener("click", function () { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+    document.getElementById("openSelectedInDashboardBtn").addEventListener("click", function () {
+      var d = parseDateKey(calSelectedKey); selectedDateKey = calSelectedKey; selectedDayIndex = d.getDay();
+      document.getElementById("calendarModal").classList.remove("open"); renderDashboard();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", function () {
+      var lines = ["date,completed_count"];
+      Object.keys(historyEntries).sort().forEach(function (k) {
+        lines.push(k + "," + Object.keys(historyEntries[k].completed || {}).length);
+      });
+      var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "workout_history.csv"; a.click();
+    });
+
+    /* Microwave-Style 30s Rest Timer */
+    var remainingSeconds = 30, timerInterval = null, isRunning = false, timerFinished = false, audioCtx = null;
+    var timerDisplay = document.getElementById("timerDisplay"), timerDoneBadge = document.getElementById("timerDoneBadge");
+    var timerToggleBtn = document.getElementById("timerToggleBtn");
+    var PLAY_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+    var PAUSE_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
+
+    function formatTime(s) { return pad2(Math.floor(s / 60)) + ":" + pad2(s % 60); }
+    function playTone() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx && AC) audioCtx = new AC();
+        if (audioCtx) {
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.connect(g); g.connect(audioCtx.destination);
+          o.frequency.value = 1046.5; g.gain.setValueAtTime(0.3, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+          o.start(); o.stop(audioCtx.currentTime + 0.36);
+        }
+      } catch (e) {}
+      if (navigator.vibrate) navigator.vibrate([220, 90, 220]);
+    }
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(remainingSeconds);
+      timerDisplay.classList.toggle("running", isRunning);
+      timerDisplay.classList.toggle("done", timerFinished && remainingSeconds === 0);
+      timerDoneBadge.classList.toggle("show", timerFinished && remainingSeconds === 0);
+      timerToggleBtn.className = "timer-icon-btn " + (isRunning ? "btn-pause" : "btn-start");
+      timerToggleBtn.innerHTML = isRunning ? PAUSE_SVG : PLAY_SVG;
+    }
+    document.getElementById("timerAdd30Btn").addEventListener("click", function () { timerFinished = false; remainingSeconds += 30; updateTimerUI(); });
+    timerToggleBtn.addEventListener("click", function () {
+      if (isRunning) { clearInterval(timerInterval); isRunning = false; updateTimerUI(); }
+      else {
+        if (remainingSeconds === 0) remainingSeconds = 30;
+        timerFinished = false; isRunning = true; updateTimerUI();
+        timerInterval = setInterval(function () {
+          remainingSeconds--;
+          if (remainingSeconds <= 0) { remainingSeconds = 0; clearInterval(timerInterval); isRunning = false; timerFinished = true; playTone(); }
+          updateTimerUI();
+        }, 1000);
+      }
+    });
+    document.getElementById("timerResetBtn").addEventListener("click", function () { clearInterval(timerInterval); isRunning = false; timerFinished = false; remainingSeconds = 30; updateTimerUI(); });
+
+    renderDashboard();
+    updateTimerUI();
+  </script>
+</body>
+</html>
