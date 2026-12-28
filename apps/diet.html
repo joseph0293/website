@@ -410,7 +410,7 @@
     html:not(.dark) .nav { background: rgba(255, 255, 255, 0.94); }
     .nav-inner {
       width: 100%; max-width: 720px;
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
     }
     .nav-btn {
       background: none; border: none; color: var(--subtle);
@@ -616,59 +616,6 @@
       <div class="food-grid" id="foodList"></div>
     </section>
 
-    <!-- CALCULATOR VIEW -->
-    <section id="view-calc" class="view">
-      <div class="card">
-        <div class="seg">
-          <button id="calcModePieces" class="active">By Pieces</button>
-          <button id="calcModeGrams">By g / tsp</button>
-        </div>
-
-        <div class="form-grid">
-          <div class="field" style="grid-column:1 / -1">
-            <label>Food Name</label>
-            <input type="text" id="calcName" placeholder="e.g. Crackers" />
-          </div>
-          <div class="field">
-            <label id="calcRefLbl">Label Qty (pcs)</label>
-            <select id="calcRef"></select>
-          </div>
-          <div class="field">
-            <label id="calcAteLbl">You Ate (pcs)</label>
-            <select id="calcAte"></select>
-          </div>
-          <div class="field">
-            <label>Label Calories</label>
-            <select id="calcCal"></select>
-          </div>
-          <div class="field">
-            <label>Label Protein (g)</label>
-            <select id="calcPro"></select>
-          </div>
-          <div class="field">
-            <label>Label Carbs (g)</label>
-            <select id="calcCarb"></select>
-          </div>
-          <div class="field">
-            <label>Label Sodium (mg)</label>
-            <select id="calcSod"></select>
-          </div>
-        </div>
-
-        <div class="bmi-box" style="margin-bottom:10px">
-          <div>
-            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Result</div>
-            <div id="calcResultText" style="font-size:13px;font-weight:700;margin-top:2px;">0 kcal · 0 g P · 0 g C · 0 mg Na</div>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-primary" id="calcLogBtn" style="flex:1">Log Now</button>
-          <button class="btn btn-secondary" id="calcSaveLibBtn" style="flex:1">Save Food</button>
-        </div>
-      </div>
-    </section>
-
     <!-- CALENDAR VIEW -->
     <section id="view-cal" class="view">
       <div class="card">
@@ -678,6 +625,11 @@
           <button class="btn btn-secondary" id="calNext" style="height:32px;padding:0 10px">&gt;</button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);font-weight:600;">
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="width:7px;height:7px;background:var(--sodium-high);"></span>High Na (&gt; limit)</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="width:7px;height:7px;background:var(--sodium-warn);"></span>Near Na (80–100%)</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="width:7px;height:7px;background:var(--cal);"></span>Unhealthy / &gt;500mg Na item</span>
+        </div>
       </div>
 
       <div class="card">
@@ -729,7 +681,7 @@
       <div id="weightHistory"></div>
     </section>
 
-    <div class="footer-note">Local storage · Offline ready</div>
+    <div class="footer-note">Generated with Gemini by Sunit J</div>
   </div>
 
   <!-- Bottom Navigation -->
@@ -742,10 +694,6 @@
       <button class="nav-btn" data-view="foods">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         Foods
-      </button>
-      <button class="nav-btn" data-view="calc">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line></svg>
-        Calc
       </button>
       <button class="nav-btn" data-view="cal">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -821,7 +769,11 @@
         <label>Category (select one)</label>
         <div class="cat-picker" id="cfCatPicker"></div>
       </div>
-      <button class="btn btn-primary" id="cfSaveBtn" style="width:100%">Save &amp; Log</button>
+      <div id="cfAddActions" style="display:flex;gap:8px">
+        <button class="btn btn-primary" id="cfLogNowBtn" style="flex:1">Log Now</button>
+        <button class="btn btn-secondary" id="cfSaveOnlyBtn" style="flex:1">Save Food</button>
+      </div>
+      <button class="btn btn-primary" id="cfSaveEditBtn" style="width:100%;display:none">Save Changes</button>
     </div>
   </div>
 
@@ -1123,7 +1075,6 @@
       var titles = {
         home: DAYS[now.getDay()],
         foods: "Foods",
-        calc: "Calculator",
         cal: "Calendar",
         weight: "Weight"
       };
@@ -1481,7 +1432,8 @@
       editingFoodId = null;
       editingIsCustom = false;
       document.getElementById("cfModalTitle").textContent = "Custom Food";
-      document.getElementById("cfSaveBtn").textContent = "Save & Log";
+      document.getElementById("cfAddActions").style.display = "flex";
+      document.getElementById("cfSaveEditBtn").style.display = "none";
       document.getElementById("cfName").value = "";
       document.getElementById("cfAmt").value = "100";
       document.getElementById("cfCal").value = "150";
@@ -1498,7 +1450,8 @@
       editingFoodId = food.id;
       editingIsCustom = state.customFoods.some(function(x) { return x.id === food.id; });
       document.getElementById("cfModalTitle").textContent = "Edit Food";
-      document.getElementById("cfSaveBtn").textContent = "Save Changes";
+      document.getElementById("cfAddActions").style.display = "none";
+      document.getElementById("cfSaveEditBtn").style.display = "inline-flex";
       document.getElementById("cfName").value = food.name;
       document.getElementById("cfAmt").value = String(food.amt);
       document.getElementById("cfCal").value = String(food.cal);
@@ -1515,11 +1468,11 @@
     document.getElementById("cfUnitTsp").addEventListener("click", function() { setCfUnit("tsp"); });
     document.getElementById("openCustomFoodBtn").addEventListener("click", openAddFoodModal);
 
-    document.getElementById("cfSaveBtn").addEventListener("click", function() {
+    function getCfPayload() {
       var name = document.getElementById("cfName").value.trim() || "Custom Food";
       var amt = parseDecimalInput("cfAmt", 100);
       if (amt <= 0) amt = 100;
-      var payload = {
+      return {
         name: name,
         cat: cfCatVal,
         amt: amt,
@@ -1530,36 +1483,26 @@
         sod: parseDecimalInput("cfSod", 0),
         unhealthy: false
       };
+    }
 
-      if (editingFoodId) {
-        if (editingIsCustom) {
-          state.customFoods = state.customFoods.map(function(f) {
-            if (f.id !== editingFoodId) return f;
-            return {
-              id: f.id,
-              name: payload.name,
-              cat: payload.cat,
-              amt: payload.amt,
-              unit: payload.unit,
-              cal: payload.cal,
-              pro: payload.pro,
-              carb: payload.carb,
-              sod: payload.sod,
-              unhealthy: f.unhealthy
-            };
-          });
-        } else {
-          if (!state.foodOverrides) state.foodOverrides = {};
-          var orig = COMMON_FOODS.find(function(x) { return x.id === editingFoodId; });
-          payload.unhealthy = orig ? !!orig.unhealthy : false;
-          state.foodOverrides[editingFoodId] = payload;
-        }
-        saveState();
-        closeModal("customModal");
-        renderFoods();
-        return;
-      }
+    document.getElementById("cfLogNowBtn").addEventListener("click", function() {
+      var payload = getCfPayload();
+      var tk = todayKey();
+      if (!state.logs[tk]) state.logs[tk] = [];
+      state.logs[tk].push({
+        id: "e-" + Date.now(),
+        name: payload.name, amt: payload.amt, unit: payload.unit,
+        cal: payload.cal, pro: payload.pro, carb: payload.carb, sod: payload.sod,
+        unhealthy: false, time: nowTime()
+      });
+      saveState();
+      document.getElementById("cfName").value = "";
+      closeModal("customModal");
+      switchView("home");
+    });
 
+    document.getElementById("cfSaveOnlyBtn").addEventListener("click", function() {
+      var payload = getCfPayload();
       var f = {
         id: "cf-" + Date.now(),
         name: payload.name,
@@ -1573,78 +1516,40 @@
         unhealthy: false
       };
       state.customFoods.unshift(f);
-      var tk = todayKey();
-      if (!state.logs[tk]) state.logs[tk] = [];
-      state.logs[tk].push({
-        id: "e-" + Date.now(),
-        name: f.name, amt: f.amt, unit: f.unit,
-        cal: f.cal, pro: f.pro, carb: f.carb, sod: f.sod,
-        unhealthy: false, time: nowTime()
-      });
       saveState();
       document.getElementById("cfName").value = "";
       closeModal("customModal");
-      switchView("home");
+      renderFoods();
     });
 
-    // ===== CALCULATOR =====
-    var calcMode = "pieces";
-    function updateCalcMode(mode) {
-      calcMode = mode;
-      document.getElementById("calcModePieces").classList.toggle("active", mode === "pieces");
-      document.getElementById("calcModeGrams").classList.toggle("active", mode === "grams");
-      var max = mode === "pieces" ? 50 : 500;
-      document.getElementById("calcRefLbl").textContent = mode === "pieces" ? "Label Qty (pcs)" : "Label Qty (g/tsp)";
-      document.getElementById("calcAteLbl").textContent = mode === "pieces" ? "You Ate (pcs)" : "You Ate (g/tsp)";
-      fillSelect("calcRef", 0.5, max, 0.5, mode === "pieces" ? 4 : 100);
-      fillSelect("calcAte", 0.5, max, 0.5, mode === "pieces" ? 3 : 65);
-      updateCalcResult();
-    }
-    function calcValues() {
-      var ref = parseFloat(document.getElementById("calcRef").value) || 1;
-      var ate = parseFloat(document.getElementById("calcAte").value) || 1;
-      var ratio = ate / ref;
-      return {
-        name: document.getElementById("calcName").value.trim() || "Calculated Food",
-        amt: ate,
-        unit: calcMode === "pieces" ? "pcs" : "g",
-        cal: Math.round((parseFloat(document.getElementById("calcCal").value) || 0) * ratio),
-        pro: Math.round((parseFloat(document.getElementById("calcPro").value) || 0) * ratio * 10)/10,
-        carb: Math.round((parseFloat(document.getElementById("calcCarb").value) || 0) * ratio * 10)/10,
-        sod: Math.round((parseFloat(document.getElementById("calcSod").value) || 0) * ratio)
-      };
-    }
-    function updateCalcResult() {
-      var r = calcValues();
-      document.getElementById("calcResultText").textContent =
-        r.cal + " kcal · " + r.pro + " g P · " + r.carb + " g C · " + r.sod + " mg Na";
-    }
-    document.getElementById("calcModePieces").addEventListener("click", function() { updateCalcMode("pieces"); });
-    document.getElementById("calcModeGrams").addEventListener("click", function() { updateCalcMode("grams"); });
-    ["calcRef","calcAte","calcCal","calcPro","calcCarb","calcSod"].forEach(function(id) {
-      document.getElementById(id).addEventListener("change", updateCalcResult);
-    });
-    document.getElementById("calcLogBtn").addEventListener("click", function() {
-      var r = calcValues();
-      var tk = todayKey();
-      if (!state.logs[tk]) state.logs[tk] = [];
-      state.logs[tk].push({
-        id: "e-" + Date.now(), name: r.name, amt: r.amt, unit: r.unit,
-        cal: r.cal, pro: r.pro, carb: r.carb, sod: r.sod,
-        unhealthy: false, time: nowTime()
-      });
+    document.getElementById("cfSaveEditBtn").addEventListener("click", function() {
+      if (!editingFoodId) return;
+      var payload = getCfPayload();
+      if (editingIsCustom) {
+        state.customFoods = state.customFoods.map(function(f) {
+          if (f.id !== editingFoodId) return f;
+          return {
+            id: f.id,
+            name: payload.name,
+            cat: payload.cat,
+            amt: payload.amt,
+            unit: payload.unit,
+            cal: payload.cal,
+            pro: payload.pro,
+            carb: payload.carb,
+            sod: payload.sod,
+            unhealthy: f.unhealthy
+          };
+        });
+      } else {
+        if (!state.foodOverrides) state.foodOverrides = {};
+        var orig = COMMON_FOODS.find(function(x) { return x.id === editingFoodId; });
+        payload.unhealthy = orig ? !!orig.unhealthy : false;
+        state.foodOverrides[editingFoodId] = payload;
+      }
       saveState();
-      switchView("home");
-    });
-    document.getElementById("calcSaveLibBtn").addEventListener("click", function() {
-      var r = calcValues();
-      state.customFoods.unshift({
-        id: "cf-" + Date.now(), name: r.name, cat: "Snacks & Condiments",
-        amt: r.amt, unit: r.unit === "pcs" ? "g" : r.unit,
-        cal: r.cal, pro: r.pro, carb: r.carb, sod: r.sod, unhealthy: false
-      });
-      saveState();
-      switchView("foods");
+      closeModal("customModal");
+      renderFoods();
     });
 
     // ===== CALENDAR & COMPARE =====
@@ -1666,6 +1571,16 @@
       var s = ["th", "st", "nd", "rd"];
       var v = n % 100;
       return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function weightAsOfDate(dk) {
+      if (!state.weights.length) return null;
+      var eligible = state.weights.filter(function(w) { return w.date <= dk; });
+      if (!eligible.length) return null;
+      eligible.sort(function(a, b) {
+        return (a.date + a.time).localeCompare(b.date + b.time);
+      });
+      return eligible[eligible.length - 1];
     }
 
     function formatCompareDate(dk) {
@@ -1722,12 +1637,15 @@
           cp.innerHTML += '<div class="compare-box"><div class="empty" style="padding:12px">Tap a date</div></div>';
         } else {
           var dt = dayTotals(dk);
+          var wObj = weightAsOfDate(dk);
+          var wStr = wObj ? ((state.unit === "lbs" ? (wObj.kg * 2.20462).toFixed(1) : wObj.kg.toFixed(1)) + " " + state.unit) : "--";
           cp.innerHTML +=
             '<div class="compare-box">' +
               '<h3>' + formatCompareDate(dk) + '</h3>' +
               '<div class="stat-line"><span>Protein</span><b>' + Math.round(dt.pro*10)/10 + ' g</b></div>' +
               '<div class="stat-line"><span>Calories</span><b>' + Math.round(dt.cal) + '</b></div>' +
               '<div class="stat-line"><span>Sodium</span><b>' + Math.round(dt.sod) + ' mg</b></div>' +
+              '<div class="stat-line"><span>Weight</span><b>' + wStr + '</b></div>' +
             '</div>';
         }
       }
@@ -1863,11 +1781,6 @@
     });
 
     // ===== INIT DROPDOWNS =====
-    fillSelect("calcCal", 0, 1000, 5, 120);
-    fillSelect("calcPro", 0, 100, 0.5, 2);
-    fillSelect("calcCarb", 0, 150, 0.5, 20);
-    fillSelect("calcSod", 0, 2000, 5, 150);
-    updateCalcMode("pieces");
     switchView("home");
   </script>
 </body>
