@@ -763,6 +763,7 @@
           <label>Unit</label>
           <div class="unit-switch" role="group" aria-label="Serving Unit">
             <button type="button" id="cfUnitG" class="active">g</button>
+            <button type="button" id="cfUnitMl">ml</button>
             <button type="button" id="cfUnitTsp">tsp</button>
           </div>
         </div>
@@ -1364,7 +1365,7 @@
       if (f.unhealthy) badges += '<span class="tag-bad">Unhealthy</span>';
       document.getElementById("logModalBadges").innerHTML = badges;
       document.getElementById("logModalQtyLbl").textContent = "Amount (" + f.unit + ")";
-      var maxAmt = f.unit === "tsp" ? 20 : 500;
+      var maxAmt = f.unit === "tsp" ? 20 : (f.unit === "ml" ? 1000 : 500);
       var step = 0.5;
       var sel = document.getElementById("logModalQty");
       sel.innerHTML = "";
@@ -1419,8 +1420,11 @@
     var editingIsCustom = false;
 
     function setCfUnit(u) {
-      cfUnitVal = (u === "tsp") ? "tsp" : "g";
+      if (u === "tsp") cfUnitVal = "tsp";
+      else if (u === "ml") cfUnitVal = "ml";
+      else cfUnitVal = "g";
       document.getElementById("cfUnitG").classList.toggle("active", cfUnitVal === "g");
+      document.getElementById("cfUnitMl").classList.toggle("active", cfUnitVal === "ml");
       document.getElementById("cfUnitTsp").classList.toggle("active", cfUnitVal === "tsp");
     }
 
@@ -1476,13 +1480,14 @@
       document.getElementById("cfPro").value = String(food.pro);
       document.getElementById("cfCarb").value = String(food.carb);
       document.getElementById("cfSod").value = String(food.sod);
-      setCfUnit(food.unit === "tsp" ? "tsp" : "g");
+      setCfUnit(food.unit === "tsp" ? "tsp" : (food.unit === "ml" ? "ml" : "g"));
       cfCatVal = EIGHT_CATS.indexOf(food.cat) >= 0 ? food.cat : EIGHT_CATS[0];
       renderCfCatPicker();
       openModal("customModal");
     }
 
     document.getElementById("cfUnitG").addEventListener("click", function() { setCfUnit("g"); });
+    document.getElementById("cfUnitMl").addEventListener("click", function() { setCfUnit("ml"); });
     document.getElementById("cfUnitTsp").addEventListener("click", function() { setCfUnit("tsp"); });
     document.getElementById("openCustomFoodBtn").addEventListener("click", openAddFoodModal);
 
