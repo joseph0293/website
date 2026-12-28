@@ -364,8 +364,17 @@
     .cal-cell.selected { border-color: var(--cal); background: var(--cal-soft); }
     .cal-day-num { font-size: 11px; font-weight: 800; }
     .cal-nums { font-size: 9px; font-weight: 700; color: var(--muted); line-height: 1.2; }
-    .dot-row { display: flex; gap: 3px; margin-top: 2px; }
-    .dot { width: 5px; height: 5px; border-radius: 50%; }
+    .dot-row { display: flex; align-items: center; gap: 4px; margin-top: 2px; min-height: 7px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .tri {
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 7px solid transparent;
+      display: inline-block;
+      flex-shrink: 0;
+    }
 
     /* Segmented Toggle */
     .seg {
@@ -625,10 +634,19 @@
           <button class="btn btn-secondary" id="calNext" style="height:32px;padding:0 10px">&gt;</button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);font-weight:600;">
-          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="width:7px;height:7px;background:var(--sodium-high);"></span>High Na (&gt; limit)</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="width:7px;height:7px;background:var(--sodium-warn);"></span>Near Na (80–100%)</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="width:7px;height:7px;background:var(--cal);"></span>Unhealthy / &gt;500mg Na item</span>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);font-weight:600;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <span style="color:var(--text);font-weight:700;">Daily Na:</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;"><span class="dot" style="width:7px;height:7px;background:var(--sodium-ok);"></span>&le;60%</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;"><span class="dot" style="width:7px;height:7px;background:var(--sodium-warn);"></span>60–80%</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;"><span class="dot" style="width:7px;height:7px;background:var(--cal);"></span>80–100%</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;"><span class="dot" style="width:7px;height:7px;background:var(--sodium-high);"></span>&ge;100%</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <span style="color:var(--text);font-weight:700;">Max Item Na:</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;"><span class="tri" style="border-bottom-color:var(--sodium-warn);"></span>150–349 mg</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;"><span class="tri" style="border-bottom-color:var(--sodium-high);"></span>350+ mg</span>
+          </div>
         </div>
       </div>
 
@@ -1559,10 +1577,10 @@
 
     function dayTotals(dk) {
       var logs = state.logs[dk] || [];
-      var t = { cal: 0, pro: 0, carb: 0, sod: 0, bad: false };
+      var t = { cal: 0, pro: 0, carb: 0, sod: 0, maxItemSod: 0, hasLogs: logs.length > 0 };
       logs.forEach(function(x) {
         t.cal += x.cal; t.pro += x.pro; t.carb += x.carb; t.sod += x.sod;
-        if (x.unhealthy || x.sod > 500) t.bad = true;
+        if (x.sod > t.maxItemSod) t.maxItemSod = x.sod;
       });
       return t;
     }
@@ -1609,9 +1627,19 @@
           var cell = document.createElement("div");
           cell.className = "cal-cell" + (dk === tk ? " today" : "") + (compareDates.indexOf(dk) >= 0 ? " selected" : "");
           var dots = "";
-          if (t.sod > state.goals.sod) dots += '<span class="dot" style="background:var(--sodium-high)"></span>';
-          else if (t.sod >= state.goals.sod * 0.8) dots += '<span class="dot" style="background:var(--sodium-warn)"></span>';
-          if (t.bad) dots += '<span class="dot" style="background:var(--cal)"></span>';
+          if (t.hasLogs && t.sod > 0) {
+            var sodPct = (t.sod / state.goals.sod) * 100;
+            var dotColor = "var(--sodium-ok)";
+            if (sodPct >= 100) dotColor = "var(--sodium-high)";
+            else if (sodPct > 80) dotColor = "var(--cal)";
+            else if (sodPct > 60) dotColor = "var(--sodium-warn)";
+            dots += '<span class="dot" style="background:' + dotColor + '"></span>';
+          }
+          if (t.maxItemSod >= 350) {
+            dots += '<span class="tri" style="border-bottom-color:var(--sodium-high)"></span>';
+          } else if (t.maxItemSod >= 150) {
+            dots += '<span class="tri" style="border-bottom-color:var(--sodium-warn)"></span>';
+          }
           cell.innerHTML =
             '<div class="cal-day-num">' + day + '</div>' +
             (t.pro > 0 ? '<div class="cal-nums">' + Math.round(t.pro) + 'P</div>' : '') +
