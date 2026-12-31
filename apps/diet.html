@@ -560,6 +560,94 @@
       .food-grid .list-item,
       .food-grid .swipe-row { margin-bottom: 0; }
     }
+
+    .search-wrap { position: relative; flex: 1; display: flex; align-items: center; }
+    .search-wrap input[type="search"] { padding-right: 34px; }
+    .search-clear {
+      position: absolute; right: 6px; width: 24px; height: 24px;
+      border-radius: 50%; border: none; background: var(--pill-bg);
+      color: var(--muted); font-size: 14px; font-weight: 800;
+      cursor: pointer; display: none; align-items: center; justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+
+    .macro-filters {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+    }
+    .macro-chip {
+      padding: 5px 11px; border-radius: 10px;
+      border: 1px dashed var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 11px; font-weight: 800;
+      letter-spacing: 0.02em; cursor: pointer;
+    }
+    .macro-chip.active-pro { border-style: solid; border-color: var(--protein); background: var(--protein-soft); color: var(--protein); }
+    .macro-chip.active-cal { border-style: solid; border-color: var(--cal); background: var(--cal-soft); color: var(--cal); }
+    .macro-chip.active-sod { border-style: solid; border-color: var(--sodium-high); background: rgba(255,69,58,0.16); color: var(--sodium-high); }
+
+    .insight-line {
+      margin-top: 8px; padding: 9px 11px; border-radius: 12px;
+      background: var(--surface-2); border-left: 3px solid var(--protein);
+      font-size: 12px; font-weight: 600; color: var(--text);
+    }
+    .cal-stats-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .chart-meta {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+      font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px;
+    }
+    .chart-point-lbl {
+      font-size: 8px; font-weight: 700; fill: var(--muted);
+    }
+    .meas-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+    }
+    @media (max-width: 500px) { .meas-grid { grid-template-columns: 1fr; } }
+
+
+    .meas-card-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .meas-card-grid { grid-template-columns: 1fr; } }
+    .meas-input-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .meas-card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .meas-title-wrap {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+    }
+    .meas-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--cal-soft); color: var(--cal);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .meas-label { font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .meas-carry {
+      font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+      background: var(--protein-soft); color: var(--protein); text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .meas-input-row {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .meas-big-input {
+      width: 100%; height: 46px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 0 12px;
+      font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .meas-unit-tag {
+      font-size: 13px; font-weight: 800; color: var(--muted); min-width: 22px; text-align: center;
+    }
+    .meas-tip {
+      font-size: 11px; color: var(--muted); line-height: 1.35; font-weight: 500;
+    }
+
   </style>
 </head>
 <body>
@@ -640,7 +728,7 @@
             </div>
             <div class="split-big" id="homeWeightVal">-- kg</div>
           </div>
-          <div class="split-sub">Log in Weight tab</div>
+          <div class="split-sub">Log in Body tab</div>
         </div>
       </div>
 
@@ -652,11 +740,19 @@
 
     <!-- FOODS VIEW -->
     <section id="view-foods" class="view">
-      <div class="sec-head" style="margin-top:0">
-        <input type="search" id="foodSearch" placeholder="Search foods..." style="flex:1;margin-right:8px;" />
+      <div class="sec-head" style="margin-top:0;gap:8px;">
+        <div class="search-wrap">
+          <input type="search" id="foodSearch" placeholder="Search foods..." />
+          <button type="button" class="search-clear" id="foodSearchClear" aria-label="Clear search">&times;</button>
+        </div>
         <button class="btn btn-primary" id="openCustomFoodBtn">+ Custom</button>
       </div>
       <div class="chips stacked-cats" id="foodChips"></div>
+      <div class="macro-filters" id="macroFilters">
+        <button type="button" class="macro-chip" data-macro="pro">High Protein (&ge;20g/100)</button>
+        <button type="button" class="macro-chip" data-macro="cal">High Calories (&ge;250/100)</button>
+        <button type="button" class="macro-chip" data-macro="sod">High Sodium (&ge;400mg/100)</button>
+      </div>
       <div class="swipe-hint">Tap Add to log · Swipe left to delete · Press &amp; hold to edit</div>
       <div class="food-grid" id="foodList"></div>
     </section>
@@ -687,66 +783,93 @@
       </div>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-          <span class="sec-title" id="compareTitle" style="margin:0">Compare Days</span>
-          <button type="button" class="toggle-pill" id="compareToggleBtn" aria-pressed="false">Compare: OFF</button>
+        <div class="seg" id="calSubTabs" style="margin-bottom:10px;">
+          <button type="button" id="calTabFoods" class="active">Foods Logged</button>
+          <button type="button" id="calTabCompare">Compare Days</button>
         </div>
-        <div class="item-meta" id="compareHint" style="margin-bottom:8px;">Turn Compare ON to select up to 2 dates.</div>
-        <div class="compare-grid" id="comparePanel" style="display:none;"></div>
-      </div>
 
-      <div class="card" id="selectedDayCard">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div>
-            <div class="sec-title" style="margin:0">Foods Logged</div>
-            <div class="item-meta" id="selectedDayDate" style="margin-top:2px;"></div>
-          </div>
+        <div id="compareSection" style="display:none;">
+          <div class="item-meta" id="compareHint" style="margin-bottom:8px;">Tap up to 2 dates on the calendar to compare.</div>
+          <div class="compare-grid" id="comparePanel"></div>
         </div>
-        <div id="selectedDayLogs"></div>
+
+        <div id="selectedDayCard">
+          <div style="margin-bottom:8px;">
+            <div class="item-meta" id="selectedDayDate" style="margin-top:0;"></div>
+            <div class="cal-stats-row" id="selectedDayStats"></div>
+            <div class="insight-line" id="selectedDayInsight"></div>
+          </div>
+          <div id="selectedDayLogs"></div>
+        </div>
       </div>
     </section>
 
-    <!-- WEIGHT + BMI VIEW -->
+    <!-- BODY VIEW (WEIGHT + BMI + MEASUREMENTS) -->
     <section id="view-weight" class="view">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <span class="sec-title" style="margin:0">Weight Log</span>
-          <div class="seg" style="margin:0;width:110px">
-            <button id="unitKg" class="active">kg</button>
-            <button id="unitLbs">lbs</button>
-          </div>
-        </div>
-        <div class="inline-select-row">
-          <select id="weightTabSel"></select>
-          <button class="btn btn-primary" id="weightTabSave">Save</button>
-        </div>
-        <div id="weightChart" style="margin-top:12px"></div>
+      <div class="seg" id="bodySubTabs">
+        <button type="button" id="bodyTabWeight" class="active">Weight &amp; BMI</button>
+        <button type="button" id="bodyTabMeas">Measurements</button>
       </div>
 
-      <!-- BMI Calculator -->
-      <div class="card">
-        <div class="sec-title" style="margin-bottom:8px">BMI Calculator</div>
-        <div class="form-grid" style="margin-bottom:0">
-          <div class="field">
-            <label>Height (cm)</label>
-            <select id="bmiHeight"></select>
+      <div id="bodyWeightPanel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span class="sec-title" style="margin:0">Weight Log</span>
+            <div class="seg" style="margin:0;width:110px">
+              <button id="unitKg" class="active">kg</button>
+              <button id="unitLbs">lbs</button>
+            </div>
           </div>
-          <div class="field">
-            <label>Weight (<span id="bmiWtUnit">kg</span>)</label>
-            <select id="bmiWeight"></select>
+          <div class="inline-select-row">
+            <select id="weightTabSel"></select>
+            <button class="btn btn-primary" id="weightTabSave">Save</button>
+          </div>
+          <div id="weightChart" style="margin-top:12px"></div>
+        </div>
+
+        <!-- BMI Calculator -->
+        <div class="card">
+          <div class="sec-title" style="margin-bottom:8px">BMI Calculator</div>
+          <div class="form-grid" style="margin-bottom:0">
+            <div class="field">
+              <label>Height (cm)</label>
+              <select id="bmiHeight"></select>
+            </div>
+            <div class="field">
+              <label>Weight (<span id="bmiWtUnit">kg</span>)</label>
+              <select id="bmiWeight"></select>
+            </div>
+          </div>
+          <div class="bmi-box">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">BMI</div>
+              <div class="bmi-score" id="bmiScore">--</div>
+            </div>
+            <span class="warn-badge badge-ok" id="bmiCat">--</span>
           </div>
         </div>
-        <div class="bmi-box">
-          <div>
-            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">BMI</div>
-            <div class="bmi-score" id="bmiScore">--</div>
-          </div>
-          <span class="warn-badge badge-ok" id="bmiCat">--</span>
-        </div>
+
+        <div class="sec-title" style="margin-bottom:6px">History</div>
+        <div id="weightHistory"></div>
       </div>
 
-      <div class="sec-title" style="margin-bottom:6px">History</div>
-      <div id="weightHistory"></div>
+      <div id="bodyMeasPanel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span class="sec-title" style="margin:0">Body Measurements</span>
+            <div class="seg" style="margin:0;width:110px">
+              <button id="measUnitCm" class="active">cm</button>
+              <button id="measUnitIn">in</button>
+            </div>
+          </div>
+          <div class="meas-card-grid" id="measInputGrid"></div>
+          <button class="btn btn-primary" id="saveMeasBtn" style="width:100%;">Save Measurements</button>
+        </div>
+
+        <div id="measChartsWrap"></div>
+        <div class="sec-title" style="margin-bottom:6px">Measurement History</div>
+        <div id="measHistory"></div>
+      </div>
     </section>
 
     <div class="footer-note">Generated with Gemini by Sunit J</div>
@@ -769,7 +892,7 @@
       </button>
       <button class="nav-btn" data-view="weight">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-        Weight
+        Body
       </button>
     </div>
   </nav>
@@ -1018,7 +1141,9 @@
         weights: [],   // [ { date, time, kg } ]
         customFoods: [],
         foodOverrides: {},
-        deletedFoodIds: []
+        deletedFoodIds: [],
+        measUnit: "cm",
+        measurements: []
       };
     }
     var state = loadState();
@@ -1156,7 +1281,7 @@
         home: DAYS[now.getDay()],
         foods: "Foods",
         cal: "Calendar",
-        weight: "Weight"
+        weight: "Body"
       };
       document.getElementById("pageTitle").textContent = titles[v];
       document.getElementById("pageSub").textContent = MONTHS[now.getMonth()].slice(0,3) + " " + now.getDate() + ", " + now.getFullYear();
@@ -1294,13 +1419,23 @@
         chips.appendChild(b);
       });
 
-      var q = document.getElementById("foodSearch").value.trim().toLowerCase();
+      var qInput = document.getElementById("foodSearch");
+      var clearBtn = document.getElementById("foodSearchClear");
+      var q = qInput.value.trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle("visible", q.length > 0);
       var list = document.getElementById("foodList");
       list.innerHTML = "";
       var filtered = allFoods().filter(function(f) {
         var catOk = selectedCat === "All" || f.cat === selectedCat;
         var qOk = !q || f.name.toLowerCase().indexOf(q) >= 0;
-        return catOk && qOk;
+        if (!catOk || !qOk) return false;
+        var amtNorm = f.unit === "tsp" ? (f.amt * 5) : f.amt;
+        if (!amtNorm || amtNorm <= 0) return false;
+        var factor = 100 / amtNorm;
+        if (macroFilters.pro && (f.pro * factor) < 20) return false;
+        if (macroFilters.cal && (f.cal * factor) < 250) return false;
+        if (macroFilters.sod && (f.sod * factor) < 400) return false;
+        return true;
       });
       if (!filtered.length) {
         list.innerHTML = '<div class="empty">No matches.</div>';
@@ -1414,7 +1549,22 @@
         list.appendChild(wrap);
       });
     }
+    var macroFilters = { pro: false, cal: false, sod: false };
+    document.querySelectorAll(".macro-chip").forEach(function(chip) {
+      chip.addEventListener("click", function() {
+        var key = chip.getAttribute("data-macro");
+        macroFilters[key] = !macroFilters[key];
+        chip.classList.toggle("active-pro", macroFilters.pro && key === "pro");
+        chip.classList.toggle("active-cal", macroFilters.cal && key === "cal");
+        chip.classList.toggle("active-sod", macroFilters.sod && key === "sod");
+        renderFoods();
+      });
+    });
     document.getElementById("foodSearch").addEventListener("input", renderFoods);
+    document.getElementById("foodSearchClear").addEventListener("click", function() {
+      document.getElementById("foodSearch").value = "";
+      renderFoods();
+    });
 
     // ===== LOG MODAL =====
     var activeFood = null;
@@ -1731,11 +1881,36 @@
         })(d);
       }
 
-      // Selected Day Foods list (hidden in compare mode)
+      // Sub-tabs: Foods Logged vs Compare Days
+      var tabFoods = document.getElementById("calTabFoods");
+      var tabCompare = document.getElementById("calTabCompare");
+      var cmpSec = document.getElementById("compareSection");
       var selCard = document.getElementById("selectedDayCard");
+      if (tabFoods && tabCompare) {
+        tabFoods.classList.toggle("active", !compareMode);
+        tabCompare.classList.toggle("active", compareMode);
+      }
+      if (cmpSec) cmpSec.style.display = compareMode ? "block" : "none";
       if (selCard) selCard.style.display = compareMode ? "none" : "block";
+
+      // Selected Day Foods list
       var selLogs = state.logs[selectedDate] || [];
+      var selTot = dayTotals(selectedDate);
+      var peakItem = null;
+      selLogs.forEach(function(it) {
+        if (!peakItem || it.sod > peakItem.sod) peakItem = it;
+      });
       document.getElementById("selectedDayDate").textContent = formatCompareDate(selectedDate);
+      var statsEl = document.getElementById("selectedDayStats");
+      if (statsEl) {
+        var peakTxt = peakItem ? (peakItem.name + " (" + Math.round(peakItem.sod) + "mg)") : "None";
+        statsEl.innerHTML =
+          '<span class="pill">' + Math.round(selTot.cal) + ' kcal</span>' +
+          '<span class="pill">' + (Math.round(selTot.pro * 10) / 10) + 'g protein</span>' +
+          '<span class="pill">Peak Na: ' + peakTxt + '</span>';
+      }
+      var insEl = document.getElementById("selectedDayInsight");
+      if (insEl) insEl.textContent = getDayInsight(selLogs, selTot, state.goals);
 
       var selWrap = document.getElementById("selectedDayLogs");
       selWrap.innerHTML = "";
@@ -1815,8 +1990,48 @@
     document.getElementById("calNext").addEventListener("click", function() {
       calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar();
     });
-    document.getElementById("compareToggleBtn").addEventListener("click", function() {
-      compareMode = !compareMode;
+    function getDayInsight(logs, tot, goals) {
+      if (!logs.length) return "No meals logged yet — start with a lean protein source and fiber-rich produce to anchor satiety.";
+      var unhealthyCount = logs.filter(function(x) { return x.unhealthy; }).length;
+      var proRatio = tot.pro / Math.max(1, goals.pro);
+      var calRatio = tot.cal / Math.max(1, goals.cal);
+      var sodRatio = tot.sod / Math.max(1, goals.sod);
+      var avgCalPerItem = tot.cal / logs.length;
+
+      if (sodRatio >= 1.25 && proRatio >= 0.9) return "High protein achieved, but excess sodium can promote transient water retention — balance with potassium-rich vegetables and water.";
+      if (sodRatio >= 1.0 && unhealthyCount >= 2) return "Multiple ultra-processed/high-sodium items logged — swap a future snack for whole foods to reduce blood-pressure load.";
+      if (sodRatio >= 1.0) return "Sodium exceeded your daily target — prioritize low-sodium fresh ingredients and herbs for remaining meals.";
+      if (sodRatio >= 0.8 && tot.cal < goals.cal * 0.7) return "Sodium is already near the ceiling on relatively low calories — choose unsalted proteins next.";
+      if (proRatio >= 1.0 && calRatio <= 1.05 && sodRatio < 0.8) return "Strong macro balance: protein target met within calorie and sodium guardrails for muscle retention.";
+      if (proRatio >= 1.15 && calRatio > 1.1) return "Protein and calories are both well above target — useful only during deliberate bulking phases.";
+      if (proRatio < 0.5 && calRatio >= 0.85) return "Calorie budget is mostly used with low protein — prioritize lean protein first tomorrow to protect lean mass.";
+      if (proRatio < 0.6 && logs.length >= 3) return "Protein intake is trailing across multiple meals — add Greek yogurt, eggs, tofu, or whey to hit leucine thresholds.";
+      if (calRatio > 1.2 && tot.carb > 220) return "Calorie surplus driven heavily by carbohydrates — pair future carb portions with fiber and protein to blunt glycemic swings.";
+      if (calRatio > 1.15) return "Above calorie goal today — a modest deficit over the next couple of days restores weekly energy balance.";
+      if (calRatio < 0.55 && logs.length >= 2) return "Very low energy intake so far — prolonged under-fueling can impair recovery and training output.";
+      if (tot.carb < 40 && tot.pro >= 0.8) return "Low-carbohydrate, higher-protein pattern — monitor electrolytes and fiber intake to support digestion.";
+      if (tot.carb > 180 && proRatio >= 0.8) return "Higher carbohydrate support alongside solid protein — well-suited for glycogen replenishment around resistance training.";
+      if (avgCalPerItem > 500) return "Energy-dense entries today — smaller portion sizes or broth-based sides can increase meal volume.";
+      if (unhealthyCount === 0 && sodRatio <= 0.75) return "Clean, minimally processed selections with controlled sodium — consistent with cardiometabolic guidelines.";
+      if (unhealthyCount >= 1 && proRatio >= 0.8) return "Protein goal is on track despite an indulgence — keep remaining choices nutrient-dense.";
+      if (logs.length === 1 && tot.cal > 600) return "Single large meal logged — spacing protein into 3–4 feedings supports muscle protein synthesis.";
+      if (proRatio >= 0.75 && calRatio <= 0.9) return "Good trajectory toward protein with room left in calories for vegetables or fruit.";
+      if (tot.sod > 1500 && tot.pro < 60) return "Moderate-to-high sodium with modest protein — favor unprocessed poultry, fish, or legumes next.";
+      if (calRatio >= 0.95 && calRatio <= 1.05) return "Right on target for daily energy balance.";
+      if (proRatio < 0.4) return "Early-day protein is low — aim for 25–40g of complete protein in your next meal.";
+      if (tot.sod < 400 && logs.length >= 3) return "Very low sodium intake — if sweating heavily in workouts, ensure adequate fluid and electrolyte balance.";
+      if (avgCalPerItem < 160 && logs.length >= 3) return "Light, lower-density meals so far — verify total energy meets your recovery needs.";
+      if (tot.carb >= 80 && tot.carb <= 160 && proRatio >= 0.7) return "Balanced moderate-carb and protein intake supporting steady blood glucose.";
+      return "Steady logging so far — keep aiming for adequate protein, fiber, and sodium moderation.";
+    }
+
+    document.getElementById("calTabFoods").addEventListener("click", function() {
+      compareMode = false;
+      compareDates = [];
+      renderCalendar();
+    });
+    document.getElementById("calTabCompare").addEventListener("click", function() {
+      compareMode = true;
       compareDates = [];
       renderCalendar();
     });
@@ -1834,26 +2049,16 @@
       fillSelect("bmiHeight", 120, 230, 0.5, state.heightCm || 175, function(v) { return v + " cm"; });
       updateBMI();
 
-      // Trend Chart SVG
+      // Trend Chart SVG with labels + summary
       var chart = document.getElementById("weightChart");
       var sorted = state.weights.slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
       if (sorted.length < 2) {
         chart.innerHTML = '<div class="empty" style="padding:10px">Log 2+ days to view trend.</div>';
       } else {
         var vals = sorted.map(function(w) { return state.unit === "lbs" ? w.kg * 2.20462 : w.kg; });
-        var minV = Math.min.apply(null, vals) - 1;
-        var maxV = Math.max.apply(null, vals) + 1;
-        var W = 320, H = 90, pad = 12;
-        var pts = vals.map(function(v, i) {
-          var x = pad + (i / (vals.length - 1)) * (W - pad * 2);
-          var y = H - pad - ((v - minV) / (maxV - minV)) * (H - pad * 2);
-          return x.toFixed(1) + "," + y.toFixed(1);
-        }).join(" ");
-        chart.innerHTML =
-          '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:90px">' +
-            '<polyline fill="none" stroke="var(--protein)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '"/>' +
-          '</svg>';
+        chart.innerHTML = buildLabeledTrendChart(sorted.map(function(w){ return w.date; }), vals, state.unit, "var(--protein)");
       }
+      renderMeasurementsTab();
 
       // History
       var hist = document.getElementById("weightHistory");
@@ -1898,6 +2103,204 @@
     });
     document.getElementById("unitLbs").addEventListener("click", function() {
       state.unit = "lbs"; saveState(); renderWeightTab(); renderHome();
+    });
+
+
+    function buildLabeledTrendChart(dates, vals, unit, color) {
+      var rawMin = Math.min.apply(null, vals);
+      var rawMax = Math.max.apply(null, vals);
+      var delta = vals[vals.length - 1] - vals[0];
+      var deltaStr = (delta >= 0 ? "+" : "") + delta.toFixed(1) + " " + unit;
+      var minV = rawMin - Math.max(0.5, (rawMax - rawMin) * 0.15);
+      var maxV = rawMax + Math.max(0.5, (rawMax - rawMin) * 0.15);
+      var W = Math.max(340, dates.length * 64), H = 128, padX = 28, padTop = 20, padBot = 28;
+      var coords = vals.map(function(v, i) {
+        var x = dates.length === 1 ? W / 2 : padX + (i / (dates.length - 1)) * (W - padX * 2);
+        var y = padTop + (1 - (v - minV) / (maxV - minV)) * (H - padTop - padBot);
+        return { x: x, y: y, v: v, d: dates[i].slice(5) };
+      });
+      var pts = coords.map(function(c) { return c.x.toFixed(1) + "," + c.y.toFixed(1); }).join(" ");
+      var markers = coords.map(function(c) {
+        return '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="3.5" fill="' + color + '"/>' +
+               '<text x="' + c.x.toFixed(1) + '" y="' + (c.y - 7).toFixed(1) + '" text-anchor="middle" class="chart-point-lbl">' + c.v.toFixed(1) + '</text>' +
+               '<text x="' + c.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" class="chart-point-lbl">' + c.d + '</text>';
+      }).join("");
+      return '<div class="chart-meta">' +
+               '<span>Min: ' + rawMin.toFixed(1) + ' ' + unit + '</span>' +
+               '<span>Max: ' + rawMax.toFixed(1) + ' ' + unit + '</span>' +
+               '<span>Change: ' + deltaStr + '</span>' +
+             '</div>' +
+             '<div style="overflow-x:auto;">' +
+               '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;min-width:' + W + 'px;height:128px">' +
+                 '<polyline fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '"/>' +
+                 markers +
+               '</svg>' +
+             '</div>';
+    }
+
+    var MEAS_FIELDS = [
+      {
+        key: "waist", label: "Waist", id: "mWaist",
+        tip: "Measure around your belly button, tape horizontal & snug (don't compress skin). Stand relaxed after a normal exhale.",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c0 4 2 6 2 8s-2 4-2 8"/><path d="M17 4c0 4-2 6-2 8s2 4 2 8"/><line x1="6" y1="12" x2="18" y2="12" stroke-dasharray="2 2"/></svg>'
+      },
+      {
+        key: "hips", label: "Hips", id: "mHips",
+        tip: "Measure around the widest part of your buttocks with feet together, keeping the tape level and not pulled tight.",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c0 3-3 5-3 9 0 3 2 5 2 7"/><path d="M16 4c0 3 3 5 3 9 0 3-2 5-2 7"/><line x1="4" y1="13" x2="20" y2="13" stroke-dasharray="2 2"/></svg>'
+      },
+      {
+        key: "biceps", label: "Upper arms (biceps)", id: "mBiceps",
+        tip: "Measure halfway between shoulder and elbow with arm relaxed at your side; measure both arms separately.",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17c0-4 2-7 6-7 2 0 4 1 5 3l2-1c1 3-1 6-5 6H6z"/><circle cx="12" cy="13" r="1"/></svg>'
+      },
+      {
+        key: "chest", label: "Chest", id: "mChest",
+        tip: "Wrap the tape around the fullest part of your chest with arms relaxed; measure after a normal exhale.",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7c2-2 5-2 7-1 2-1 5-1 7 1v6c0 3-3 5-7 6-4-1-7-3-7-6V7z"/><line x1="4" y1="11" x2="20" y2="11" stroke-dasharray="2 2"/></svg>'
+      },
+      {
+        key: "thighs", label: "Thighs", id: "mThighs",
+        tip: "Measure halfway between your hip crease and kneecap with leg relaxed; measure both thighs separately.",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h4l-1 16H7z"/><path d="M13 4h4v16h-3z"/><line x1="5" y1="11" x2="19" y2="11" stroke-dasharray="2 2"/></svg>'
+      },
+      {
+        key: "calves", label: "Calves", id: "mCalves",
+        tip: "Measure around the widest part of each calf while standing evenly on both feet with muscles relaxed.",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4c-1 3-2 5-1 8 1 2 1 5 1 8h6c0-3 0-6 1-8 1-3 0-5-1-8"/><line x1="6" y1="10" x2="18" y2="10" stroke-dasharray="2 2"/></svg>'
+      }
+    ];
+
+    function latestMeasValue(key) {
+      var list = (state.measurements || []).slice().sort(function(a, b) {
+        return a.date.localeCompare(b.date);
+      });
+      for (var i = list.length - 1; i >= 0; i--) {
+        if (typeof list[i][key] === "number" && !isNaN(list[i][key])) {
+          return { valCm: list[i][key], date: list[i].date };
+        }
+      }
+      return null;
+    }
+
+    function renderMeasurementsTab() {
+      var unit = state.measUnit || "cm";
+      var tk = todayKey();
+      document.getElementById("measUnitCm").classList.toggle("active", unit === "cm");
+      document.getElementById("measUnitIn").classList.toggle("active", unit === "in");
+
+      // Render visual input cards with SVG icons, carried-over values, and tips
+      var inputGrid = document.getElementById("measInputGrid");
+      inputGrid.innerHTML = "";
+      MEAS_FIELDS.forEach(function(mf) {
+        var latest = latestMeasValue(mf.key);
+        var valStr = "";
+        var badgeHtml = "";
+        if (latest) {
+          var disp = unit === "in" ? (latest.valCm / 2.54).toFixed(1) : latest.valCm.toFixed(1);
+          valStr = disp;
+          badgeHtml = '<span class="meas-carry">' + (latest.date === tk ? "TODAY" : "CARRIED") + '</span>';
+        }
+        var card = document.createElement("div");
+        card.className = "meas-input-card";
+        card.innerHTML =
+          '<div class="meas-card-top">' +
+            '<div class="meas-title-wrap">' +
+              '<span class="meas-icon">' + mf.svg + '</span>' +
+              '<span class="meas-label">' + mf.label + '</span>' +
+            '</div>' +
+            badgeHtml +
+          '</div>' +
+          '<div class="meas-input-row">' +
+            '<input type="text" inputmode="decimal" class="meas-big-input no-spin" id="' + mf.id + '" value="' + valStr + '" placeholder="0.0" />' +
+            '<span class="meas-unit-tag">' + unit + '</span>' +
+          '</div>' +
+          '<div class="meas-tip">' + mf.tip + '</div>';
+        inputGrid.appendChild(card);
+      });
+
+      var list = (state.measurements || []).slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
+
+      var chartsWrap = document.getElementById("measChartsWrap");
+      chartsWrap.innerHTML = "";
+      MEAS_FIELDS.forEach(function(mf) {
+        var series = list.filter(function(m) { return typeof m[mf.key] === "number" && !isNaN(m[mf.key]); });
+        if (series.length >= 2) {
+          var vals = series.map(function(m) { return unit === "in" ? m[mf.key] / 2.54 : m[mf.key]; });
+          var card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML =
+            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
+              '<span class="meas-icon" style="width:26px;height:26px;">' + mf.svg + '</span>' +
+              '<span class="sec-title" style="margin:0">' + mf.label + '</span>' +
+            '</div>' +
+            buildLabeledTrendChart(series.map(function(m){ return m.date; }), vals, unit, "var(--cal)");
+          chartsWrap.appendChild(card);
+        }
+      });
+
+      var hist = document.getElementById("measHistory");
+      if (!list.length) {
+        hist.innerHTML = '<div class="empty">No measurements logged yet.</div>';
+        return;
+      }
+      hist.innerHTML = "";
+      list.slice().reverse().forEach(function(m) {
+        var parts = [];
+        MEAS_FIELDS.forEach(function(mf) {
+          if (typeof m[mf.key] === "number" && !isNaN(m[mf.key])) {
+            var dv = unit === "in" ? (m[mf.key] / 2.54).toFixed(1) : m[mf.key].toFixed(1);
+            parts.push(mf.label.split(" (")[0] + ": " + dv + " " + unit);
+          }
+        });
+        hist.innerHTML +=
+          '<div class="list-item"><div class="item-main">' +
+            '<div class="item-title">' + m.date + '</div>' +
+            '<div class="item-meta">' + (parts.join(" · ") || "Saved") + '</div>' +
+          '</div></div>';
+      });
+    }
+
+    document.getElementById("bodyTabWeight").addEventListener("click", function() {
+      document.getElementById("bodyTabWeight").classList.add("active");
+      document.getElementById("bodyTabMeas").classList.remove("active");
+      document.getElementById("bodyWeightPanel").style.display = "block";
+      document.getElementById("bodyMeasPanel").style.display = "none";
+    });
+    document.getElementById("bodyTabMeas").addEventListener("click", function() {
+      document.getElementById("bodyTabMeas").classList.add("active");
+      document.getElementById("bodyTabWeight").classList.remove("active");
+      document.getElementById("bodyWeightPanel").style.display = "none";
+      document.getElementById("bodyMeasPanel").style.display = "block";
+      renderMeasurementsTab();
+    });
+    document.getElementById("measUnitCm").addEventListener("click", function() {
+      state.measUnit = "cm"; saveState(); renderMeasurementsTab();
+    });
+    document.getElementById("measUnitIn").addEventListener("click", function() {
+      state.measUnit = "in"; saveState(); renderMeasurementsTab();
+    });
+    document.getElementById("saveMeasBtn").addEventListener("click", function() {
+      var unit = state.measUnit || "cm";
+      var tk = todayKey();
+      if (!Array.isArray(state.measurements)) state.measurements = [];
+      var existing = state.measurements.find(function(m) { return m.date === tk; });
+      var entry = existing ? Object.assign({}, existing) : { date: tk, time: nowTime() };
+      entry.time = nowTime();
+      var any = false;
+      MEAS_FIELDS.forEach(function(mf) {
+        var el = document.getElementById(mf.id);
+        var raw = el ? parseFloat(el.value) : NaN;
+        if (!isNaN(raw) && raw > 0) {
+          entry[mf.key] = unit === "in" ? Math.round((raw * 2.54) * 10) / 10 : Math.round(raw * 10) / 10;
+          any = true;
+        }
+      });
+      if (!any) return;
+      state.measurements = state.measurements.filter(function(m) { return m.date !== tk; });
+      state.measurements.push(entry);
+      saveState();
+      renderMeasurementsTab();
     });
 
     // ===== GOALS & BACKUP =====
