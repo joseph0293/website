@@ -1945,18 +1945,15 @@
         });
       }
 
-      // Compare Toggle & Panel (fresh comparison each time)
-      var toggleBtn = document.getElementById("compareToggleBtn");
+      // Compare Panel (fresh comparison each time)
       var cp = document.getElementById("comparePanel");
       var ch = document.getElementById("compareHint");
-      toggleBtn.classList.toggle("active", compareMode);
-      toggleBtn.setAttribute("aria-pressed", compareMode ? "true" : "false");
-      toggleBtn.textContent = compareMode ? "Compare: ON" : "Compare: OFF";
+      if (!cp || !ch) return;
 
       if (!compareMode) {
         cp.style.display = "none";
         cp.innerHTML = "";
-        ch.textContent = "Turn Compare ON to select up to 2 dates.";
+        ch.textContent = "Switch to Compare Days to select up to 2 dates.";
         return;
       }
 
